@@ -29,6 +29,13 @@
   ul{list-style:none;padding:0;margin:.8rem 0 0} li{padding:.3rem 0;color:var(--muted);font-size:.9rem}
   li.done{color:var(--green);text-decoration:line-through}
   footer{max-width:960px;margin:auto;padding:0 1.25rem 3rem;color:var(--muted);font-size:.9rem}
+  #report{display:none}
+  @media print{body{background:#fff;color:#111}header,main,footer{display:none}
+    #report{display:block;padding:2rem;font-family:Georgia,serif}
+    #report h1{font-size:1.8rem}#report h2{margin-top:1.6rem;border-bottom:2px solid #f97316;padding-bottom:.3rem}
+    #report table{width:100%;border-collapse:collapse;margin:.6rem 0}
+    #report th,#report td{text-align:left;padding:.45rem .6rem;border-bottom:1px solid #ddd}
+    #report .muted{color:#666}}
 </style>
 </head>
 <body>
@@ -44,7 +51,8 @@
   <div class="filters" id="filters"></div>
   <div class="grid" id="grid"></div>
 </main>
-<footer>Built with Muse. To update progress, ask Muse in chat — it edits <code>goals.json</code> and this page redeploys automatically.</footer>
+<div id="report"></div>
+<footer><button onclick="printReport()">📄 PDF report by quarter &amp; sphere</button><br><br>Built with Muse. To update progress, ask Muse in chat — it edits <code>goals.json</code> and this page redeploys automatically.</footer>
 <script>
 let data=null, filter='All', celebrated=false;
 function confetti(){
@@ -84,6 +92,22 @@ function render(){
       <ul>${(g.milestones||[]).map(m=>`<li class="${m.done?'done':''}">${m.done?'✓':'○'} ${m.title}</li>`).join('')}</ul>
     </article>`).join('');
   if(!celebrated&&(data.goals.some(g=>g.progress>=100)||new URLSearchParams(location.search).has('confetti'))){celebrated=true;setTimeout(confetti,400)}
+}
+function printReport(){
+  const qs=['Q1','Q2','Q3','Q4','All year'];
+  let h=`<h1>J's 2027 Goals — Report</h1><p class="muted">Generated ${new Date().toLocaleDateString('en-AU')} · Data last updated ${data.updated}</p>`;
+  qs.forEach(q=>{
+    const gs=data.goals.filter(g=>g.quarter===q);
+    if(!gs.length)return;
+    h+=`<h2>${q}</h2><table><tr><th>Sphere</th><th>Goal</th><th>Status</th><th>Progress</th></tr>`+
+      gs.map(g=>`<tr><td>${g.category}</td><td>${g.progress>=100?'✓ ':''}${g.title}</td><td>${g.progress>=100?'Completed':g.status}</td><td>${g.progress||0}%</td></tr>`).join('')+'</table>';
+  });
+  const done=data.goals.filter(g=>g.progress>=100);
+  h+=`<h2>Completed by sphere</h2>`+(done.length?`<table><tr><th>Sphere</th><th>Completed</th></tr>`+
+    [...new Set(done.map(g=>g.category))].map(c=>`<tr><td>${c}</td><td>${done.filter(g=>g.category===c).length}</td></tr>`).join('')+'</table>'
+    :'<p class="muted">No goals completed yet.</p>');
+  document.getElementById('report').innerHTML=h;
+  window.print();
 }
 </script>
 </body>
