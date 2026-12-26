@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>J's 2027 Goals</title>
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--accent:#f97316;--green:#93c47d}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+  header{padding:2.5rem 1.25rem 1rem;max-width:960px;margin:auto}
+  h1{margin:0;font-size:2.4rem} .sub{color:var(--muted);margin-top:.4rem}
+  .ring-wrap{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;margin-top:1.5rem}
+  .ring{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),#334155 0)}
+  .ring b{background:var(--bg);width:108px;height:108px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem}
+  .stats{display:flex;gap:1rem;flex-wrap:wrap} .stat{background:var(--card);border-radius:14px;padding:1rem 1.25rem;min-width:130px}
+  .stat b{font-size:1.5rem;display:block} .stat span{color:var(--muted);font-size:.85rem}
+  main{max-width:960px;margin:auto;padding:1rem 1.25rem 3rem}
+  .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+  button{background:var(--card);color:var(--text);border:1px solid #334155;border-radius:999px;padding:.45rem 1rem;cursor:pointer}
+  button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+  .goal{background:var(--card);border-radius:16px;padding:1.25rem}
+  .goal h3{margin:.5rem 0} .why{color:var(--muted);font-size:.92rem;line-height:1.45}
+  .tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);font-weight:700}
+  .bar{height:10px;background:#334155;border-radius:99px;overflow:hidden;margin:.8rem 0 .3rem}
+  .bar i{display:block;height:100%;background:var(--accent)}
+  .meta{color:var(--muted);font-size:.82rem;display:flex;justify-content:space-between}
+  ul{list-style:none;padding:0;margin:.8rem 0 0} li{padding:.3rem 0;color:var(--muted);font-size:.9rem}
+  li.done{color:var(--green);text-decoration:line-through}
+  footer{max-width:960px;margin:auto;padding:0 1.25rem 3rem;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>J's 2027 Goals</h1>
+  <p class="sub" id="sub">Loading…</p>
+  <div class="ring-wrap">
+    <div class="ring" id="ring" style="--p:0"><b id="ringPct">0%</b></div>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+<main>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</main>
+<footer>Built with Muse. To update progress, ask Muse in chat — it edits <code>goals.json</code> and this page redeploys automatically.</footer>
+<script>
+let data=null, filter='All';
+fetch('goals.json').then(r=>r.json()).then(d=>{data=d;render()});
+function render(){
+  const adopted=data.goals.filter(g=>g.status!=='suggested');
+  const pool=adopted.length?adopted:data.goals;
+  const avg=Math.round(pool.reduce((s,g)=>s+(g.progress||0),0)/pool.length);
+  const now=new Date(), start=new Date(2027,0,1), end=new Date(2028,0,1);
+  const yearPct=Math.max(0,Math.min(100,Math.round((now-start)/(end-start)*100)));
+  document.getElementById('sub').textContent=data.note+' Last updated '+data.updated+'.';
+  document.getElementById('ring').style.setProperty('--p',avg);
+  document.getElementById('ringPct').textContent=avg+'%';
+  document.getElementById('stats').innerHTML=
+    `<div class="stat"><b>${adopted.length}</b><span>goals adopted</span></div>
+     <div class="stat"><b>${data.goals.filter(g=>g.status==='suggested').length}</b><span>suggestions waiting</span></div>
+     <div class="stat"><b>${yearPct}%</b><span>of 2027 elapsed</span></div>
+     <div class="stat"><b>${data.goals.filter(g=>g.progress>=100).length}</b><span>completed</span></div>`;
+  const cats=['All',...new Set(data.goals.map(g=>g.category))];
+  document.getElementById('filters').innerHTML=cats.map(c=>`<button class="${c===filter?'on':''}" onclick="filter='${c}';render()">${c}</button>`).join('');
+  document.getElementById('grid').innerHTML=data.goals.filter(g=>filter==='All'||g.category===filter).map(g=>`
+    <article class="goal">
+      <span class="tag">${g.category} · ${g.status} · ${g.quarter}</span>
+      <h3>${g.title}</h3><p class="why">${g.why||''}</p>
+      <div class="bar"><i style="width:${g.progress||0}%"></i></div>
+      <div class="meta"><span>${g.progress||0}%</span><span>${g.targetValue?`${g.currentValue||0} / ${g.targetValue} ${g.unit||''}`:''}</span></div>
+      <ul>${(g.milestones||[]).map(m=>`<li class="${m.done?'done':''}">${m.done?'✓':'○'} ${m.title}</li>`).join('')}</ul>
+    </article>`).join('');
+}
+</script>
+</body>
+</html>
