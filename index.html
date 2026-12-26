@@ -46,7 +46,18 @@
 </main>
 <footer>Built with Muse. To update progress, ask Muse in chat — it edits <code>goals.json</code> and this page redeploys automatically.</footer>
 <script>
-let data=null, filter='All';
+let data=null, filter='All', celebrated=false;
+function confetti(){
+  const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:9999';
+  document.body.appendChild(c);const x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const cols=['#f97316','#93c47d','#38bdf8','#facc15','#f472b6','#a78bfa'];
+  const ps=Array.from({length:180},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.4,w:6+Math.random()*7,h:8+Math.random()*8,vy:2.5+Math.random()*3.5,vx:-1.5+Math.random()*3,r:Math.random()*Math.PI,vr:-.15+Math.random()*.3,col:cols[Math.floor(Math.random()*cols.length)]}));
+  const t0=performance.now();
+  (function frame(t){x.clearRect(0,0,c.width,c.height);
+    ps.forEach(p=>{p.y+=p.vy;p.x+=p.vx+Math.sin((t+p.y)/300);p.r+=p.vr;
+      x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.col;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});
+    if(t-t0<3500)requestAnimationFrame(frame);else c.remove()})(t0);
+}
 fetch('goals.json').then(r=>r.json()).then(d=>{data=d;render()});
 function render(){
   const adopted=data.goals.filter(g=>g.status!=='suggested');
@@ -72,6 +83,7 @@ function render(){
       <div class="meta"><span>${g.progress||0}%</span><span>${g.targetValue?`${g.currentValue||0} / ${g.targetValue} ${g.unit||''}`:''}</span></div>
       <ul>${(g.milestones||[]).map(m=>`<li class="${m.done?'done':''}">${m.done?'✓':'○'} ${m.title}</li>`).join('')}</ul>
     </article>`).join('');
+  if(!celebrated&&(data.goals.some(g=>g.progress>=100)||new URLSearchParams(location.search).has('confetti'))){celebrated=true;setTimeout(confetti,400)}
 }
 </script>
 </body>
