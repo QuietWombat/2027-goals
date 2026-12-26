@@ -62,7 +62,7 @@ function render(){
      <div class="stat"><b>${data.goals.filter(g=>g.status==='suggested').length}</b><span>suggestions waiting</span></div>
      <div class="stat"><b>${yearPct}%</b><span>of 2027 elapsed</span></div>
      <div class="stat"><b>${data.goals.filter(g=>g.progress>=100).length}</b><span>completed</span></div>`;
-  const cats=['All',...new Set(data.goals.map(g=>g.category))];
+  const cats=['All',...(data.categories||[...new Set(data.goals.map(g=>g.category))])];
   document.getElementById('filters').innerHTML=cats.map(c=>`<button class="${c===filter?'on':''}" onclick="filter='${c}';render()">${c}</button>`).join('');
   document.getElementById('grid').innerHTML=data.goals.filter(g=>filter==='All'||g.category===filter).map(g=>`
     <article class="goal">

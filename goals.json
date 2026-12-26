@@ -21,7 +21,7 @@
       "milestones": []
     },
     {
-      "category": "Study",
+      "category": "Education",
       "id": 1,
       "milestones": [
         {
@@ -49,7 +49,7 @@
       "why": "You're part-way through the K course \u2014 closing it out in 2027 adds another string to the bow alongside the SSA\u00ae."
     },
     {
-      "category": "Study",
+      "category": "Education",
       "id": 2,
       "milestones": [
         {
@@ -77,7 +77,7 @@
       "why": "SMSF Association CPD is a live obligation \u2014 staying ahead of it beats a December scramble."
     },
     {
-      "category": "Career",
+      "category": "Business & Finance",
       "id": 3,
       "milestones": [
         {
@@ -105,7 +105,7 @@
       "why": "The SSA\u00ae is fresh and SMSF experience is still building at CAA \u2014 2027 is the year it becomes a real specialisation."
     },
     {
-      "category": "Career",
+      "category": "Media & Entertainment",
       "currentValue": 0,
       "id": 4,
       "milestones": [
@@ -136,7 +136,7 @@
       "why": "You're already watching the Barron's Top 150 list \u2014 a year of visible, useful thinking is how names end up on lists like that."
     },
     {
-      "category": "Family",
+      "category": "Marriage & Family",
       "currentValue": 0,
       "id": 5,
       "milestones": [
@@ -163,7 +163,7 @@
       "why": "W is a speedy toddler and won't be one for long \u2014 a standing weekly outing makes the most of this stage."
     },
     {
-      "category": "Family",
+      "category": "Marriage & Family",
       "id": 6,
       "milestones": [
         {
@@ -191,7 +191,7 @@
       "why": "After a weather-interrupted end to 2026, a planned family trip gives 2027 something to look forward to."
     },
     {
-      "category": "Books",
+      "category": "Arts",
       "id": 7,
       "milestones": [
         {
@@ -219,7 +219,7 @@
       "why": "Your LMS already lists 2,451 titles \u2014 working through it and highlighting the ones you own in green turns it into a true collection record."
     },
     {
-      "category": "Books",
+      "category": "Arts",
       "currentValue": 0,
       "id": 8,
       "milestones": [
@@ -246,7 +246,7 @@
       "why": "Anything published by Penguin \u2014 one a month, orange Popular Penguins very much included."
     },
     {
-      "category": "Community",
+      "category": "Charity & Welfare",
       "currentValue": 0,
       "id": 9,
       "milestones": [
@@ -277,7 +277,7 @@
       "why": "New member of the AOTLC \u2014 2027 is for showing up, pitching in, and getting to know people."
     },
     {
-      "category": "Money",
+      "category": "Business & Finance",
       "currentValue": 0,
       "id": 10,
       "milestones": [
@@ -310,5 +310,19 @@
   ],
   "note": "Seeded with suggested goals from Muse. Nothing counts as adopted until J says so. Ask Muse in chat to update this file.",
   "title": "J's 2027 Goals",
-  "updated": "2026-12-27"
+  "updated": "2026-12-27",
+  "categories": [
+    "Faith",
+    "Marriage & Family",
+    "Church",
+    "Government & Military",
+    "Business & Finance",
+    "Law & Justice",
+    "Arts",
+    "Education",
+    "Charity & Welfare",
+    "Health & Science",
+    "Media & Entertainment",
+    "Sport & Recreation"
+  ]
 }
