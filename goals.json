@@ -1,8 +1,12 @@
 {
   "activity": [
     {
+      "date": "2026-12-27",
+      "message": "Added 9 resolutions from P's list (the JP ones)."
+    },
+    {
       "date": "2026-12-26",
-      "message": "10 suggested goals are waiting \u2014 adopt the ones that fit."
+      "message": "10 suggested goals are waiting — adopt the ones that fit."
     }
   ],
   "goals": [
@@ -46,7 +50,7 @@
       "quarter": "Q2",
       "status": "suggested",
       "title": "Finish the Margin Lending Specialist course",
-      "why": "You're part-way through the K course \u2014 closing it out in 2027 adds another string to the bow alongside the SSA\u00ae."
+      "why": "You're part-way through the K course — closing it out in 2027 adds another string to the bow alongside the SSA®."
     },
     {
       "category": "Education",
@@ -74,7 +78,7 @@
       "quarter": "All year",
       "status": "suggested",
       "title": "Keep SMSF CPD fully up to date",
-      "why": "SMSF Association CPD is a live obligation \u2014 staying ahead of it beats a December scramble."
+      "why": "SMSF Association CPD is a live obligation — staying ahead of it beats a December scramble."
     },
     {
       "category": "Business & Finance",
@@ -102,7 +106,7 @@
       "quarter": "All year",
       "status": "suggested",
       "title": "Deepen your SMSF advice practice",
-      "why": "The SSA\u00ae is fresh and SMSF experience is still building at CAA \u2014 2027 is the year it becomes a real specialisation."
+      "why": "The SSA® is fresh and SMSF experience is still building at CAA — 2027 is the year it becomes a real specialisation."
     },
     {
       "category": "Media & Entertainment",
@@ -133,7 +137,7 @@
       "targetValue": 12,
       "title": "Raise your professional profile",
       "unit": "pieces published",
-      "why": "You're already watching the Barron's Top 150 list \u2014 a year of visible, useful thinking is how names end up on lists like that."
+      "why": "You're already watching the Barron's Top 150 list — a year of visible, useful thinking is how names end up on lists like that."
     },
     {
       "category": "Marriage & Family",
@@ -160,7 +164,7 @@
       "targetValue": 52,
       "title": "A weekly adventure with P & W",
       "unit": "outings",
-      "why": "W is a speedy toddler and won't be one for long \u2014 a standing weekly outing makes the most of this stage."
+      "why": "W is a speedy toddler and won't be one for long — a standing weekly outing makes the most of this stage."
     },
     {
       "category": "Marriage & Family",
@@ -180,7 +184,7 @@
         },
         {
           "done": false,
-          "title": "Go \u2014 and enjoy it"
+          "title": "Go — and enjoy it"
         }
       ],
       "priority": "medium",
@@ -216,7 +220,7 @@
       "quarter": "All year",
       "status": "suggested",
       "title": "Catalogue the Little Golden Books you own",
-      "why": "Your LMS already lists 2,451 titles \u2014 working through it and highlighting the ones you own in green turns it into a true collection record."
+      "why": "Your LMS already lists 2,451 titles — working through it and highlighting the ones you own in green turns it into a true collection record."
     },
     {
       "category": "Arts",
@@ -243,7 +247,7 @@
       "targetValue": 12,
       "title": "Read 12 Penguin books",
       "unit": "books",
-      "why": "Anything published by Penguin \u2014 one a month, orange Popular Penguins very much included."
+      "why": "Anything published by Penguin — one a month, orange Popular Penguins very much included."
     },
     {
       "category": "Charity & Welfare",
@@ -274,7 +278,7 @@
       "targetValue": 12,
       "title": "Find your feet at LC",
       "unit": "meetings attended",
-      "why": "New member of the AOTLC \u2014 2027 is for showing up, pitching in, and getting to know people."
+      "why": "New member of the AOTLC — 2027 is for showing up, pitching in, and getting to know people."
     },
     {
       "category": "Business & Finance",
@@ -305,7 +309,118 @@
       "targetValue": 4,
       "title": "Quarterly household money review",
       "unit": "reviews",
-      "why": "You do this for clients all day \u2014 a short quarterly sit-down keeps your own household finances just as deliberate."
+      "why": "You do this for clients all day — a short quarterly sit-down keeps your own household finances just as deliberate."
+    },
+    {
+      "id": 12,
+      "title": "Reach 83.1kg",
+      "category": "Health & Science",
+      "status": "active",
+      "priority": "high",
+      "quarter": "All year",
+      "progress": 0,
+      "why": "",
+      "milestones": []
+    },
+    {
+      "id": 13,
+      "title": "TBS daily reading",
+      "category": "Faith",
+      "status": "active",
+      "priority": "high",
+      "quarter": "All year",
+      "progress": 0,
+      "why": "",
+      "milestones": [],
+      "currentValue": 0,
+      "targetValue": 365,
+      "unit": "days"
+    },
+    {
+      "id": 14,
+      "title": "Donate plasma 6 times",
+      "category": "Health & Science",
+      "status": "active",
+      "priority": "high",
+      "quarter": "All year",
+      "progress": 0,
+      "why": "",
+      "milestones": [],
+      "currentValue": 0,
+      "targetValue": 6,
+      "unit": "donations"
+    },
+    {
+      "id": 15,
+      "title": "7 on the beep test",
+      "category": "Health & Science",
+      "status": "active",
+      "priority": "high",
+      "quarter": "All year",
+      "progress": 0,
+      "why": "",
+      "milestones": []
+    },
+    {
+      "id": 16,
+      "title": "Meet special forces entry requirements",
+      "category": "Health & Science",
+      "status": "active",
+      "priority": "high",
+      "quarter": "All year",
+      "progress": 0,
+      "why": "",
+      "milestones": []
+    },
+    {
+      "id": 17,
+      "title": "Complete Cert IV in Real Estate",
+      "category": "Education",
+      "status": "active",
+      "priority": "high",
+      "quarter": "All year",
+      "progress": 0,
+      "why": "",
+      "milestones": []
+    },
+    {
+      "id": 18,
+      "title": "Save $10k with P",
+      "category": "Business & Finance",
+      "status": "active",
+      "priority": "high",
+      "quarter": "All year",
+      "progress": 0,
+      "why": "",
+      "milestones": [],
+      "currentValue": 0,
+      "targetValue": 10000,
+      "unit": "dollars saved"
+    },
+    {
+      "id": 19,
+      "title": "230 life birds",
+      "category": "Sport & Recreation",
+      "status": "active",
+      "priority": "high",
+      "quarter": "All year",
+      "progress": 0,
+      "why": "",
+      "milestones": [],
+      "currentValue": 0,
+      "targetValue": 230,
+      "unit": "life birds"
+    },
+    {
+      "id": 20,
+      "title": "Keep CAA job until LSL",
+      "category": "Business & Finance",
+      "status": "active",
+      "priority": "high",
+      "quarter": "All year",
+      "progress": 0,
+      "why": "",
+      "milestones": []
     }
   ],
   "note": "Seeded with suggested goals from Muse. Nothing counts as adopted until J says so. Ask Muse in chat to update this file.",
