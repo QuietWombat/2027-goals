@@ -28,8 +28,6 @@
   .meta{color:var(--muted);font-size:.82rem;display:flex;justify-content:space-between}
   ul{list-style:none;padding:0;margin:.8rem 0 0} li{padding:.3rem 0;color:var(--muted);font-size:.9rem}
   li.done{color:var(--green);text-decoration:line-through}
-  .complete-btn{margin-top:1rem;width:100%;background:var(--green);border-color:var(--green);color:#0f172a;font-weight:700;padding:.7rem 1rem}
-  .complete-btn.done{background:transparent;color:var(--green)}
   .goal.completed{outline:2px solid var(--green)} .goal.completed h3{color:var(--green)}
   .tabsbar{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
   .tabsbar button{font-size:1rem;padding:.6rem 1.4rem;font-weight:700}
@@ -1265,14 +1263,7 @@ function confetti(){
       x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.col;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});
     if(t-t0<3500)requestAnimationFrame(frame);else c.remove()})(t0);
 }
-let localDone=new Set(JSON.parse(localStorage.getItem('j2027-completed')||'[]'));
-function isDone(g){return g.progress>=100||localDone.has(g.id)}
-function toggleComplete(id){
-  if(localDone.has(id)){localDone.delete(id)}
-  else{localDone.add(id);confetti()}
-  localStorage.setItem('j2027-completed',JSON.stringify([...localDone]));
-  render();
-}
+function isDone(g){return g.progress>=100||g.status==='completed'}
 fetch('goals.json').then(r=>r.json()).then(d=>{data=d;render()});
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function renderDaily(){
@@ -1333,7 +1324,6 @@ function render(){
       <div class="bar"><i style="width:${isDone(g)?100:(g.progress||0)}%"></i></div>
       <div class="meta"><span>${isDone(g)?100:(g.progress||0)}%</span><span>${g.targetValue?`${g.currentValue||0} / ${g.targetValue} ${g.unit||''}`:''}</span></div>
       <ul>${(g.milestones||[]).map(m=>`<li class="${m.done?'done':''}">${m.done?'✓':'○'} ${m.title}</li>`).join('')}</ul>
-      <button class="complete-btn ${isDone(g)?'done':''}" onclick="toggleComplete(${g.id})">${isDone(g)?'✓ Completed — tap to undo':'✓ Mark complete'}</button>
     </article>`).join('');
   if(!celebrated&&(data.goals.some(g=>g.progress>=100)||new URLSearchParams(location.search).has('confetti'))){celebrated=true;setTimeout(confetti,400)}
 }
