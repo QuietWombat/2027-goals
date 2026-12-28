@@ -31,7 +31,7 @@
   .goal.completed{outline:2px solid var(--green)} .goal.completed h3{color:var(--green)}
   .tabsbar{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
   .tabsbar button{font-size:1rem;padding:.6rem 1.4rem;font-weight:700}
-  #health-frame{width:100%;border:0;border-radius:16px;min-height:1200px;background:#0a0d0f}
+  #health-frame{width:100%;border:0;border-radius:16px;min-height:1200px;background:#0f172a}
   .daily{background:var(--card);border-radius:16px;padding:1.25rem;margin:1rem 0}
   .daily h2{margin:.2rem 0 .4rem} .daily .sub2{color:var(--muted);font-size:.92rem;margin:0 0 1rem}
   .habit-stats{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
@@ -63,10 +63,9 @@
 <main>
   <nav class="tabsbar">
     <button id="tab-goals" class="on" onclick="showTab('goals')">Goals</button>
-    <button id="tab-daily" onclick="showTab('daily')">Daily record</button>
     <button id="tab-health" onclick="showTab('health')">Health</button>
+    <button id="tab-daily" onclick="showTab('daily')">Daily record</button>
   </nav>
-  <section class="daily" id="daily" hidden></section>
   <div id="goals-panel">
     <div class="filters" id="filters"></div>
     <div class="grid" id="grid"></div>
@@ -81,26 +80,23 @@
 <meta name=&quot;color-scheme&quot; content=&quot;dark&quot;>
 <link rel=&quot;icon&quot; href=&quot;data:,&quot;>
 <title>J's 2027 Training</title>
-<link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;>
-<link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin>
-<link href=&quot;https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;>
 <style>
 :root{
-  --bg:#0a0d0f;--surface:#12171a;--surface2:#171e22;--text:#eef4ef;--dim:#9fb0a8;--faint:#7d8f87;
-  --border:#232d33;--accent:#b8e62e;--on-accent:#131a05;--cyan:#38bdf8;--amber:#f5b544;--pink:#f472b6;--radius:14px;
+  --bg:#0f172a;--surface:#1e293b;--surface2:#334155;--text:#f1f5f9;--dim:#94a3b8;--faint:#94a3b8;
+  --border:#334155;--accent:#f97316;--on-accent:#ffffff;--cyan:#38bdf8;--amber:#fb923c;--pink:#f472b6;--green:#93c47d;--radius:16px;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:&quot;Barlow&quot;,system-ui,-apple-system,sans-serif;
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,&quot;Segoe UI&quot;,Roboto,sans-serif;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
 button,input{font:inherit}
 button,[role=&quot;button&quot;],input:not([type=&quot;checkbox&quot;],[type=&quot;radio&quot;]){min-height:2.25rem}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 main{max-width:72rem;margin:0 auto;padding:1rem 1rem 2.5rem}
-.cond{font-family:&quot;Barlow Condensed&quot;,&quot;Barlow&quot;,system-ui,sans-serif}
+.cond{font-family:system-ui,-apple-system,&quot;Segoe UI&quot;,Roboto,sans-serif}
 header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.75rem;margin-bottom:1rem}
 .date{margin:0;color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
-h1{margin:.15rem 0 0;font-size:clamp(2.4rem,7vw,3.4rem);line-height:.95;font-weight:700;letter-spacing:.01em;text-transform:uppercase}
+h1{margin:.15rem 0 0;font-size:2.4rem;line-height:1.1;font-weight:700}
 .btn-primary{border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);padding:.65rem 1.3rem;font-weight:700}
 .btn-ghost{border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--dim);padding:.6rem 1.2rem;font-weight:700}
 .hero{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;overflow:hidden;border:1px solid var(--border);border-radius:var(--radius);background:var(--border);margin-bottom:1rem}
@@ -227,7 +223,7 @@ footer button{border:1px solid var(--border);border-radius:999px;background:tran
 
 /* Body map */
 .body-map{margin-bottom:1rem}
-.body-map-wrap{position:relative;background:radial-gradient(ellipse at 50% 38%,#182126 0%,var(--surface) 68%);border:1px solid var(--border);border-radius:calc(var(--radius) - 4px);overflow:hidden}
+.body-map-wrap{position:relative;background:radial-gradient(ellipse at 50% 38%,#273549 0%,var(--surface) 68%);border:1px solid var(--border);border-radius:calc(var(--radius) - 4px);overflow:hidden}
 #body-map-canvas{display:block;width:100%;height:430px;touch-action:pan-y;cursor:grab}
 #body-map-canvas:active{cursor:grabbing}
 @media(max-width:560px){#body-map-canvas{height:380px}}
@@ -612,7 +608,7 @@ function levelConfetti(){
   c.style.cssText=&quot;position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999&quot;;
   document.body.appendChild(c);
   var ctx=c.getContext(&quot;2d&quot;);c.width=innerWidth;c.height=innerHeight;
-  var cols=[&quot;#b8e62e&quot;,&quot;#38bdf8&quot;,&quot;#f5b544&quot;,&quot;#f472b6&quot;,&quot;#ffffff&quot;],parts=[];
+  var cols=[&quot;#f97316&quot;,&quot;#93c47d&quot;,&quot;#38bdf8&quot;,&quot;#facc15&quot;,&quot;#f472b6&quot;,&quot;#a78bfa&quot;],parts=[];
   for(var i=0;i<180;i++)parts.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*0.4,
     w:6+Math.random()*6,h:8+Math.random()*8,vy:2+Math.random()*3,vx:-1.5+Math.random()*3,
     r:Math.random()*Math.PI,vr:-0.1+Math.random()*0.2,col:cols[i%cols.length]});
@@ -1700,21 +1696,21 @@ render();
       /* marker point */
       ctx.beginPath(); ctx.arc(pt.x,pt.y,6,0,Math.PI*2);
       ctx.fillStyle=mk.color; ctx.fill();
-      ctx.lineWidth=2; ctx.strokeStyle='#0a0d0f'; ctx.stroke();
+      ctx.lineWidth=2; ctx.strokeStyle='#0f172a'; ctx.stroke();
       ctx.beginPath(); ctx.arc(pt.x,pt.y,11,0,Math.PI*2);
       ctx.strokeStyle=mk.color; ctx.globalAlpha=alpha*0.45; ctx.lineWidth=1.5; ctx.stroke();
       ctx.globalAlpha=alpha;
       /* label box */
-      ctx.fillStyle='rgba(10,13,15,.88)';
+      ctx.fillStyle='rgba(15,23,42,.9)';
       ctx.strokeStyle=mk.color; ctx.lineWidth=1.2;
       var bh=40;
       ctx.beginPath();
       if(ctx.roundRect)ctx.roundRect(lx,ly,labelW,bh,8);else ctx.rect(lx,ly,labelW,bh);
       ctx.fill(); ctx.stroke();
-      ctx.fillStyle='#eef4ef'; ctx.font='700 '+fontSize+'px Barlow, system-ui, sans-serif';
+      ctx.fillStyle='#f1f5f9'; ctx.font='700 '+fontSize+'px system-ui, sans-serif';
       ctx.textBaseline='alphabetic';
       ctx.fillText(mk.label,lx+9,ly+17);
-      ctx.fillStyle='#9fb0a8'; ctx.font='500 '+(fontSize-2)+'px Barlow, system-ui, sans-serif';
+      ctx.fillStyle='#94a3b8'; ctx.font='500 '+(fontSize-2)+'px system-ui, sans-serif';
       ctx.fillText(mk.sub,lx+9,ly+33);
       ctx.restore();
     });
@@ -1754,6 +1750,7 @@ render();
 </html>
 "></iframe>
   </section>
+  <section class="daily" id="daily" hidden></section>
 </main>
 <div id="report"></div>
 <footer><button onclick="printReport()">📄 PDF report by quarter &amp; sphere</button><br><br>Built with Muse. To update progress, ask Muse in chat — it edits <code>goals.json</code> and this page redeploys automatically.</footer>
