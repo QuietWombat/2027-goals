@@ -232,7 +232,11 @@ footer button{border:1px solid var(--border);border-radius:999px;background:tran
 .body-map-hint{color:var(--faint);font-size:.85rem}
 .body-map-legend{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}
 .body-map-legend span{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--border);border-radius:999px;padding:.3rem .75rem;font-size:.88rem;font-weight:600;color:var(--dim)}
-.body-map-legend i{width:.6rem;height:.6rem;border-radius:50%;display:inline-block}
+.body-map-legend i{width:.6rem;height:.6rem;border-radius:50%;display:inline-block;flex:none}
+.body-map-legend i.hollow{background:transparent!important;border:2px solid;box-sizing:border-box}
+.body-map-legend-group{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;width:100%}
+.body-map-legend-group strong{font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-right:.15rem}
+.body-map-key{color:var(--faint);font-size:.85rem;margin:.6rem 0 0}
 </style>
 </head>
 <body>
@@ -254,17 +258,24 @@ footer button{border:1px solid var(--border);border-radius:999px;background:tran
       <span class=&quot;body-map-view&quot; id=&quot;body-map-view&quot;>Front</span>
     </div>
     <div class=&quot;body-map-wrap&quot;>
-      <canvas id=&quot;body-map-canvas&quot; role=&quot;img&quot; aria-label=&quot;Rotating diagram of a male body, arms out, with red markers for myopia at the eyes, bronchial asthma at the chest, gynaecomastia at the chest, obesity at the abdomen, internal haemorrhoid at the lower pelvis, pilonidal disease at the tailbone, and gout at the big toe joint shown in blue because it is not currently active&quot;></canvas>
+      <canvas id=&quot;body-map-canvas&quot; role=&quot;img&quot; aria-label=&quot;Rotating diagram of a male body, arms out, marking chronic medical conditions. Hollow markers are curable or reversible: gynaecomastia at the chest, obesity at the abdomen, internal haemorrhoid at the lower pelvis and pilonidal disease at the tailbone. Filled markers are not curable but manageable: myopia at the eyes and bronchial asthma at the chest in red, and gout at the big toe joint in blue because it is not currently active&quot;></canvas>
     </div>
-    <div class=&quot;body-map-legend&quot; aria-label=&quot;Marked areas&quot;>
-      <span><i style=&quot;background:#f43f5e&quot;></i>Myopia — eyes</span>
-      <span><i style=&quot;background:#ef4444&quot;></i>Bronchial asthma — lungs / chest</span>
-      <span><i style=&quot;background:#f87171&quot;></i>Gynaecomastia — chest</span>
-      <span><i style=&quot;background:#dc2626&quot;></i>Obesity — abdomen / waist</span>
-      <span><i style=&quot;background:#e11d48&quot;></i>Internal haemorrhoid — lower pelvis</span>
-      <span><i style=&quot;background:#b91c1c&quot;></i>Pilonidal disease — tailbone area</span>
-      <span><i style=&quot;background:#38bdf8&quot;></i>Gout — big toe joint · not currently active (blue)</span>
+    <div class=&quot;body-map-legend&quot; aria-label=&quot;Marked areas by whether they are curable&quot;>
+      <div class=&quot;body-map-legend-group&quot;>
+        <strong>○ Curable / reversible</strong>
+        <span><i class=&quot;hollow&quot; style=&quot;border-color:#f87171&quot;></i>Gynaecomastia — chest</span>
+        <span><i class=&quot;hollow&quot; style=&quot;border-color:#dc2626&quot;></i>Obesity — abdomen / waist</span>
+        <span><i class=&quot;hollow&quot; style=&quot;border-color:#e11d48&quot;></i>Internal haemorrhoid — lower pelvis</span>
+        <span><i class=&quot;hollow&quot; style=&quot;border-color:#b91c1c&quot;></i>Pilonidal disease — tailbone area</span>
+      </div>
+      <div class=&quot;body-map-legend-group&quot;>
+        <strong>● Not curable — manageable</strong>
+        <span><i style=&quot;background:#f43f5e&quot;></i>Myopia — eyes</span>
+        <span><i style=&quot;background:#ef4444&quot;></i>Bronchial asthma — lungs / chest</span>
+        <span><i style=&quot;background:#38bdf8&quot;></i>Gout — big toe joint · not currently active (blue)</span>
+      </div>
     </div>
+    <p class=&quot;body-map-key&quot;>Hollow ○ marker = curable / reversible · Filled ● marker = not curable, but manageable · Blue = not currently active</p>
     <div class=&quot;body-map-meta&quot;>
       <span class=&quot;body-map-hint&quot;>Slowly rotating. Hover or touch to pause, drag to turn.</span>
     </div>
@@ -1276,15 +1287,17 @@ render();
   var angle=0, paused=false, dragging=false, lastX=0, lastT=null, W=0, H=0, dpr=1;
   var PERIOD=24000; /* one slow 360-degree turn */
 
-  /* Current conditions red, per Josh; gout blue — not currently active. */
+  /* Current conditions red, per Josh; gout blue — not currently active.
+     curable:true = curable/reversible (hollow marker);
+     curable:false = not curable, manageable (filled marker). */
   var markers=[
-    {label:'Myopia', sub:'eyes', color:'#f43f5e', p:[2.15,8.3,6.4], side:1, ly:0.04},
-    {label:'Bronchial asthma', sub:'lungs / chest', color:'#ef4444', p:[-5,29,8.5], side:-1, ly:0.24},
-    {label:'Gynaecomastia', sub:'chest', color:'#f87171', p:[6.5,33,9], side:1, ly:0.34},
-    {label:'Obesity', sub:'abdomen / waist', color:'#dc2626', p:[0,43,12.5], side:-1, ly:0.46},
-    {label:'Internal haemorrhoid', sub:'lower pelvis', color:'#e11d48', p:[0,55,-6.5], side:1, ly:0.60},
-    {label:'Pilonidal disease', sub:'tailbone area', color:'#b91c1c', p:[0,49.5,-8.5], side:-1, ly:0.62},
-    {label:'Gout', sub:'not currently active', color:'#38bdf8', p:[6.2,98.2,7.5], side:1, ly:0.86, w:150}
+    {label:'Myopia', sub:'eyes', color:'#f43f5e', curable:false, p:[2.15,8.3,6.4], side:1, ly:0.04},
+    {label:'Bronchial asthma', sub:'lungs / chest', color:'#ef4444', curable:false, p:[-5,29,8.5], side:-1, ly:0.24},
+    {label:'Gynaecomastia', sub:'chest', color:'#f87171', curable:true, p:[6.5,33,9], side:1, ly:0.34},
+    {label:'Obesity', sub:'abdomen / waist', color:'#dc2626', curable:true, p:[0,43,12.5], side:-1, ly:0.46},
+    {label:'Internal haemorrhoid', sub:'lower pelvis', color:'#e11d48', curable:true, p:[0,55,-6.5], side:1, ly:0.60},
+    {label:'Pilonidal disease', sub:'tailbone area', color:'#b91c1c', curable:true, p:[0,49.5,-8.5], side:-1, ly:0.62},
+    {label:'Gout', sub:'not currently active', color:'#38bdf8', curable:false, p:[6.2,98.2,7.5], side:1, ly:0.82, w:150}
   ];
 
   function resize(){
@@ -1697,25 +1710,37 @@ render();
       ctx.beginPath(); ctx.moveTo(pt.x,pt.y);
       ctx.lineTo(anchorX+(mk.side<0?14:-14),ly+16);
       ctx.lineTo(anchorX,ly+16); ctx.stroke();
-      /* marker point */
+      /* marker point: hollow = curable/reversible, filled = not curable */
       ctx.beginPath(); ctx.arc(pt.x,pt.y,6,0,Math.PI*2);
-      ctx.fillStyle=mk.color; ctx.fill();
-      ctx.lineWidth=2; ctx.strokeStyle='#0f172a'; ctx.stroke();
+      if(mk.curable){
+        ctx.fillStyle='rgba(15,23,42,.92)'; ctx.fill();
+        ctx.lineWidth=3; ctx.strokeStyle=mk.color; ctx.stroke();
+      }else{
+        ctx.fillStyle=mk.color; ctx.fill();
+        ctx.lineWidth=2; ctx.strokeStyle='#0f172a'; ctx.stroke();
+      }
       ctx.beginPath(); ctx.arc(pt.x,pt.y,11,0,Math.PI*2);
       ctx.strokeStyle=mk.color; ctx.globalAlpha=alpha*0.45; ctx.lineWidth=1.5; ctx.stroke();
       ctx.globalAlpha=alpha;
       /* label box */
       ctx.fillStyle='rgba(15,23,42,.9)';
       ctx.strokeStyle=mk.color; ctx.lineWidth=1.2;
-      var bh=40;
+      var bh=54;
       ctx.beginPath();
       if(ctx.roundRect)ctx.roundRect(lx,ly,labelW,bh,8);else ctx.rect(lx,ly,labelW,bh);
       ctx.fill(); ctx.stroke();
-      ctx.fillStyle='#f1f5f9'; ctx.font='700 '+fontSize+'px system-ui, sans-serif';
       ctx.textBaseline='alphabetic';
-      ctx.fillText(mk.label,lx+9,ly+17);
-      ctx.fillStyle='#94a3b8'; ctx.font='500 '+(fontSize-2)+'px system-ui, sans-serif';
-      ctx.fillText(mk.sub,lx+9,ly+33);
+      function fitText(text,y,weight,size,color){
+        var fs=size;
+        ctx.font=weight+' '+fs+'px system-ui, sans-serif';
+        while(fs>8.5&amp;&amp;ctx.measureText(text).width&gt;labelW-18){
+          fs-=0.5; ctx.font=weight+' '+fs+'px system-ui, sans-serif';
+        }
+        ctx.fillStyle=color; ctx.fillText(text,lx+9,y);
+      }
+      fitText(mk.label,ly+17,'700',fontSize,'#f1f5f9');
+      fitText(mk.sub,ly+32,'500',fontSize-2,'#94a3b8');
+      fitText(mk.curable?'○ curable / reversible':'● not curable — manageable',ly+47,'700',fontSize-2.5,mk.color);
       ctx.restore();
     });
 
