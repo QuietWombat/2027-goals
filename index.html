@@ -224,6 +224,19 @@ footer button{border:1px solid var(--border);border-radius:999px;background:tran
 .ladder b{display:block}
 .best-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.75rem;margin-top:1rem}
 .pb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.75rem;margin-top:.8rem}.pb{background:var(--surface2);border-radius:.7rem;padding:.8rem}.pb h3{margin:.1rem 0}.pb .time{font-size:1.7rem;font-weight:700}.band{border-radius:999px;padding:.1rem .6rem;font-weight:800;background:var(--cyan);color:#06202e}.form{border-radius:999px;padding:.1rem .6rem;font-weight:800}.form-in{background:#22c55e;color:#052e16}.form-holding{background:#f59e0b;color:#451a03}.form-out{background:#64748b;color:#f8fafc}.pb details{margin-top:.4rem}.pb summary{cursor:pointer;color:var(--dim);font-weight:700}.pb li{margin:.3rem 0}.pb-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.75rem;margin-top:1rem}select.inp{width:100%}@media(prefers-reduced-motion:reduce){.bar i,.xp i{transition:none}}
+
+/* Body map */
+.body-map{margin-bottom:1rem}
+.body-map-wrap{position:relative;background:radial-gradient(ellipse at 50% 38%,#182126 0%,var(--surface) 68%);border:1px solid var(--border);border-radius:calc(var(--radius) - 4px);overflow:hidden}
+#body-map-canvas{display:block;width:100%;height:430px;touch-action:pan-y;cursor:grab}
+#body-map-canvas:active{cursor:grabbing}
+@media(max-width:560px){#body-map-canvas{height:380px}}
+.body-map-meta{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between;margin-top:.7rem}
+.body-map-view{color:var(--dim);font-size:.85rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.body-map-hint{color:var(--faint);font-size:.85rem}
+.body-map-legend{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}
+.body-map-legend span{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--border);border-radius:999px;padding:.3rem .75rem;font-size:.88rem;font-weight:600;color:var(--dim)}
+.body-map-legend i{width:.6rem;height:.6rem;border-radius:50%;display:inline-block}
 </style>
 </head>
 <body>
@@ -237,6 +250,25 @@ footer button{border:1px solid var(--border);border-radius:999px;background:tran
   </header>
 
   <section class=&quot;hero&quot; aria-label=&quot;Today at a glance&quot; id=&quot;hero&quot;></section>
+
+
+  <section class=&quot;card body-map&quot; aria-label=&quot;Body map&quot;>
+    <div class=&quot;card-head&quot;>
+      <h2><span class=&quot;dot&quot; style=&quot;background:var(--cyan)&quot;></span>Body map</h2>
+      <span class=&quot;body-map-view&quot; id=&quot;body-map-view&quot;>Front</span>
+    </div>
+    <div class=&quot;body-map-wrap&quot;>
+      <canvas id=&quot;body-map-canvas&quot; role=&quot;img&quot; aria-label=&quot;Rotating diagram of a male body, arms out, with markers for asthma at the chest, gynaecomastia at the chest, and obesity at the abdomen&quot;></canvas>
+    </div>
+    <div class=&quot;body-map-legend&quot; aria-label=&quot;Marked areas&quot;>
+      <span><i style=&quot;background:#38bdf8&quot;></i>Asthma — lungs / chest</span>
+      <span><i style=&quot;background:#f472b6&quot;></i>Gynaecomastia — chest</span>
+      <span><i style=&quot;background:#f5b544&quot;></i>Obesity — abdomen / waist</span>
+    </div>
+    <div class=&quot;body-map-meta&quot;>
+      <span class=&quot;body-map-hint&quot;>Slowly rotating. Hover or touch to pause, drag to turn.</span>
+    </div>
+  </section>
 
   <section class=&quot;card levels&quot; id=&quot;levels&quot; aria-label=&quot;Gamified levels&quot;></section>
   <section class=&quot;card levels&quot; id=&quot;pbs&quot; aria-label=&quot;Running and rowing personal bests&quot;></section>
@@ -1231,6 +1263,246 @@ importFile.addEventListener(&quot;change&quot;,function(){
 });
 
 render();
+})();
+</script>
+
+<script>
+(function(){
+  var canvas=document.getElementById('body-map-canvas');
+  var viewEl=document.getElementById('body-map-view');
+  if(!canvas||!canvas.getContext)return;
+  var ctx=canvas.getContext('2d');
+  var reduced=window.matchMedia&amp;&amp;window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var angle=0, paused=false, dragging=false, lastX=0, lastT=null, W=0, H=0, dpr=1;
+  var PERIOD=24000; /* one slow 360-degree turn */
+
+  var markers=[
+    {label:'Asthma', sub:'lungs / chest', color:'#38bdf8', p:[-5.5,31,9.5], side:-1, ly:0.30},
+    {label:'Gynaecomastia', sub:'chest', color:'#f472b6', p:[7,35.5,9], side:1, ly:0.40},
+    {label:'Obesity', sub:'abdomen / waist', color:'#f5b544', p:[0,45,11.5], side:-1, ly:0.52}
+  ];
+
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2);
+    var r=canvas.getBoundingClientRect();
+    W=Math.max(280,r.width); H=Math.max(300,r.height);
+    canvas.width=Math.round(W*dpr); canvas.height=Math.round(H*dpr);
+    draw();
+  }
+  function proj(p,cx,top,scale){
+    var c=Math.cos(angle), s=Math.sin(angle);
+    return {x:cx+(p[0]*c+p[2]*s)*scale, y:top+p[1]*scale, depth:-p[0]*s+p[2]*c};
+  }
+  function capsule(a,b,width,fill,stroke){
+    ctx.lineCap='round';
+    ctx.strokeStyle=stroke; ctx.lineWidth=width+2.5;
+    ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+    ctx.strokeStyle=fill; ctx.lineWidth=width;
+    ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+  }
+  function draw(){
+    if(!W)return;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,W,H);
+    var scale=Math.min(H/112, W/118);
+    var cx=W/2, top=(H-104*scale)/2;
+    var c=Math.cos(angle), s=Math.sin(angle);
+    var front=c; /* 1 = facing viewer, -1 = back */
+    var body='#22313a', bodyLight='#2b3f4a', edge='rgba(159,176,168,.55)';
+
+    /* ground shadow */
+    ctx.fillStyle='rgba(0,0,0,.35)';
+    ctx.beginPath(); ctx.ellipse(cx,top+102*scale,26*scale,3.2*scale,0,0,Math.PI*2); ctx.fill();
+
+    function P(x,y,z){return proj([x,y,z||0],cx,top,scale);}
+    var shoulderL=P(-13,22), shoulderR=P(13,22);
+    var elbowL=P(-27,26), elbowR=P(27,26);
+    var wristL=P(-40,29), wristR=P(40,29);
+    var hipL=P(-8,53), hipR=P(8,53);
+    var kneeL=P(-9,75,1), kneeR=P(9,75,1);
+    var ankleL=P(-9,97), ankleR=P(9,97);
+    var armW=Math.max(7,6.2*scale), legW=Math.max(10,9*scale);
+
+    function arm(sh,el,wr){
+      capsule(sh,el,armW,body,edge); capsule(el,wr,armW*0.85,body,edge);
+      ctx.fillStyle=bodyLight; ctx.strokeStyle=edge; ctx.lineWidth=1.2;
+      ctx.beginPath(); ctx.arc(wr.x,wr.y,armW*0.52,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    }
+    function leg(hip,knee,ankle){
+      capsule(hip,knee,legW,body,edge); capsule(knee,ankle,legW*0.78,body,edge);
+      /* foot */
+      var toe=P(ankle===ankleL?-9:9,99,7);
+      capsule(ankle,toe,legW*0.55,bodyLight,edge);
+    }
+    var arms=[{sh:shoulderL,el:elbowL,wr:wristL},{sh:shoulderR,el:elbowR,wr:wristR}];
+    var legs=[{hip:hipL,knee:kneeL,ankle:ankleL},{hip:hipR,knee:kneeR,ankle:ankleR}];
+    arms.sort(function(a,b){return a.sh.depth-b.sh.depth;});
+    legs.sort(function(a,b){return a.hip.depth-b.hip.depth;});
+    /* far limbs first */
+    leg(legs[0].hip,legs[0].knee,legs[0].ankle);
+    arm(arms[0].sh,arms[0].el,arms[0].wr);
+
+    /* torso: stacked widths/depths so it reads front, side and back */
+    var rows=[
+      {y:19,w:8.5,d:5.5,z:0},{y:23,w:13.5,d:7.5,z:0},{y:30,w:15,d:9,z:0.5},
+      {y:37,w:15.5,d:10,z:1.2},{y:44,w:16.5,d:11,z:2},{y:51,w:13.5,d:8.5,z:0.8},
+      {y:57,w:12,d:7.5,z:0}
+    ];
+    var left=[],right=[];
+    rows.forEach(function(r){
+      var half=Math.sqrt(Math.pow(r.w*c,2)+Math.pow(r.d*s,2))*scale;
+      var centre=cx+(r.z*s)*scale;
+      left.push({x:centre-half,y:top+r.y*scale});
+      right.push({x:centre+half,y:top+r.y*scale});
+    });
+    var grad=ctx.createLinearGradient(cx-18*scale,0,cx+18*scale,0);
+    grad.addColorStop(0,'#1b2830'); grad.addColorStop(0.5,front>=0?'#304652':'#273a44'); grad.addColorStop(1,'#1b2830');
+    ctx.beginPath();
+    ctx.moveTo(left[0].x,left[0].y);
+    for(var i=1;i<left.length;i++){
+      var mx=(left[i-1].x+left[i].x)/2, my=(left[i-1].y+left[i].y)/2;
+      ctx.quadraticCurveTo(left[i-1].x,left[i-1].y,mx,my);
+    }
+    ctx.lineTo(left[left.length-1].x,left[left.length-1].y);
+    ctx.lineTo(right[right.length-1].x,right[right.length-1].y);
+    for(var j=right.length-2;j>=0;j--){
+      var mx2=(right[j+1].x+right[j].x)/2, my2=(right[j+1].y+right[j].y)/2;
+      ctx.quadraticCurveTo(right[j+1].x,right[j+1].y,mx2,my2);
+    }
+    ctx.closePath();
+    ctx.fillStyle=grad; ctx.fill();
+    ctx.strokeStyle=edge; ctx.lineWidth=1.4; ctx.stroke();
+
+    /* shorts / pelvis block, keeps the diagram clinical */
+    var pelvisHalf=Math.sqrt(Math.pow(13*c,2)+Math.pow(8.5*s,2))*scale;
+    ctx.fillStyle='#16211f';
+    ctx.beginPath();
+    ctx.moveTo(cx-pelvisHalf,top+50*scale);
+    ctx.lineTo(cx+pelvisHalf,top+50*scale);
+    ctx.lineTo(cx+pelvisHalf*0.88,top+60*scale);
+    ctx.lineTo(cx+2.2*scale*Math.abs(c),top+60*scale);
+    ctx.lineTo(cx,top+56*scale);
+    ctx.lineTo(cx-2.2*scale*Math.abs(c),top+60*scale);
+    ctx.lineTo(cx-pelvisHalf*0.88,top+60*scale);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle='rgba(159,176,168,.35)'; ctx.stroke();
+
+    /* front-only detail, fades as the body turns away */
+    if(front>0.12){
+      ctx.save(); ctx.globalAlpha=Math.min(1,front)*0.55;
+      ctx.strokeStyle='#9fb0a8'; ctx.lineWidth=1.2;
+      [-1,1].forEach(function(sign){
+        var a=P(sign*3,33,9.5), b=P(sign*10,34.5,7);
+        ctx.beginPath(); ctx.moveTo(a.x,a.y);
+        ctx.quadraticCurveTo((a.x+b.x)/2,(a.y+b.y)/2+2.4*scale,b.x,b.y); ctx.stroke();
+      });
+      var navel=P(0,46,11.5);
+      ctx.beginPath(); ctx.arc(navel.x,navel.y,Math.max(1.6,0.55*scale),0,Math.PI*2);
+      ctx.fillStyle='#9fb0a8'; ctx.fill();
+      ctx.restore();
+    }
+    /* back detail */
+    if(front<-0.12){
+      ctx.save(); ctx.globalAlpha=Math.min(1,-front)*0.45;
+      ctx.strokeStyle='#9fb0a8'; ctx.lineWidth=1.2;
+      var t1=P(0,24,-7.5), t2=P(0,50,-8.5);
+      ctx.beginPath(); ctx.moveTo(t1.x,t1.y); ctx.lineTo(t2.x,t2.y); ctx.stroke();
+      ctx.restore();
+    }
+
+    /* neck and head */
+    capsule(P(0,16),P(0,22),Math.max(8,6.5*scale),body,edge);
+    var headC=P(0,9,0);
+    var headRx=Math.sqrt(Math.pow(7*c,2)+Math.pow(6*s,2))*scale;
+    var headRy=9*scale;
+    ctx.beginPath(); ctx.ellipse(headC.x,headC.y,headRx,headRy,0,0,Math.PI*2);
+    ctx.fillStyle=bodyLight; ctx.fill(); ctx.strokeStyle=edge; ctx.lineWidth=1.4; ctx.stroke();
+    if(front>0.25){
+      ctx.save(); ctx.globalAlpha=Math.min(1,front)*0.8; ctx.fillStyle='#cfe0d8';
+      [-1,1].forEach(function(sign){
+        var eye=P(sign*2.6,9,6);
+        ctx.beginPath(); ctx.arc(eye.x,eye.y,Math.max(1.3,0.45*scale),0,Math.PI*2); ctx.fill();
+      });
+      ctx.restore();
+    } else if(front<-0.25){
+      ctx.save(); ctx.globalAlpha=Math.min(1,-front)*0.5;
+      ctx.strokeStyle='#9fb0a8'; ctx.lineWidth=1.2;
+      ctx.beginPath(); ctx.ellipse(headC.x,headC.y-1.5*scale,headRx*0.82,headRy*0.78,0,Math.PI*1.05,Math.PI*1.95); ctx.stroke();
+      ctx.restore();
+    }
+
+    /* near limbs over torso */
+    leg(legs[1].hip,legs[1].knee,legs[1].ankle);
+    arm(arms[1].sh,arms[1].el,arms[1].wr);
+
+    /* markers and labels */
+    var fontSize=W<480?12.5:14;
+    markers.forEach(function(mk){
+      var pt=proj(mk.p,cx,top,scale);
+      var alpha=Math.max(0,Math.min(1,(pt.depth+1.5)/7));
+      if(alpha<=0.02)return;
+      ctx.save(); ctx.globalAlpha=alpha;
+      var labelW=mk.label.length>10?118:92;
+      if(W<480)labelW=Math.min(labelW,104);
+      var lx=mk.side<0?10:W-10-labelW;
+      var ly=H*mk.ly;
+      var anchorX=mk.side<0?lx+labelW:lx;
+      /* leader line */
+      ctx.strokeStyle=mk.color; ctx.lineWidth=1.6;
+      ctx.beginPath(); ctx.moveTo(pt.x,pt.y);
+      ctx.lineTo(anchorX+(mk.side<0?14:-14),ly+16);
+      ctx.lineTo(anchorX,ly+16); ctx.stroke();
+      /* marker point */
+      ctx.beginPath(); ctx.arc(pt.x,pt.y,6,0,Math.PI*2);
+      ctx.fillStyle=mk.color; ctx.fill();
+      ctx.lineWidth=2; ctx.strokeStyle='#0a0d0f'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(pt.x,pt.y,11,0,Math.PI*2);
+      ctx.strokeStyle=mk.color; ctx.globalAlpha=alpha*0.45; ctx.lineWidth=1.5; ctx.stroke();
+      ctx.globalAlpha=alpha;
+      /* label box */
+      ctx.fillStyle='rgba(10,13,15,.88)';
+      ctx.strokeStyle=mk.color; ctx.lineWidth=1.2;
+      var bh=40;
+      ctx.beginPath();
+      if(ctx.roundRect)ctx.roundRect(lx,ly,labelW,bh,8);else ctx.rect(lx,ly,labelW,bh);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle='#eef4ef'; ctx.font='700 '+fontSize+'px Barlow, system-ui, sans-serif';
+      ctx.textBaseline='alphabetic';
+      ctx.fillText(mk.label,lx+9,ly+17);
+      ctx.fillStyle='#9fb0a8'; ctx.font='500 '+(fontSize-2)+'px Barlow, system-ui, sans-serif';
+      ctx.fillText(mk.sub,lx+9,ly+33);
+      ctx.restore();
+    });
+
+    if(viewEl){
+      var deg=((angle*180/Math.PI)%360+360)%360;
+      var name=(deg<45||deg>=315)?'Front':(deg<135?'Side':(deg<225?'Back':'Side'));
+      if(viewEl.textContent!==name)viewEl.textContent=name;
+    }
+  }
+
+  function frame(t){
+    if(lastT===null)lastT=t;
+    var dt=t-lastT; lastT=t;
+    if(!paused&amp;&amp;!dragging&amp;&amp;!reduced){
+      angle=(angle+dt/PERIOD*Math.PI*2)%(Math.PI*2);
+      draw();
+    }
+    requestAnimationFrame(frame);
+  }
+  canvas.addEventListener('pointerenter',function(){paused=true;});
+  canvas.addEventListener('pointerleave',function(){paused=false;dragging=false;});
+  canvas.addEventListener('pointerdown',function(e){dragging=true;lastX=e.clientX;canvas.setPointerCapture&amp;&amp;canvas.setPointerCapture(e.pointerId);});
+  canvas.addEventListener('pointermove',function(e){
+    if(!dragging)return;
+    angle=(angle+(e.clientX-lastX)*0.012)%(Math.PI*2);
+    lastX=e.clientX; draw();
+  });
+  canvas.addEventListener('pointerup',function(){dragging=false;});
+  canvas.addEventListener('pointercancel',function(){dragging=false;});
+  window.addEventListener('resize',resize);
+  resize();
+  if(!reduced)requestAnimationFrame(frame);else draw();
 })();
 </script>
 </body>
