@@ -258,12 +258,14 @@ footer button{border:1px solid var(--border);border-radius:999px;background:tran
       <span class=&quot;body-map-view&quot; id=&quot;body-map-view&quot;>Front</span>
     </div>
     <div class=&quot;body-map-wrap&quot;>
-      <canvas id=&quot;body-map-canvas&quot; role=&quot;img&quot; aria-label=&quot;Rotating diagram of a male body, arms out, with markers for asthma at the chest, gynaecomastia at the chest, and obesity at the abdomen&quot;></canvas>
+      <canvas id=&quot;body-map-canvas&quot; role=&quot;img&quot; aria-label=&quot;Rotating diagram of a male body, arms out, with red markers for asthma at the chest, gynaecomastia at the chest, obesity at the abdomen, internal haemorrhoid at the lower pelvis, and pilonidal disease at the tailbone&quot;></canvas>
     </div>
     <div class=&quot;body-map-legend&quot; aria-label=&quot;Marked areas&quot;>
-      <span><i style=&quot;background:#38bdf8&quot;></i>Asthma — lungs / chest</span>
-      <span><i style=&quot;background:#f472b6&quot;></i>Gynaecomastia — chest</span>
-      <span><i style=&quot;background:#f5b544&quot;></i>Obesity — abdomen / waist</span>
+      <span><i style=&quot;background:#ef4444&quot;></i>Asthma — lungs / chest</span>
+      <span><i style=&quot;background:#f87171&quot;></i>Gynaecomastia — chest</span>
+      <span><i style=&quot;background:#dc2626&quot;></i>Obesity — abdomen / waist</span>
+      <span><i style=&quot;background:#e11d48&quot;></i>Internal haemorrhoid — lower pelvis</span>
+      <span><i style=&quot;background:#b91c1c&quot;></i>Pilonidal disease — tailbone area</span>
     </div>
     <div class=&quot;body-map-meta&quot;>
       <span class=&quot;body-map-hint&quot;>Slowly rotating. Hover or touch to pause, drag to turn.</span>
@@ -1276,10 +1278,13 @@ render();
   var angle=0, paused=false, dragging=false, lastX=0, lastT=null, W=0, H=0, dpr=1;
   var PERIOD=24000; /* one slow 360-degree turn */
 
+  /* All markers red, per Josh: they are all negative things. */
   var markers=[
-    {label:'Asthma', sub:'lungs / chest', color:'#38bdf8', p:[-5.5,31,9.5], side:-1, ly:0.30},
-    {label:'Gynaecomastia', sub:'chest', color:'#f472b6', p:[7,35.5,9], side:1, ly:0.40},
-    {label:'Obesity', sub:'abdomen / waist', color:'#f5b544', p:[0,45,11.5], side:-1, ly:0.52}
+    {label:'Asthma', sub:'lungs / chest', color:'#ef4444', p:[-5,29,8.5], side:-1, ly:0.24},
+    {label:'Gynaecomastia', sub:'chest', color:'#f87171', p:[6.5,33,9], side:1, ly:0.34},
+    {label:'Obesity', sub:'abdomen / waist', color:'#dc2626', p:[0,43,12.5], side:-1, ly:0.46},
+    {label:'Internal haemorrhoid', sub:'lower pelvis', color:'#e11d48', p:[0,55,-6.5], side:1, ly:0.60},
+    {label:'Pilonidal disease', sub:'tailbone area', color:'#b91c1c', p:[0,49.5,-8.5], side:-1, ly:0.62}
   ];
 
   function resize(){
@@ -1293,60 +1298,134 @@ render();
     var c=Math.cos(angle), s=Math.sin(angle);
     return {x:cx+(p[0]*c+p[2]*s)*scale, y:top+p[1]*scale, depth:-p[0]*s+p[2]*c};
   }
-  function capsule(a,b,width,fill,stroke){
-    ctx.lineCap='round';
-    ctx.strokeStyle=stroke; ctx.lineWidth=width+2.5;
-    ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
-    ctx.strokeStyle=fill; ctx.lineWidth=width;
-    ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+  /* skin shading: light fixed upper-left in screen space, highlight
+     position shifts a little with rotation so the form turns in the light */
+  function skinGrad(x0,x1,shade){
+    var g=ctx.createLinearGradient(x0,0,x1,0);
+    var hl=0.38-0.14*Math.sin(angle);
+    if(shade>0){ /* far side limbs sit darker */
+      g.addColorStop(0,'#8a5a40'); g.addColorStop(hl,'#b57e5c'); g.addColorStop(1,'#7c4f36');
+    }else{
+      g.addColorStop(0,'#a06a4a'); g.addColorStop(Math.max(0.05,hl-0.18),'#d9a37e');
+      g.addColorStop(hl,'#eec39e'); g.addColorStop(Math.min(0.95,hl+0.3),'#d29a73');
+      g.addColorStop(1,'#96603f');
+    }
+    return g;
   }
+  var outline='rgba(70,40,24,.55)';
+
   function draw(){
     if(!W)return;
     ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.clearRect(0,0,W,H);
-    var scale=Math.min(H/112, W/118);
-    var cx=W/2, top=(H-104*scale)/2;
+    var scale=Math.min(H/108, W/112);
+    var cx=W/2, top=(H-101*scale)/2;
     var c=Math.cos(angle), s=Math.sin(angle);
     var front=c; /* 1 = facing viewer, -1 = back */
-    var body='#22313a', bodyLight='#2b3f4a', edge='rgba(159,176,168,.55)';
+    function P(x,y,z){return proj([x,y,z||0],cx,top,scale);}
 
     /* ground shadow */
-    ctx.fillStyle='rgba(0,0,0,.35)';
-    ctx.beginPath(); ctx.ellipse(cx,top+102*scale,26*scale,3.2*scale,0,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='rgba(0,0,0,.4)';
+    ctx.beginPath(); ctx.ellipse(cx,top+100*scale,25*scale,3*scale,0,0,Math.PI*2); ctx.fill();
 
-    function P(x,y,z){return proj([x,y,z||0],cx,top,scale);}
-    var shoulderL=P(-13,22), shoulderR=P(13,22);
-    var elbowL=P(-27,26), elbowR=P(27,26);
-    var wristL=P(-40,29), wristR=P(40,29);
-    var hipL=P(-8,53), hipR=P(8,53);
-    var kneeL=P(-9,75,1), kneeR=P(9,75,1);
-    var ankleL=P(-9,97), ankleR=P(9,97);
-    var armW=Math.max(7,6.2*scale), legW=Math.max(10,9*scale);
+    /* ---- tapered, shaded limb segment with a muscle belly ---- */
+    function limb(a,b,w1,w2,bulge,shade){
+      var dx=b.x-a.x, dy=b.y-a.y, len=Math.hypot(dx,dy)||1;
+      var px=-dy/len, py=dx/len;
+      var mx=(a.x+b.x)/2, my=(a.y+b.y)/2, mw=(w1+w2)/2+bulge;
+      ctx.beginPath();
+      ctx.moveTo(a.x+px*w1,a.y+py*w1);
+      ctx.quadraticCurveTo(mx+px*mw,my+py*mw,b.x+px*w2,b.y+py*w2);
+      ctx.quadraticCurveTo(b.x+dx/len*w2*0.9,b.y+dy/len*w2*0.9,b.x-px*w2,b.y-py*w2);
+      ctx.quadraticCurveTo(mx-px*(mw-bulge*0.7),my-py*(mw-bulge*0.7),a.x-px*w1,a.y-py*w1);
+      ctx.quadraticCurveTo(a.x-dx/len*w1*0.9,a.y-dy/len*w1*0.9,a.x+px*w1,a.y+py*w1);
+      ctx.closePath();
+      var ext=Math.max(w1,w2)*1.6;
+      ctx.fillStyle=skinGrad(Math.min(a.x,b.x)-ext,Math.max(a.x,b.x)+ext,shade);
+      ctx.fill(); ctx.strokeStyle=outline; ctx.lineWidth=1; ctx.stroke();
+      /* soft highlight along the limb */
+      ctx.save(); ctx.clip();
+      ctx.strokeStyle='rgba(255,230,200,.28)'; ctx.lineWidth=Math.max(2,w1*0.55); ctx.lineCap='round';
+      ctx.beginPath(); ctx.moveTo(a.x-px*w1*0.25,a.y-py*w1*0.25);
+      ctx.quadraticCurveTo(mx-px*mw*0.25,my-py*mw*0.25,b.x-px*w2*0.25,b.y-py*w2*0.25); ctx.stroke();
+      ctx.restore();
+    }
+    function ball(p,rx,ry,shade){
+      ctx.beginPath(); ctx.ellipse(p.x,p.y,rx,ry,0,0,Math.PI*2);
+      ctx.fillStyle=skinGrad(p.x-rx,p.x+rx,shade); ctx.fill();
+      ctx.strokeStyle=outline; ctx.lineWidth=1; ctx.stroke();
+    }
+    function hand(wr,dir,shade){
+      /* palm with simple finger separations, continuing the arm line */
+      var tip={x:wr.x+dir.x*6.4*scale,y:wr.y+dir.y*6.4*scale};
+      limb(wr,tip,1.9*scale,1.55*scale,0.25*scale,shade);
+      ctx.strokeStyle='rgba(70,40,24,.5)'; ctx.lineWidth=1;
+      for(var i=-1;i<=1;i++){
+        ctx.beginPath();
+        ctx.moveTo(tip.x-dir.x*2.2*scale-dir.y*i*0.9*scale,tip.y-dir.y*2.2*scale+dir.x*i*0.9*scale);
+        ctx.lineTo(tip.x-dir.y*i*1.05*scale,tip.y+dir.x*i*1.05*scale); ctx.stroke();
+      }
+      /* thumb */
+      var th={x:wr.x+dir.x*2.6*scale-dir.y*2*scale,y:wr.y+dir.y*2.6*scale+dir.x*2*scale};
+      limb({x:wr.x+dir.x*1.4*scale,y:wr.y+dir.y*1.4*scale},th,0.85*scale,0.65*scale,0.1*scale,shade);
+    }
+    function foot(ankle,sign,shade){
+      var toe=P(sign*8,98.6,8.5), heel=P(sign*8,98.8,-2.5);
+      var mid={x:(ankle.x+toe.x)/2,y:Math.max(ankle.y,toe.y)+0.6*scale};
+      ctx.beginPath();
+      ctx.moveTo(heel.x,heel.y-2.6*scale);
+      ctx.quadraticCurveTo(ankle.x,ankle.y-1*scale,mid.x,mid.y-1.7*scale);
+      ctx.quadraticCurveTo(toe.x,toe.y-1.5*scale,toe.x,toe.y+0.4*scale);
+      ctx.quadraticCurveTo(toe.x,toe.y+1.3*scale,mid.x,mid.y+1.1*scale);
+      ctx.lineTo(heel.x,heel.y+1.1*scale);
+      ctx.quadraticCurveTo(heel.x-1.2*scale,heel.y-0.6*scale,heel.x,heel.y-2.6*scale);
+      ctx.closePath();
+      ctx.fillStyle=skinGrad(Math.min(heel.x,toe.x)-3*scale,Math.max(heel.x,toe.x)+3*scale,shade);
+      ctx.fill(); ctx.strokeStyle=outline; ctx.lineWidth=1; ctx.stroke();
+      if(front>0.3){ /* toe hints from the front */
+        ctx.save(); ctx.globalAlpha=front*0.5; ctx.strokeStyle='rgba(70,40,24,.6)';
+        [-0.8,0,0.8].forEach(function(o){
+          ctx.beginPath(); ctx.moveTo(toe.x+o*scale,toe.y-0.9*scale);
+          ctx.lineTo(toe.x+o*scale,toe.y+0.7*scale); ctx.stroke();
+        });
+        ctx.restore();
+      }
+    }
 
-    function arm(sh,el,wr){
-      capsule(sh,el,armW,body,edge); capsule(el,wr,armW*0.85,body,edge);
-      ctx.fillStyle=bodyLight; ctx.strokeStyle=edge; ctx.lineWidth=1.2;
-      ctx.beginPath(); ctx.arc(wr.x,wr.y,armW*0.52,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    var joints={};
+    [-1,1].forEach(function(sign){
+      var k=sign<0?'L':'R';
+      joints[k]={
+        sh:P(sign*12,20.5,0), el:P(sign*25,24.5,-0.5), wr:P(sign*36.5,27.5,0),
+        hip:P(sign*7,52,0), knee:P(sign*7.6,74,1.2), ankle:P(sign*8,95,0), sign:sign
+      };
+    });
+    var sides=[joints.L,joints.R].sort(function(a,b){return a.sh.depth-b.sh.depth;});
+    function arm(j,shade){
+      limb(j.sh,j.el,3.6*scale,2.5*scale,0.9*scale,shade);          /* upper arm / biceps */
+      ball(j.el,2.45*scale,2.45*scale,shade);                        /* elbow */
+      limb(j.el,j.wr,2.7*scale,1.8*scale,0.75*scale,shade);          /* forearm */
+      var dx=j.wr.x-j.el.x, dy=j.wr.y-j.el.y, len=Math.hypot(dx,dy)||1;
+      hand(j.wr,{x:dx/len,y:dy/len},shade);
+      ball(j.sh,4.3*scale,4.6*scale,shade);                          /* deltoid cap */
     }
-    function leg(hip,knee,ankle){
-      capsule(hip,knee,legW,body,edge); capsule(knee,ankle,legW*0.78,body,edge);
-      /* foot */
-      var toe=P(ankle===ankleL?-9:9,99,7);
-      capsule(ankle,toe,legW*0.55,bodyLight,edge);
+    function leg(j,shade){
+      limb(j.hip,j.knee,5.6*scale,3.6*scale,1.5*scale,shade);        /* thigh / quadriceps */
+      ball(j.knee,3.5*scale,3.3*scale,shade);                        /* knee */
+      var calf=P(j.sign*7.9,84,-2.2);
+      limb(j.knee,calf,3.6*scale,3.9*scale,0.7*scale,shade);         /* calf belly */
+      limb(calf,j.ankle,3.7*scale,2*scale,0.3*scale,shade);
+      foot(j.ankle,j.sign,shade);
     }
-    var arms=[{sh:shoulderL,el:elbowL,wr:wristL},{sh:shoulderR,el:elbowR,wr:wristR}];
-    var legs=[{hip:hipL,knee:kneeL,ankle:ankleL},{hip:hipR,knee:kneeR,ankle:ankleR}];
-    arms.sort(function(a,b){return a.sh.depth-b.sh.depth;});
-    legs.sort(function(a,b){return a.hip.depth-b.hip.depth;});
     /* far limbs first */
-    leg(legs[0].hip,legs[0].knee,legs[0].ankle);
-    arm(arms[0].sh,arms[0].el,arms[0].wr);
+    leg(sides[0],1); arm(sides[0],1);
 
-    /* torso: stacked widths/depths so it reads front, side and back */
+    /* ---- torso: stacked elliptical rows, honest soft abdomen ---- */
     var rows=[
-      {y:19,w:8.5,d:5.5,z:0},{y:23,w:13.5,d:7.5,z:0},{y:30,w:15,d:9,z:0.5},
-      {y:37,w:15.5,d:10,z:1.2},{y:44,w:16.5,d:11,z:2},{y:51,w:13.5,d:8.5,z:0.8},
-      {y:57,w:12,d:7.5,z:0}
+      {y:17.5,w:6.5,d:4.5,z:-0.5},{y:20,w:12.5,d:6.5,z:-0.5},{y:24,w:14.5,d:8,z:0},
+      {y:29,w:15,d:9,z:0.6},{y:34,w:15,d:9.8,z:1.4},{y:39,w:15.5,d:11,z:2.6},
+      {y:44,w:16,d:12,z:3.6},{y:48.5,w:15,d:11,z:2.8},{y:52.5,w:13.5,d:9.5,z:1.2},
+      {y:56.5,w:12,d:8.5,z:0.2}
     ];
     var left=[],right=[];
     rows.forEach(function(r){
@@ -1355,85 +1434,251 @@ render();
       left.push({x:centre-half,y:top+r.y*scale});
       right.push({x:centre+half,y:top+r.y*scale});
     });
-    var grad=ctx.createLinearGradient(cx-18*scale,0,cx+18*scale,0);
-    grad.addColorStop(0,'#1b2830'); grad.addColorStop(0.5,front>=0?'#304652':'#273a44'); grad.addColorStop(1,'#1b2830');
+    function torsoPath(){
+      ctx.beginPath();
+      ctx.moveTo(left[0].x,left[0].y);
+      for(var i=1;i<left.length;i++){
+        var mx=(left[i-1].x+left[i].x)/2, my=(left[i-1].y+left[i].y)/2;
+        ctx.quadraticCurveTo(left[i-1].x,left[i-1].y,mx,my);
+      }
+      ctx.lineTo(left[left.length-1].x,left[left.length-1].y);
+      ctx.lineTo(right[right.length-1].x,right[right.length-1].y);
+      for(var j=right.length-2;j>=0;j--){
+        var mx2=(right[j+1].x+right[j].x)/2, my2=(right[j+1].y+right[j].y)/2;
+        ctx.quadraticCurveTo(right[j+1].x,right[j+1].y,mx2,my2);
+      }
+      ctx.closePath();
+    }
+    torsoPath();
+    ctx.fillStyle=skinGrad(cx-17*scale,cx+17*scale,0); ctx.fill();
+    ctx.strokeStyle=outline; ctx.lineWidth=1.1; ctx.stroke();
+
+    /* torso modelling, clipped to the silhouette */
+    ctx.save(); torsoPath(); ctx.clip();
+    function soft(p,rx,ry,rgba){
+      var g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,Math.max(rx,ry));
+      g.addColorStop(0,rgba); g.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.save(); ctx.translate(p.x,p.y); ctx.scale(1,ry/rx); ctx.translate(-p.x,-p.y);
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(p.x,p.y,rx,0,Math.PI*2); ctx.fill(); ctx.restore();
+    }
+    if(front>0.08){
+      ctx.globalAlpha=Math.min(1,front);
+      /* pectorals, soft rather than chiselled */
+      [-1,1].forEach(function(sign){
+        soft(P(sign*7,30.5,8.6),7.5*scale,5*scale,'rgba(255,226,196,.35)');
+        soft(P(sign*7,35,9),7*scale,3.4*scale,'rgba(96,52,30,.30)'); /* under-chest shadow */
+        /* gentle chest mound + nipple, clinical and understated */
+        var np=P(sign*6.8,33.4,9.4);
+        ctx.fillStyle='rgba(150,90,70,.55)';
+        ctx.beginPath(); ctx.arc(np.x,np.y,0.75*scale,0,Math.PI*2); ctx.fill();
+        /* clavicle */
+        ctx.strokeStyle='rgba(96,52,30,.35)'; ctx.lineWidth=1.1;
+        var c1=P(sign*1.6,21.6,6.2), c2=P(sign*10.5,22.4,3.4);
+        ctx.beginPath(); ctx.moveTo(c1.x,c1.y);
+        ctx.quadraticCurveTo((c1.x+c2.x)/2,(c1.y+c2.y)/2-1.2*scale,c2.x,c2.y); ctx.stroke();
+      });
+      /* sternum + faint upper-abdominal hint, fading into the belly */
+      ctx.strokeStyle='rgba(96,52,30,.30)'; ctx.lineWidth=1.1;
+      var st1=P(0,24,8.4), st2=P(0,37,11.6);
+      ctx.beginPath(); ctx.moveTo(st1.x,st1.y); ctx.lineTo(st2.x,st2.y); ctx.stroke();
+      /* rounded abdomen: highlight on the crown, shadow beneath */
+      soft(P(-2,42,12.2),10*scale,8*scale,'rgba(255,230,200,.38)');
+      soft(P(0,50,10.6),11*scale,4.5*scale,'rgba(96,52,30,.34)');
+      var navel=P(0,45.5,12.4);
+      ctx.fillStyle='rgba(80,44,26,.65)';
+      ctx.beginPath(); ctx.ellipse(navel.x,navel.y,0.65*scale,0.95*scale,0,0,Math.PI*2); ctx.fill();
+      /* love-handle shading at the waist */
+      [-1,1].forEach(function(sign){
+        soft(P(sign*14.5,47,3),4.5*scale,6*scale,'rgba(96,52,30,.28)');
+      });
+      ctx.globalAlpha=1;
+    }
+    if(front<-0.08){
+      ctx.globalAlpha=Math.min(1,-front);
+      /* trapezius, shoulder blades, spine, lower-back dimples */
+      soft(P(0,23,-7),10*scale,5.5*scale,'rgba(255,226,196,.26)');
+      [-1,1].forEach(function(sign){
+        soft(P(sign*7,29,-8.4),6*scale,7*scale,'rgba(96,52,30,.26)');
+        soft(P(sign*7,54,-8),6.5*scale,5*scale,'rgba(255,226,196,.20)'); /* glute hint above shorts */
+        var dim=P(sign*3.4,49.5,-9.6);
+        ctx.fillStyle='rgba(80,44,26,.45)';
+        ctx.beginPath(); ctx.arc(dim.x,dim.y,0.6*scale,0,Math.PI*2); ctx.fill();
+      });
+      ctx.strokeStyle='rgba(80,44,26,.45)'; ctx.lineWidth=1.2;
+      var sp1=P(0,20,-6.4), sp2=P(0,50,-10.2);
+      ctx.beginPath(); ctx.moveTo(sp1.x,sp1.y);
+      ctx.quadraticCurveTo(P(0,35,-9.6).x,P(0,35,-9.6).y,sp2.x,sp2.y); ctx.stroke();
+      ctx.globalAlpha=1;
+    }
+    /* side light wrap so profile views keep form */
+    soft({x:cx-9*scale,y:top+36*scale},13*scale,22*scale,'rgba(255,232,205,.16)');
+    ctx.restore();
+
+    /* ---- fitted shorts ---- */
+    var waistHalf=Math.sqrt(Math.pow(15.2*c,2)+Math.pow(11.2*s,2))*scale;
+    var waistC=cx+2.6*s*scale;
+    var hemHalf=Math.sqrt(Math.pow(13.4*c,2)+Math.pow(9.4*s,2))*scale;
+    var hemC=cx+0.6*s*scale;
+    function shortsPath(){
+      ctx.beginPath();
+      ctx.moveTo(waistC-waistHalf,top+47.5*scale);
+      ctx.quadraticCurveTo(waistC,top+49.3*scale,waistC+waistHalf,top+47.5*scale);
+      ctx.lineTo(hemC+hemHalf,top+61*scale);
+      ctx.lineTo(hemC+2.6*scale*Math.abs(c)+1.2*scale,top+61*scale);
+      ctx.lineTo(hemC,top+56.8*scale);
+      ctx.lineTo(hemC-2.6*scale*Math.abs(c)-1.2*scale,top+61*scale);
+      ctx.lineTo(hemC-hemHalf,top+61*scale);
+      ctx.closePath();
+    }
+    shortsPath();
+    var sg=ctx.createLinearGradient(cx-16*scale,0,cx+16*scale,0);
+    sg.addColorStop(0,'#1c2b33'); sg.addColorStop(0.38-0.14*s,'#3d5563'); sg.addColorStop(1,'#16222a');
+    ctx.fillStyle=sg; ctx.fill();
+    ctx.strokeStyle='rgba(10,16,20,.7)'; ctx.lineWidth=1.1; ctx.stroke();
+    ctx.save(); shortsPath(); ctx.clip();
+    /* waistband + hem bands */
+    ctx.fillStyle='rgba(0,0,0,.35)';
+    ctx.fillRect(cx-18*scale,top+47.5*scale,36*scale,2.6*scale);
+    ctx.fillRect(cx-18*scale,top+59.2*scale,36*scale,1.8*scale);
+    if(front>0.15){ /* drawstring + fly seam */
+      ctx.globalAlpha=Math.min(1,front);
+      ctx.strokeStyle='rgba(220,230,225,.75)'; ctx.lineWidth=1.3; ctx.lineCap='round';
+      var ds=P(0,50.4,11);
+      [-1,1].forEach(function(sign){
+        ctx.beginPath(); ctx.moveTo(ds.x,ds.y);
+        ctx.quadraticCurveTo(ds.x+sign*1.6*scale,ds.y+2*scale,ds.x+sign*1.1*scale,ds.y+3.6*scale); ctx.stroke();
+      });
+      ctx.strokeStyle='rgba(0,0,0,.4)';
+      var f1=P(0,51,11.2), f2=P(0,56.6,9);
+      ctx.beginPath(); ctx.moveTo(f1.x,f1.y); ctx.lineTo(f2.x,f2.y); ctx.stroke();
+      ctx.globalAlpha=1;
+    }
+    if(front<-0.15){ /* back centre seam */
+      ctx.globalAlpha=Math.min(1,-front);
+      ctx.strokeStyle='rgba(0,0,0,.45)'; ctx.lineWidth=1.2;
+      var b1=P(0,48.4,-11), b2=P(0,56.8,-8.8);
+      ctx.beginPath(); ctx.moveTo(b1.x,b1.y); ctx.lineTo(b2.x,b2.y); ctx.stroke();
+      ctx.globalAlpha=1;
+    }
+    ctx.restore();
+
+    /* ---- neck, traps, head ---- */
+    [-1,1].forEach(function(sign){ /* trapezius slopes */
+      var t1=P(sign*2.2,15.5,-0.5), t2=P(sign*11.5,20.5,-0.5), t3=P(sign*3,20,2);
+      ctx.beginPath(); ctx.moveTo(t1.x,t1.y); ctx.lineTo(t2.x,t2.y); ctx.lineTo(t3.x,t3.y); ctx.closePath();
+      ctx.fillStyle=skinGrad(Math.min(t1.x,t2.x),Math.max(t1.x,t2.x),0); ctx.fill();
+    });
+    limb(P(0,13.5,0.4),P(0,19,0.2),3.1*scale,3.6*scale,0.15*scale,0); /* neck */
+    if(Math.abs(s)>0.55){ /* Adam's apple in profile */
+      var aa=P(0,16.2,3.6);
+      ctx.fillStyle='rgba(96,52,30,.35)';
+      ctx.beginPath(); ctx.arc(aa.x,aa.y,0.8*scale,0,Math.PI*2); ctx.fill();
+    }
+    var headC=P(0,7.6,0.3);
+    var headRx=Math.sqrt(Math.pow(5.3*c,2)+Math.pow(6*s,2))*scale;
+    var headRy=6.9*scale; /* head ~1/7.4 of figure height */
+    function headPath(){
+      ctx.beginPath();
+      ctx.moveTo(headC.x-headRx,headC.y-1.6*scale);
+      ctx.bezierCurveTo(headC.x-headRx,headC.y-headRy*1.02,headC.x-headRx*0.45,headC.y-headRy,headC.x,headC.y-headRy);
+      ctx.bezierCurveTo(headC.x+headRx*0.45,headC.y-headRy,headC.x+headRx,headC.y-headRy*1.02,headC.x+headRx,headC.y-1.6*scale);
+      /* cheeks tapering to a jaw and chin */
+      ctx.bezierCurveTo(headC.x+headRx*0.96,headC.y+headRy*0.42,headC.x+headRx*0.58,headC.y+headRy*0.92,headC.x,headC.y+headRy);
+      ctx.bezierCurveTo(headC.x-headRx*0.58,headC.y+headRy*0.92,headC.x-headRx*0.96,headC.y+headRy*0.42,headC.x-headRx,headC.y-1.6*scale);
+      ctx.closePath();
+    }
+    /* ears, fading as each turns away */
+    [-1,1].forEach(function(sign){
+      var ear=P(sign*5.3,8.2,-0.2);
+      var ea=Math.max(0,Math.min(1,(ear.depth+3)/6));
+      if(ea<0.05)return;
+      ctx.save(); ctx.globalAlpha=ea;
+      ctx.beginPath(); ctx.ellipse(ear.x,ear.y,1.05*scale,1.7*scale,0,0,Math.PI*2);
+      ctx.fillStyle=skinGrad(ear.x-scale,ear.x+scale,0); ctx.fill();
+      ctx.strokeStyle=outline; ctx.lineWidth=0.9; ctx.stroke();
+      ctx.strokeStyle='rgba(96,52,30,.5)';
+      ctx.beginPath(); ctx.ellipse(ear.x,ear.y,0.5*scale,0.95*scale,0,0,Math.PI*2); ctx.stroke();
+      ctx.restore();
+    });
+    headPath();
+    ctx.fillStyle=skinGrad(headC.x-headRx,headC.x+headRx,0); ctx.fill();
+    ctx.strokeStyle=outline; ctx.lineWidth=1; ctx.stroke();
+
+    ctx.save(); headPath(); ctx.clip();
+    /* cheek / jaw modelling */
+    soft({x:headC.x-headRx*0.35,y:headC.y+headRy*0.25},headRx*0.75,headRy*0.55,'rgba(255,230,200,.30)');
+    soft({x:headC.x+headRx*0.8,y:headC.y+headRy*0.3},headRx*0.6,headRy*0.7,'rgba(96,52,30,.26)');
+    if(front>0.1){
+      ctx.globalAlpha=Math.min(1,front);
+      /* light stubble / goatee hint around mouth and jaw */
+      soft(P(0,11.6,5.2),3.6*scale,2.6*scale,'rgba(52,38,30,.30)');
+      soft(P(0,13.4,4.4),3*scale,1.7*scale,'rgba(52,38,30,.26)');
+      /* nose: bridge shadow, tip, nostril base */
+      var nb=P(0.55,8.6,6), nt=P(0,10.1,6.6);
+      ctx.strokeStyle='rgba(96,52,30,.55)'; ctx.lineWidth=1.1; ctx.lineCap='round';
+      ctx.beginPath(); ctx.moveTo(nb.x,nb.y); ctx.lineTo(nt.x,nt.y); ctx.stroke();
+      ctx.beginPath(); ctx.arc(nt.x,nt.y+0.55*scale,0.95*scale,Math.PI*0.15,Math.PI*0.85); ctx.stroke();
+      soft(P(-0.8,9.9,6.2),1.1*scale,1.6*scale,'rgba(255,236,210,.5)');
+      /* mouth */
+      var m1=P(-1.7,12.1,5.5), m2=P(1.7,12.1,5.5);
+      ctx.strokeStyle='rgba(120,62,52,.8)'; ctx.lineWidth=1.4;
+      ctx.beginPath(); ctx.moveTo(m1.x,m1.y);
+      ctx.quadraticCurveTo((m1.x+m2.x)/2,(m1.y+m2.y)/2+0.55*scale,m2.x,m2.y); ctx.stroke();
+      ctx.globalAlpha=1;
+    }
+    /* short dark hair: cap over crown, fuller at the back */
+    var hairDrop=front>=0? (2.6-1.5*front) : (2.6+3.4*(-front));
     ctx.beginPath();
-    ctx.moveTo(left[0].x,left[0].y);
-    for(var i=1;i<left.length;i++){
-      var mx=(left[i-1].x+left[i].x)/2, my=(left[i-1].y+left[i].y)/2;
-      ctx.quadraticCurveTo(left[i-1].x,left[i-1].y,mx,my);
-    }
-    ctx.lineTo(left[left.length-1].x,left[left.length-1].y);
-    ctx.lineTo(right[right.length-1].x,right[right.length-1].y);
-    for(var j=right.length-2;j>=0;j--){
-      var mx2=(right[j+1].x+right[j].x)/2, my2=(right[j+1].y+right[j].y)/2;
-      ctx.quadraticCurveTo(right[j+1].x,right[j+1].y,mx2,my2);
-    }
+    ctx.moveTo(headC.x-headRx*1.01,headC.y-0.6*scale);
+    ctx.bezierCurveTo(headC.x-headRx*1.02,headC.y-headRy*1.06,headC.x-headRx*0.45,headC.y-headRy*1.03,headC.x,headC.y-headRy*1.03);
+    ctx.bezierCurveTo(headC.x+headRx*0.45,headC.y-headRy*1.03,headC.x+headRx*1.02,headC.y-headRy*1.06,headC.x+headRx*1.01,headC.y-0.6*scale);
+    ctx.bezierCurveTo(headC.x+headRx*0.7,headC.y-headRy+hairDrop*scale,headC.x-headRx*0.7,headC.y-headRy+hairDrop*scale,headC.x-headRx*1.01,headC.y-0.6*scale);
     ctx.closePath();
-    ctx.fillStyle=grad; ctx.fill();
-    ctx.strokeStyle=edge; ctx.lineWidth=1.4; ctx.stroke();
+    var hg=ctx.createLinearGradient(headC.x-headRx,0,headC.x+headRx,0);
+    hg.addColorStop(0,'#241812'); hg.addColorStop(0.4,'#4a3423'); hg.addColorStop(1,'#1d130d');
+    ctx.fillStyle=hg; ctx.fill();
+    /* hair sheen */
+    soft({x:headC.x-headRx*0.35,y:headC.y-headRy*0.72},headRx*0.55,headRy*0.3,'rgba(255,220,180,.18)');
+    ctx.restore();
 
-    /* shorts / pelvis block, keeps the diagram clinical */
-    var pelvisHalf=Math.sqrt(Math.pow(13*c,2)+Math.pow(8.5*s,2))*scale;
-    ctx.fillStyle='#16211f';
-    ctx.beginPath();
-    ctx.moveTo(cx-pelvisHalf,top+50*scale);
-    ctx.lineTo(cx+pelvisHalf,top+50*scale);
-    ctx.lineTo(cx+pelvisHalf*0.88,top+60*scale);
-    ctx.lineTo(cx+2.2*scale*Math.abs(c),top+60*scale);
-    ctx.lineTo(cx,top+56*scale);
-    ctx.lineTo(cx-2.2*scale*Math.abs(c),top+60*scale);
-    ctx.lineTo(cx-pelvisHalf*0.88,top+60*scale);
-    ctx.closePath(); ctx.fill();
-    ctx.strokeStyle='rgba(159,176,168,.35)'; ctx.stroke();
-
-    /* front-only detail, fades as the body turns away */
+    /* eyes, brows and glasses on the front, fading toward the back */
     if(front>0.12){
-      ctx.save(); ctx.globalAlpha=Math.min(1,front)*0.55;
-      ctx.strokeStyle='#9fb0a8'; ctx.lineWidth=1.2;
+      ctx.save(); ctx.globalAlpha=Math.min(1,front*1.25);
       [-1,1].forEach(function(sign){
-        var a=P(sign*3,33,9.5), b=P(sign*10,34.5,7);
-        ctx.beginPath(); ctx.moveTo(a.x,a.y);
-        ctx.quadraticCurveTo((a.x+b.x)/2,(a.y+b.y)/2+2.4*scale,b.x,b.y); ctx.stroke();
+        var eye=P(sign*2.15,8.3,5.7);
+        /* brow */
+        ctx.strokeStyle='rgba(43,29,20,.85)'; ctx.lineWidth=Math.max(1.4,0.5*scale); ctx.lineCap='round';
+        var br1=P(sign*0.9,7.15,5.9), br2=P(sign*3.5,7.35,4.9);
+        ctx.beginPath(); ctx.moveTo(br1.x,br1.y);
+        ctx.quadraticCurveTo((br1.x+br2.x)/2,(br1.y+br2.y)/2-0.5*scale,br2.x,br2.y); ctx.stroke();
+        /* eye white + iris */
+        ctx.beginPath(); ctx.ellipse(eye.x,eye.y,0.95*scale,0.62*scale,0,0,Math.PI*2);
+        ctx.fillStyle='#f4efe8'; ctx.fill();
+        ctx.beginPath(); ctx.arc(eye.x,eye.y,0.42*scale,0,Math.PI*2);
+        ctx.fillStyle='#3b2a1c'; ctx.fill();
+        ctx.beginPath(); ctx.arc(eye.x-0.14*scale,eye.y-0.14*scale,0.13*scale,0,Math.PI*2);
+        ctx.fillStyle='#fff'; ctx.fill();
+        /* dark-framed glasses lens */
+        var gx=eye.x-1.75*scale, gy=eye.y-1.55*scale, gw=3.5*scale, gh=3.1*scale;
+        ctx.beginPath();
+        if(ctx.roundRect)ctx.roundRect(gx,gy,gw,gh,0.9*scale);else ctx.rect(gx,gy,gw,gh);
+        ctx.fillStyle='rgba(190,220,235,.13)'; ctx.fill();
+        ctx.strokeStyle='#20242a'; ctx.lineWidth=Math.max(1.6,0.55*scale); ctx.stroke();
+        /* temple arm back to the ear */
+        var ear=P(sign*5.3,7.9,-0.2);
+        ctx.beginPath(); ctx.moveTo(eye.x+sign*1.75*scale,eye.y-1.1*scale);
+        ctx.lineTo(ear.x,ear.y-0.5*scale); ctx.stroke();
       });
-      var navel=P(0,46,11.5);
-      ctx.beginPath(); ctx.arc(navel.x,navel.y,Math.max(1.6,0.55*scale),0,Math.PI*2);
-      ctx.fillStyle='#9fb0a8'; ctx.fill();
-      ctx.restore();
-    }
-    /* back detail */
-    if(front<-0.12){
-      ctx.save(); ctx.globalAlpha=Math.min(1,-front)*0.45;
-      ctx.strokeStyle='#9fb0a8'; ctx.lineWidth=1.2;
-      var t1=P(0,24,-7.5), t2=P(0,50,-8.5);
-      ctx.beginPath(); ctx.moveTo(t1.x,t1.y); ctx.lineTo(t2.x,t2.y); ctx.stroke();
-      ctx.restore();
-    }
-
-    /* neck and head */
-    capsule(P(0,16),P(0,22),Math.max(8,6.5*scale),body,edge);
-    var headC=P(0,9,0);
-    var headRx=Math.sqrt(Math.pow(7*c,2)+Math.pow(6*s,2))*scale;
-    var headRy=9*scale;
-    ctx.beginPath(); ctx.ellipse(headC.x,headC.y,headRx,headRy,0,0,Math.PI*2);
-    ctx.fillStyle=bodyLight; ctx.fill(); ctx.strokeStyle=edge; ctx.lineWidth=1.4; ctx.stroke();
-    if(front>0.25){
-      ctx.save(); ctx.globalAlpha=Math.min(1,front)*0.8; ctx.fillStyle='#cfe0d8';
-      [-1,1].forEach(function(sign){
-        var eye=P(sign*2.6,9,6);
-        ctx.beginPath(); ctx.arc(eye.x,eye.y,Math.max(1.3,0.45*scale),0,Math.PI*2); ctx.fill();
-      });
-      ctx.restore();
-    } else if(front<-0.25){
-      ctx.save(); ctx.globalAlpha=Math.min(1,-front)*0.5;
-      ctx.strokeStyle='#9fb0a8'; ctx.lineWidth=1.2;
-      ctx.beginPath(); ctx.ellipse(headC.x,headC.y-1.5*scale,headRx*0.82,headRy*0.78,0,Math.PI*1.05,Math.PI*1.95); ctx.stroke();
+      /* glasses bridge */
+      var gb1=P(-0.55,7.6,6), gb2=P(0.55,7.6,6);
+      ctx.strokeStyle='#20242a'; ctx.lineWidth=Math.max(1.6,0.55*scale);
+      ctx.beginPath(); ctx.moveTo(gb1.x,gb1.y);
+      ctx.quadraticCurveTo((gb1.x+gb2.x)/2,(gb1.y+gb2.y)/2-0.7*scale,gb2.x,gb2.y); ctx.stroke();
       ctx.restore();
     }
 
     /* near limbs over torso */
-    leg(legs[1].hip,legs[1].knee,legs[1].ankle);
-    arm(arms[1].sh,arms[1].el,arms[1].wr);
+    leg(sides[1],0); arm(sides[1],0);
 
     /* markers and labels */
     var fontSize=W<480?12.5:14;
@@ -1442,8 +1687,8 @@ render();
       var alpha=Math.max(0,Math.min(1,(pt.depth+1.5)/7));
       if(alpha<=0.02)return;
       ctx.save(); ctx.globalAlpha=alpha;
-      var labelW=mk.label.length>10?118:92;
-      if(W<480)labelW=Math.min(labelW,104);
+      var labelW=mk.label.length>16?150:(mk.label.length>10?118:92);
+      if(W<480)labelW=Math.min(labelW,128);
       var lx=mk.side<0?10:W-10-labelW;
       var ly=H*mk.ly;
       var anchorX=mk.side<0?lx+labelW:lx;
