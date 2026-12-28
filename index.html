@@ -74,19 +74,19 @@
     <div class="grid" id="grid"></div>
   </div>
   <section id="health-panel" hidden>
-    <iframe id="health-frame" title="Health dashboard" srcdoc="&lt;!doctype html&gt;
-&lt;html lang=&quot;en-AU&quot;&gt;
-&lt;head&gt;
-&lt;meta charset=&quot;utf-8&quot;&gt;
-&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
-&lt;meta name=&quot;robots&quot; content=&quot;noindex, nofollow&quot;&gt;
-&lt;meta name=&quot;color-scheme&quot; content=&quot;dark&quot;&gt;
-&lt;link rel=&quot;icon&quot; href=&quot;data:,&quot;&gt;
-&lt;title&gt;J&#x27;s 2027 Training&lt;/title&gt;
-&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
-&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
-&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
-&lt;style&gt;
+    <iframe id="health-frame" title="Health dashboard" srcdoc="<!doctype html>
+<html lang=&quot;en-AU&quot;>
+<head>
+<meta charset=&quot;utf-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;>
+<meta name=&quot;robots&quot; content=&quot;noindex, nofollow&quot;>
+<meta name=&quot;color-scheme&quot; content=&quot;dark&quot;>
+<link rel=&quot;icon&quot; href=&quot;data:,&quot;>
+<title>J's 2027 Training</title>
+<link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;>
+<link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin>
+<link href=&quot;https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Barlow:wght@400;500;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;>
+<style>
 :root{
   --bg:#0a0d0f;--surface:#12171a;--surface2:#171e22;--text:#eef4ef;--dim:#9fb0a8;--faint:#7d8f87;
   --border:#232d33;--accent:#b8e62e;--on-accent:#131a05;--cyan:#38bdf8;--amber:#f5b544;--pink:#f472b6;--radius:14px;
@@ -107,7 +107,7 @@ h1{margin:.15rem 0 0;font-size:clamp(2.4rem,7vw,3.4rem);line-height:.95;font-wei
 .btn-ghost{border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--dim);padding:.6rem 1.2rem;font-weight:700}
 .hero{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;overflow:hidden;border:1px solid var(--border);border-radius:var(--radius);background:var(--border);margin-bottom:1rem}
 @media(min-width:64rem){.hero{grid-template-columns:repeat(4,1fr)}}
-.hero&gt;div{background:var(--surface);padding:1rem}
+.hero>div{background:var(--surface);padding:1rem}
 .hero .lab{margin:0;font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
 .hero .val{margin:.25rem 0 0;font-size:3.1rem;line-height:1;font-weight:700}
 .hero .val small{margin-left:.25rem;font-size:1.1rem;font-weight:600;color:var(--dim)}
@@ -183,7 +183,7 @@ input.inp{width:100%;border:1px solid var(--border);border-radius:.55rem;backgro
 input.inp:focus{border-color:var(--accent);outline:none}
 .err{margin:.8rem 0 0;color:var(--amber);font-weight:600;font-size:.92rem}
 .actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
-.stack&gt;*+*{margin-top:.75rem}
+.stack>*+*{margin-top:.75rem}
 .plan-title{margin:0;font-size:1.9rem;line-height:1.1;font-weight:700}
 .countdown-days{font-size:4.2rem;line-height:.95;font-weight:700}
 .countdown-days small{margin-left:.35rem;font-size:1.3rem;font-weight:600;color:var(--dim)}
@@ -225,45 +225,46 @@ footer button{border:1px solid var(--border);border-radius:999px;background:tran
 .ladder div.hit{outline:2px solid var(--accent)}
 .ladder b{display:block}
 .best-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.75rem;margin-top:1rem}
-@media(prefers-reduced-motion:reduce){.bar i,.xp i{transition:none}}
-&lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-&lt;main&gt;
-  &lt;header&gt;
-    &lt;div&gt;
-      &lt;p class=&quot;date&quot; id=&quot;today-date&quot;&gt;&lt;/p&gt;
-      &lt;h1 class=&quot;cond&quot;&gt;J&amp;rsquo;s 2027 Training&lt;/h1&gt;
-    &lt;/div&gt;
-    &lt;button type=&quot;button&quot; class=&quot;btn-primary&quot; id=&quot;log-entry&quot;&gt;+ Log entry&lt;/button&gt;
-  &lt;/header&gt;
+.pb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.75rem;margin-top:.8rem}.pb{background:var(--surface2);border-radius:.7rem;padding:.8rem}.pb h3{margin:.1rem 0}.pb .time{font-size:1.7rem;font-weight:700}.band{border-radius:999px;padding:.1rem .6rem;font-weight:800;background:var(--cyan);color:#06202e}.pb details{margin-top:.4rem}.pb summary{cursor:pointer;color:var(--dim);font-weight:700}.pb li{margin:.3rem 0}.pb-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.75rem;margin-top:1rem}select.inp{width:100%}@media(prefers-reduced-motion:reduce){.bar i,.xp i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <p class=&quot;date&quot; id=&quot;today-date&quot;></p>
+      <h1 class=&quot;cond&quot;>J&amp;rsquo;s 2027 Training</h1>
+    </div>
+    <button type=&quot;button&quot; class=&quot;btn-primary&quot; id=&quot;log-entry&quot;>+ Log entry</button>
+  </header>
 
-  &lt;section class=&quot;hero&quot; aria-label=&quot;Today at a glance&quot; id=&quot;hero&quot;&gt;&lt;/section&gt;
+  <section class=&quot;hero&quot; aria-label=&quot;Today at a glance&quot; id=&quot;hero&quot;></section>
 
-  &lt;section class=&quot;card levels&quot; id=&quot;levels&quot; aria-label=&quot;Gamified levels&quot;&gt;&lt;/section&gt;
-  &lt;div id=&quot;form-slot&quot;&gt;&lt;/div&gt;
+  <section class=&quot;card levels&quot; id=&quot;levels&quot; aria-label=&quot;Gamified levels&quot;></section>
+  <section class=&quot;card levels&quot; id=&quot;pbs&quot; aria-label=&quot;Running and rowing personal bests&quot;></section>
+  <div id=&quot;form-slot&quot;></div>
 
-  &lt;div class=&quot;grid&quot; id=&quot;cards&quot;&gt;&lt;/div&gt;
+  <div class=&quot;grid&quot; id=&quot;cards&quot;></div>
 
-  &lt;section class=&quot;card history&quot; aria-label=&quot;Recent entries&quot;&gt;
-    &lt;div class=&quot;card-head&quot; style=&quot;margin-bottom:0&quot;&gt;
-      &lt;h2&gt;Recent entries&lt;/h2&gt;
-      &lt;span id=&quot;history-toggle&quot;&gt;&lt;/span&gt;
-    &lt;/div&gt;
-    &lt;div id=&quot;history-body&quot;&gt;&lt;/div&gt;
-  &lt;/section&gt;
+  <section class=&quot;card history&quot; aria-label=&quot;Recent entries&quot;>
+    <div class=&quot;card-head&quot; style=&quot;margin-bottom:0&quot;>
+      <h2>Recent entries</h2>
+      <span id=&quot;history-toggle&quot;></span>
+    </div>
+    <div id=&quot;history-body&quot;></div>
+  </section>
 
-  &lt;footer&gt;
-    &lt;span&gt;Entries save in this browser, on this device.&lt;/span&gt;
-    &lt;span class=&quot;spacer&quot;&gt;&lt;/span&gt;
-    &lt;button type=&quot;button&quot; id=&quot;export-btn&quot;&gt;Export backup&lt;/button&gt;
-    &lt;button type=&quot;button&quot; id=&quot;import-btn&quot;&gt;Import backup&lt;/button&gt;
-    &lt;input type=&quot;file&quot; id=&quot;import-file&quot; accept=&quot;application/json,.json&quot; hidden aria-label=&quot;Import backup file&quot;&gt;
-  &lt;/footer&gt;
-  &lt;p class=&quot;err&quot; id=&quot;footer-msg&quot; role=&quot;status&quot; hidden&gt;&lt;/p&gt;
-&lt;/main&gt;
+  <footer>
+    <span>Entries save in this browser, on this device.</span>
+    <span class=&quot;spacer&quot;></span>
+    <button type=&quot;button&quot; id=&quot;export-btn&quot;>Export backup</button>
+    <button type=&quot;button&quot; id=&quot;import-btn&quot;>Import backup</button>
+    <input type=&quot;file&quot; id=&quot;import-file&quot; accept=&quot;application/json,.json&quot; hidden aria-label=&quot;Import backup file&quot;>
+  </footer>
+  <p class=&quot;err&quot; id=&quot;footer-msg&quot; role=&quot;status&quot; hidden></p>
+</main>
 
-&lt;script&gt;
+<script>
 (function(){
 &quot;use strict&quot;;
 var KEY=&quot;j-2027-training-v1&quot;;
@@ -271,7 +272,7 @@ var TARGETS={weight:83.1,beep:7,plasma:6};
 var KIND_LABEL={hrv:&quot;HRV&quot;,rhr:&quot;Resting HR&quot;,weight:&quot;Weight&quot;,workout:&quot;Workout&quot;,beep:&quot;Beep test&quot;,plasma:&quot;Plasma donation&quot;};
 var KINDS=Object.keys(KIND_LABEL);
 var DEFAULT_CHECKLIST=[
-  {id:&quot;session&quot;,label:&quot;Complete today&#x27;s session&quot;,auto:&quot;workout&quot;},
+  {id:&quot;session&quot;,label:&quot;Complete today's session&quot;,auto:&quot;workout&quot;},
   {id:&quot;mobility&quot;,label:&quot;Mobility / stretch&quot;,auto:&quot;&quot;},
   {id:&quot;hrv&quot;,label:&quot;Log morning HRV&quot;,auto:&quot;hrv&quot;},
   {id:&quot;rhr&quot;,label:&quot;Log resting HR&quot;,auto:&quot;rhr&quot;}
@@ -306,7 +307,7 @@ function normalise(p){
       if(rhr!=null)logs.push({id:id,kind:&quot;rhr&quot;,date:l.date,value:rhr,value2:null,label:&quot;&quot;,notes:str(l.notes)});
       return;
     }
-    if(KINDS.indexOf(l.kind)&lt;0)return;
+    if(KINDS.indexOf(l.kind)<0)return;
     logs.push({id:id,kind:l.kind,date:l.date,
       value:numOrNull(l.value),value2:numOrNull(l.value2),
       label:str(l.label),notes:str(l.notes)});
@@ -314,7 +315,7 @@ function normalise(p){
   var items=(Array.isArray(checklist.items)?checklist.items:[])
     .filter(function(it){return it&amp;&amp;typeof it===&quot;object&quot;&amp;&amp;str(it.id)&amp;&amp;str(it.label);})
     .map(function(it){return {id:str(it.id),label:str(it.label),
-      auto:KINDS.indexOf(it.auto)&gt;=0?it.auto:&quot;&quot;};});
+      auto:KINDS.indexOf(it.auto)>=0?it.auto:&quot;&quot;};});
   if(!Array.isArray(checklist.items))items=DEFAULT_CHECKLIST.slice();
   var done={};
   if(checklist.date===todayStr()&amp;&amp;checklist.done&amp;&amp;typeof checklist.done===&quot;object&quot;){
@@ -330,7 +331,10 @@ function normalise(p){
     target:{title:str(target.title),date:dateOk(target.date)?target.date:&quot;&quot;},
     checklist:{date:todayStr(),items:items,done:done},
     bests:(function(){var b=(p&amp;&amp;typeof p.bests===&quot;object&quot;&amp;&amp;p.bests)||{};var o={};
-      [&quot;beep&quot;,&quot;pushups&quot;,&quot;situps&quot;,&quot;pullups&quot;,&quot;weight&quot;,&quot;plasma&quot;].forEach(function(k){o[k]=numOrNull(b[k]);});return o;})()
+      [&quot;beep&quot;,&quot;pushups&quot;,&quot;situps&quot;,&quot;pullups&quot;,&quot;weight&quot;,&quot;plasma&quot;].forEach(function(k){o[k]=numOrNull(b[k]);});return o;})(),
+    ageGroup:[&quot;20-29&quot;,&quot;30-34&quot;,&quot;35-39&quot;,&quot;40-44&quot;,&quot;45-49&quot;,&quot;50+&quot;].indexOf(p&amp;&amp;p.ageGroup)>=0?p.ageGroup:&quot;30-34&quot;,
+    pbs:(Array.isArray(p&amp;&amp;p.pbs)?p.pbs:[]).filter(function(x){return x&amp;&amp;typeof x===&quot;object&quot;&amp;&amp;dateOk(x.date)&amp;&amp;(x.sport===&quot;run&quot;||x.sport===&quot;row&quot;)&amp;&amp;str(x.dist)&amp;&amp;numOrNull(x.value)>0;})
+      .map(function(x,i){return {id:numOrNull(x.id)||Date.now()+i,sport:x.sport,dist:str(x.dist),date:x.date,value:numOrNull(x.value)};})
   };
 }
 function save(){ try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} }
@@ -346,14 +350,14 @@ function daysBetween(a,b){return Math.round((parseDate(b)-parseDate(a))/86400000
 function avg(a){return a.length?a.reduce(function(x,y){return x+y;},0)/a.length:null;}
 function clamp(n,lo,hi){return Math.max(lo,Math.min(hi,n));}
 function trimNum(n,dp){dp=dp==null?1:dp;return n.toFixed(dp).replace(/\.0$/,&quot;&quot;);}
-function esc(s){return String(s==null?&quot;&quot;:s).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g,function(c){return{&quot;&amp;&quot;:&quot;&amp;amp;&quot;,&quot;&lt;&quot;:&quot;&amp;lt;&quot;,&quot;&gt;&quot;:&quot;&amp;gt;&quot;,&#x27;&quot;&#x27;:&quot;&amp;quot;&quot;,&quot;&#x27;&quot;:&quot;&amp;#39;&quot;}[c];});}
+function esc(s){return String(s==null?&quot;&quot;:s).replace(/[&amp;<>&quot;']/g,function(c){return{&quot;&amp;&quot;:&quot;&amp;amp;&quot;,&quot;<&quot;:&quot;&amp;lt;&quot;,&quot;>&quot;:&quot;&amp;gt;&quot;,'&quot;':&quot;&amp;quot;&quot;,&quot;'&quot;:&quot;&amp;#39;&quot;}[c];});}
 
 function logs(){return state.logs.slice().sort(function(a,b){return b.date.localeCompare(a.date)||b.id-a.id;});}
 function byKind(k){return logs().filter(function(l){return l.kind===k;});}
 function latest(k){var l=byKind(k);return l.filter(function(x){return x.value!=null;})[0]||l[0];}
 function baseline(kind){
   var list=byKind(kind).filter(function(l){return l.value!=null;});
-  if(list.length&lt;2)return null;
+  if(list.length<2)return null;
   return avg(list.slice(1,15).map(function(l){return l.value;}));
 }
 function sessionLoad(l){
@@ -361,47 +365,47 @@ function sessionLoad(l){
 }
 
 function sparkline(values,color){
-  if(values.length&lt;2)return &quot;&quot;;
+  if(values.length<2)return &quot;&quot;;
   var w=260,h=44,min=Math.min.apply(null,values),max=Math.max.apply(null,values),span=(max-min)||1;
   var pts=values.map(function(v,i){
     var x=(i/(values.length-1))*(w-8)+4, y=h-6-((v-min)/span)*(h-14);
     return x.toFixed(1)+&quot;,&quot;+y.toFixed(1);
   });
   var last=pts[pts.length-1].split(&quot;,&quot;);
-  return &#x27;&lt;svg class=&quot;spark&quot; viewBox=&quot;0 0 &#x27;+w+&#x27; &#x27;+h+&#x27;&quot; preserveAspectRatio=&quot;none&quot; aria-hidden=&quot;true&quot;&gt;&#x27;
-    +&#x27;&lt;polyline points=&quot;&#x27;+pts.join(&quot; &quot;)+&#x27;&quot; fill=&quot;none&quot; stroke=&quot;&#x27;+color+&#x27;&quot; stroke-width=&quot;2.5&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/&gt;&#x27;
-    +&#x27;&lt;circle cx=&quot;&#x27;+last[0]+&#x27;&quot; cy=&quot;&#x27;+last[1]+&#x27;&quot; r=&quot;3.5&quot; fill=&quot;&#x27;+color+&#x27;&quot;/&gt;&lt;/svg&gt;&#x27;;
+  return '<svg class=&quot;spark&quot; viewBox=&quot;0 0 '+w+' '+h+'&quot; preserveAspectRatio=&quot;none&quot; aria-hidden=&quot;true&quot;>'
+    +'<polyline points=&quot;'+pts.join(&quot; &quot;)+'&quot; fill=&quot;none&quot; stroke=&quot;'+color+'&quot; stroke-width=&quot;2.5&quot; stroke-linejoin=&quot;round&quot; stroke-linecap=&quot;round&quot;/>'
+    +'<circle cx=&quot;'+last[0]+'&quot; cy=&quot;'+last[1]+'&quot; r=&quot;3.5&quot; fill=&quot;'+color+'&quot;/></svg>';
 }
 function bars(items,color,dense){
   var max=Math.max.apply(null,items.map(function(n){return n.value||0;}).concat([1]));
-  return &#x27;&lt;div class=&quot;bars&#x27;+(dense?&quot; dense&quot;:&quot;&quot;)+&#x27;&quot; aria-hidden=&quot;true&quot;&gt;&#x27;+items.map(function(n){
-    var fill=n.value!=null&amp;&amp;n.value&gt;0
-      ? &#x27;&lt;div class=&quot;fill&quot; style=&quot;height:&#x27;+Math.max(8,(n.value/max)*100)+&#x27;%;background:&#x27;+(n.color||color)+&#x27;&quot;&gt;&lt;/div&gt;&#x27; : &quot;&quot;;
-    return &#x27;&lt;div class=&quot;col&quot;&gt;&lt;div class=&quot;track&quot;&gt;&#x27;+fill+&#x27;&lt;/div&gt;&lt;span&gt;&#x27;+esc(n.label)+&#x27;&lt;/span&gt;&lt;/div&gt;&#x27;;
-  }).join(&quot;&quot;)+&quot;&lt;/div&gt;&quot;;
+  return '<div class=&quot;bars'+(dense?&quot; dense&quot;:&quot;&quot;)+'&quot; aria-hidden=&quot;true&quot;>'+items.map(function(n){
+    var fill=n.value!=null&amp;&amp;n.value>0
+      ? '<div class=&quot;fill&quot; style=&quot;height:'+Math.max(8,(n.value/max)*100)+'%;background:'+(n.color||color)+'&quot;></div>' : &quot;&quot;;
+    return '<div class=&quot;col&quot;><div class=&quot;track&quot;>'+fill+'</div><span>'+esc(n.label)+'</span></div>';
+  }).join(&quot;&quot;)+&quot;</div>&quot;;
 }
 function progressBar(pct,color){
   var c=clamp(pct,0,100);
-  return &#x27;&lt;div class=&quot;bar&quot; role=&quot;progressbar&quot; aria-valuenow=&quot;&#x27;+Math.round(c)+&#x27;&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;&gt;&lt;i style=&quot;width:&#x27;+c+&#x27;%;background:&#x27;+color+&#x27;&quot;&gt;&lt;/i&gt;&lt;/div&gt;&#x27;;
+  return '<div class=&quot;bar&quot; role=&quot;progressbar&quot; aria-valuenow=&quot;'+Math.round(c)+'&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot;><i style=&quot;width:'+c+'%;background:'+color+'&quot;></i></div>';
 }
 function ring(score,color){
   var r=52,c=2*Math.PI*r,pct=score==null?0:clamp(score,0,100);
-  return &#x27;&lt;div class=&quot;ring&quot; role=&quot;img&quot; aria-label=&quot;&#x27;
-    +(score==null?&quot;Readiness score not available yet&quot;:&quot;Readiness score &quot;+Math.round(score)+&quot; out of 100&quot;)+&#x27;&quot;&gt;&#x27;
-    +&#x27;&lt;svg viewBox=&quot;0 0 120 120&quot; aria-hidden=&quot;true&quot;&gt;&#x27;
-    +&#x27;&lt;circle cx=&quot;60&quot; cy=&quot;60&quot; r=&quot;&#x27;+r+&#x27;&quot; fill=&quot;none&quot; stroke=&quot;var(--surface2)&quot; stroke-width=&quot;10&quot;/&gt;&#x27;
-    +&#x27;&lt;circle cx=&quot;60&quot; cy=&quot;60&quot; r=&quot;&#x27;+r+&#x27;&quot; fill=&quot;none&quot; stroke=&quot;&#x27;+color+&#x27;&quot; stroke-width=&quot;10&quot; stroke-linecap=&quot;round&quot;&#x27;
-    +&#x27; stroke-dasharray=&quot;&#x27;+c.toFixed(1)+&#x27;&quot; stroke-dashoffset=&quot;&#x27;+(c*(1-pct/100)).toFixed(1)+&#x27;&quot;&#x27;
-    +&#x27; transform=&quot;rotate(-90 60 60)&quot;/&gt;&lt;/svg&gt;&#x27;
-    +&#x27;&lt;div class=&quot;ring-val&quot;&gt;&lt;strong class=&quot;cond&quot;&gt;&#x27;+(score==null?&quot;—&quot;:Math.round(score))+&#x27;&lt;/strong&gt;&lt;span&gt;Readiness&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&#x27;;
+  return '<div class=&quot;ring&quot; role=&quot;img&quot; aria-label=&quot;'
+    +(score==null?&quot;Readiness score not available yet&quot;:&quot;Readiness score &quot;+Math.round(score)+&quot; out of 100&quot;)+'&quot;>'
+    +'<svg viewBox=&quot;0 0 120 120&quot; aria-hidden=&quot;true&quot;>'
+    +'<circle cx=&quot;60&quot; cy=&quot;60&quot; r=&quot;'+r+'&quot; fill=&quot;none&quot; stroke=&quot;var(--surface2)&quot; stroke-width=&quot;10&quot;/>'
+    +'<circle cx=&quot;60&quot; cy=&quot;60&quot; r=&quot;'+r+'&quot; fill=&quot;none&quot; stroke=&quot;'+color+'&quot; stroke-width=&quot;10&quot; stroke-linecap=&quot;round&quot;'
+    +' stroke-dasharray=&quot;'+c.toFixed(1)+'&quot; stroke-dashoffset=&quot;'+(c*(1-pct/100)).toFixed(1)+'&quot;'
+    +' transform=&quot;rotate(-90 60 60)&quot;/></svg>'
+    +'<div class=&quot;ring-val&quot;><strong class=&quot;cond&quot;>'+(score==null?&quot;—&quot;:Math.round(score))+'</strong><span>Readiness</span></div></div>';
 }
 function card(title,accent,body,logKind){
-  return &#x27;&lt;section class=&quot;card&quot;&gt;&lt;div class=&quot;card-head&quot;&gt;&lt;h2&gt;&lt;span class=&quot;dot&quot; style=&quot;background:&#x27;+accent+&#x27;&quot;&gt;&lt;/span&gt;&#x27;+esc(title)+&#x27;&lt;/h2&gt;&#x27;
-    +(logKind?&#x27;&lt;button type=&quot;button&quot; class=&quot;log-btn&quot; data-log=&quot;&#x27;+logKind+&#x27;&quot; aria-label=&quot;Log &#x27;+esc(KIND_LABEL[logKind].toLowerCase())+&#x27;&quot;&gt;+ Log&lt;/button&gt;&#x27;:&quot;&quot;)
-    +&#x27;&lt;/div&gt;&#x27;+body+&#x27;&lt;/section&gt;&#x27;;
+  return '<section class=&quot;card&quot;><div class=&quot;card-head&quot;><h2><span class=&quot;dot&quot; style=&quot;background:'+accent+'&quot;></span>'+esc(title)+'</h2>'
+    +(logKind?'<button type=&quot;button&quot; class=&quot;log-btn&quot; data-log=&quot;'+logKind+'&quot; aria-label=&quot;Log '+esc(KIND_LABEL[logKind].toLowerCase())+'&quot;>+ Log</button>':&quot;&quot;)
+    +'</div>'+body+'</section>';
 }
 function emptyState(text,cta,kind){
-  return &#x27;&lt;div class=&quot;empty&quot;&gt;&lt;p&gt;&#x27;+esc(text)+&#x27;&lt;/p&gt;&lt;button type=&quot;button&quot; data-log=&quot;&#x27;+kind+&#x27;&quot;&gt;&#x27;+esc(cta)+&#x27;&lt;/button&gt;&lt;/div&gt;&#x27;;
+  return '<div class=&quot;empty&quot;><p>'+esc(text)+'</p><button type=&quot;button&quot; data-log=&quot;'+kind+'&quot;>'+esc(cta)+'</button></div>';
 }
 function describe(l){
   switch(l.kind){
@@ -441,7 +445,7 @@ var LADDERS=[
 ];
 function metricValue(key){
   var manual=state.bests?state.bests[key]:null;
-  if(key===&quot;beep&quot;){var b=byKind(&quot;beep&quot;).reduce(function(m,l){return l.value!=null&amp;&amp;(m==null||l.value&gt;m)?l.value:m;},null);
+  if(key===&quot;beep&quot;){var b=byKind(&quot;beep&quot;).reduce(function(m,l){return l.value!=null&amp;&amp;(m==null||l.value>m)?l.value:m;},null);
     return manual==null?b:(b==null?manual:Math.max(manual,b));}
   if(key===&quot;weight&quot;){if(manual!=null)return manual;var w=latest(&quot;weight&quot;);return w?w.value:null;}
   if(key===&quot;plasma&quot;){var c=byKind(&quot;plasma&quot;).length;return manual==null?(c||null):Math.max(manual,c);}
@@ -451,15 +455,15 @@ function levelOf(lad,value){
   if(value==null)return {level:0,frac:0,next:lad.thresholds[0]};
   var score=lad.invert?Math.abs(value-TARGETS.weight):value;
   var lvl=0;
-  for(var i=0;i&lt;10;i++){var hit=lad.invert?score&lt;=lad.thresholds[i]:score&gt;=lad.thresholds[i];if(hit)lvl=i+1;}
+  for(var i=0;i<10;i++){var hit=lad.invert?score<=lad.thresholds[i]:score>=lad.thresholds[i];if(hit)lvl=i+1;}
   var frac;
-  if(lvl&gt;=10)frac=1;
+  if(lvl>=10)frac=1;
   else{
     var lo=lvl===0?(lad.invert?25:0):lad.thresholds[lvl-1];
     var hi=lad.thresholds[lvl];
     frac=hi===lo?1:clamp(lad.invert?(lo-score)/(lo-hi):(score-lo)/(hi-lo),0,1);
   }
-  return {level:lvl,frac:frac,next:lvl&lt;10?lad.thresholds[lvl]:null,score:score};
+  return {level:lvl,frac:frac,next:lvl<10?lad.thresholds[lvl]:null,score:score};
 }
 function fmtThreshold(lad,i){
   if(lad.invert)return &quot;within &quot;+trimNum(lad.thresholds[i])+&quot; kg&quot;;
@@ -468,46 +472,46 @@ function fmtThreshold(lad,i){
 function renderLevels(){
   var rows=LADDERS.map(function(lad){
     var v=metricValue(lad.key), r=levelOf(lad,v);
-    var pct=r.level&gt;=10?100:Math.round(r.frac*100);
+    var pct=r.level>=10?100:Math.round(r.frac*100);
     var nextTxt=v==null?&quot;Not logged yet — Level 0. Log your current best below.&quot;
-      :r.level&gt;=10?&quot;MAX LEVEL — SF entry standard reached 🎖️&quot;
+      :r.level>=10?&quot;MAX LEVEL — SF entry standard reached 🎖️&quot;
       :&quot;Next: Level &quot;+(r.level+1)+&quot; at &quot;+fmtThreshold(lad,r.level)
         +(lad.invert?&quot; of 83.1 kg (now &quot;+trimNum(Math.abs(v-TARGETS.weight))+&quot; kg away)&quot;:&quot;&quot;);
     var ladderHtml=lad.thresholds.map(function(t,i){
-      return &#x27;&lt;div class=&quot;&#x27;+(r.level&gt;=i+1?&quot;hit&quot;:&quot;&quot;)+&#x27;&quot;&gt;&lt;b&gt;Level &#x27;+(i+1)+&#x27;&lt;/b&gt;&#x27;+esc(fmtThreshold(lad,i))+&#x27;&lt;/div&gt;&#x27;;
+      return '<div class=&quot;'+(r.level>=i+1?&quot;hit&quot;:&quot;&quot;)+'&quot;><b>Level '+(i+1)+'</b>'+esc(fmtThreshold(lad,i))+'</div>';
     }).join(&quot;&quot;);
-    return {lad:lad,v:v,r:r,html:&#x27;&lt;div class=&quot;metric&quot;&gt;&lt;div class=&quot;metric-head&quot;&gt;&#x27;
-      +&#x27;&lt;strong&gt;&#x27;+esc(lad.name)+&#x27;&lt;/strong&gt;&#x27;
-      +&#x27;&lt;span class=&quot;lvl-badge&quot;&gt;LEVEL &#x27;+r.level+&#x27;&lt;/span&gt;&lt;/div&gt;&#x27;
-      +&#x27;&lt;p class=&quot;sub&quot;&gt;&#x27;+(v==null?&quot;—&quot;:&quot;Current best: &lt;strong&gt;&quot;+trimNum(v)+&quot; &quot;+esc(lad.unit)+&quot;&lt;/strong&gt; · &quot;)+esc(nextTxt)+&#x27;&lt;/p&gt;&#x27;
+    return {lad:lad,v:v,r:r,html:'<div class=&quot;metric&quot;><div class=&quot;metric-head&quot;>'
+      +'<strong>'+esc(lad.name)+'</strong>'
+      +'<span class=&quot;lvl-badge&quot;>LEVEL '+r.level+'</span></div>'
+      +'<p class=&quot;sub&quot;>'+(v==null?&quot;—&quot;:&quot;Current best: <strong>&quot;+trimNum(v)+&quot; &quot;+esc(lad.unit)+&quot;</strong> · &quot;)+esc(nextTxt)+'</p>'
       +progressBar(pct,lad.color)
-      +&#x27;&lt;p class=&quot;sub&quot;&gt;&#x27;+esc(lad.note)+&#x27;&lt;/p&gt;&#x27;
-      +&#x27;&lt;details&gt;&lt;summary&gt;See Levels 1–10 ladder&lt;/summary&gt;&lt;div class=&quot;ladder&quot;&gt;&#x27;
-      +&#x27;&lt;div class=&quot;&#x27;+(r.level===0?&quot;hit&quot;:&quot;&quot;)+&#x27;&quot;&gt;&lt;b&gt;Level 0&lt;/b&gt;Starting out&lt;/div&gt;&#x27;+ladderHtml
-      +&#x27;&lt;/div&gt;&lt;/details&gt;&lt;/div&gt;&#x27;};
+      +'<p class=&quot;sub&quot;>'+esc(lad.note)+'</p>'
+      +'<details><summary>See Levels 1–10 ladder</summary><div class=&quot;ladder&quot;>'
+      +'<div class=&quot;'+(r.level===0?&quot;hit&quot;:&quot;&quot;)+'&quot;><b>Level 0</b>Starting out</div>'+ladderHtml
+      +'</div></details></div>'};
   });
   var xpTotal=rows.reduce(function(s,x){return s+x.r.level+x.r.frac;},0);
   var charLevel=Math.floor(xpTotal/rows.length);
   var xpPct=Math.round(((xpTotal/rows.length)-charLevel)*100);
-  if(charLevel&gt;=10){charLevel=10;xpPct=100;}
+  if(charLevel>=10){charLevel=10;xpPct=100;}
   var weakest=rows.slice().sort(function(a,b){return a.r.level-b.r.level;})[0];
-  var form=&#x27;&lt;form id=&quot;bests-form&quot;&gt;&lt;div class=&quot;best-form&quot;&gt;&#x27;
+  var form='<form id=&quot;bests-form&quot;><div class=&quot;best-form&quot;>'
     +LADDERS.map(function(lad){
       var manual=state.bests?state.bests[lad.key]:null;
-      return &#x27;&lt;div&gt;&lt;label class=&quot;flab&quot; for=&quot;best-&#x27;+lad.key+&#x27;&quot;&gt;&#x27;+esc(lad.name)+&#x27;&lt;/label&gt;&#x27;
-        +&#x27;&lt;input class=&quot;inp&quot; id=&quot;best-&#x27;+lad.key+&#x27;&quot; type=&quot;number&quot; inputMode=&quot;decimal&quot; step=&quot;&#x27;+lad.step+&#x27;&quot; min=&quot;0&quot; placeholder=&quot;&#x27;
-        +(metricValue(lad.key)==null?&quot;not logged&quot;:trimNum(metricValue(lad.key)))+&#x27;&quot; value=&quot;&#x27;+(manual==null?&quot;&quot;:manual)+&#x27;&quot;&gt;&lt;/div&gt;&#x27;;
+      return '<div><label class=&quot;flab&quot; for=&quot;best-'+lad.key+'&quot;>'+esc(lad.name)+'</label>'
+        +'<input class=&quot;inp&quot; id=&quot;best-'+lad.key+'&quot; type=&quot;number&quot; inputMode=&quot;decimal&quot; step=&quot;'+lad.step+'&quot; min=&quot;0&quot; placeholder=&quot;'
+        +(metricValue(lad.key)==null?&quot;not logged&quot;:trimNum(metricValue(lad.key)))+'&quot; value=&quot;'+(manual==null?&quot;&quot;:manual)+'&quot;></div>';
     }).join(&quot;&quot;)
-    +&#x27;&lt;/div&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button type=&quot;submit&quot; class=&quot;btn-primary&quot;&gt;Save my current bests&lt;/button&gt;&lt;/div&gt;&#x27;
-    +&#x27;&lt;p class=&quot;sub&quot;&gt;Beep, weight and plasma also pick up entries you log below. Leave blank if unknown — you start at Level 0.&lt;/p&gt;&lt;/form&gt;&#x27;;
+    +'</div><div class=&quot;actions&quot;><button type=&quot;submit&quot; class=&quot;btn-primary&quot;>Save my current bests</button></div>'
+    +'<p class=&quot;sub&quot;>Beep, weight and plasma also pick up entries you log below. Leave blank if unknown — you start at Level 0.</p></form>';
   document.getElementById(&quot;levels&quot;).innerHTML=
-    &#x27;&lt;div class=&quot;card-head&quot;&gt;&lt;h2&gt;&lt;span class=&quot;dot&quot; style=&quot;background:var(--amber)&quot;&gt;&lt;/span&gt;⚔️ Character Levels&lt;/h2&gt;&lt;/div&gt;&#x27;
-    +&#x27;&lt;div class=&quot;char&quot;&gt;&lt;div&gt;&lt;p class=&quot;lab&quot; style=&quot;color:var(--amber);font-weight:700;letter-spacing:.18em&quot;&gt;CHARACTER LEVEL&lt;/p&gt;&#x27;
-    +&#x27;&lt;p class=&quot;big cond&quot;&gt;&#x27;+charLevel+&#x27; &lt;small style=&quot;font-size:1.2rem;color:var(--dim)&quot;&gt;/ 10&lt;/small&gt;&lt;/p&gt;&lt;/div&gt;&#x27;
-    +&#x27;&lt;div style=&quot;flex:1;min-width:200px&quot;&gt;&lt;p class=&quot;sub&quot;&gt;XP to Level &#x27;+(charLevel&gt;=10?10:charLevel+1)+&#x27;: &#x27;+xpPct+&#x27;% · Weakest link: &#x27;
-    +esc(weakest.lad.name)+&#x27; (Level &#x27;+weakest.r.level+&#x27;)&lt;/p&gt;&#x27;
-    +&#x27;&lt;div class=&quot;xp&quot;&gt;&lt;i style=&quot;width:&#x27;+xpPct+&#x27;%&quot;&gt;&lt;/i&gt;&lt;/div&gt;&#x27;
-    +&#x27;&lt;p class=&quot;sub&quot;&gt;Level 10 = ADF Special Forces entry PFA minimum (beep 10.1 · 40 push-ups · 60 sit-ups · 6 heaves). Selection itself demands far more — this is the entry gate.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&#x27;
+    '<div class=&quot;card-head&quot;><h2><span class=&quot;dot&quot; style=&quot;background:var(--amber)&quot;></span>⚔️ Character Levels</h2></div>'
+    +'<div class=&quot;char&quot;><div><p class=&quot;lab&quot; style=&quot;color:var(--amber);font-weight:700;letter-spacing:.18em&quot;>CHARACTER LEVEL</p>'
+    +'<p class=&quot;big cond&quot;>'+charLevel+' <small style=&quot;font-size:1.2rem;color:var(--dim)&quot;>/ 10</small></p></div>'
+    +'<div style=&quot;flex:1;min-width:200px&quot;><p class=&quot;sub&quot;>XP to Level '+(charLevel>=10?10:charLevel+1)+': '+xpPct+'% · Weakest link: '
+    +esc(weakest.lad.name)+' (Level '+weakest.r.level+')</p>'
+    +'<div class=&quot;xp&quot;><i style=&quot;width:'+xpPct+'%&quot;></i></div>'
+    +'<p class=&quot;sub&quot;>Level 10 = ADF Special Forces entry PFA minimum (beep 10.1 · 40 push-ups · 60 sit-ups · 6 heaves). Selection itself demands far more — this is the entry gate.</p></div></div>'
     +rows.map(function(x){return x.html;}).join(&quot;&quot;)+form;
   document.getElementById(&quot;bests-form&quot;).addEventListener(&quot;submit&quot;,function(e){
     e.preventDefault();
@@ -519,7 +523,7 @@ function renderLevels(){
     save();
     var after=LADDERS.map(function(lad){return levelOf(lad,metricValue(lad.key)).level;});
     render();
-    if(after.some(function(l,i){return l&gt;before[i];}))levelConfetti();
+    if(after.some(function(l,i){return l>before[i];}))levelConfetti();
   });
 }
 function levelConfetti(){
@@ -528,7 +532,7 @@ function levelConfetti(){
   document.body.appendChild(c);
   var ctx=c.getContext(&quot;2d&quot;);c.width=innerWidth;c.height=innerHeight;
   var cols=[&quot;#b8e62e&quot;,&quot;#38bdf8&quot;,&quot;#f5b544&quot;,&quot;#f472b6&quot;,&quot;#ffffff&quot;],parts=[];
-  for(var i=0;i&lt;180;i++)parts.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*0.4,
+  for(var i=0;i<180;i++)parts.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*0.4,
     w:6+Math.random()*6,h:8+Math.random()*8,vy:2+Math.random()*3,vx:-1.5+Math.random()*3,
     r:Math.random()*Math.PI,vr:-0.1+Math.random()*0.2,col:cols[i%cols.length]});
   var start=Date.now();
@@ -537,9 +541,158 @@ function levelConfetti(){
     parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
       ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.col;
       ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();});
-    if(Date.now()-start&lt;3500)requestAnimationFrame(frame);else c.remove();
+    if(Date.now()-start<3500)requestAnimationFrame(frame);else c.remove();
   })();
 }
+
+/* ---- Running &amp; rowing PBs with age-group benchmarks (checked 28 Dec 2026).
+   Running medians: men's recreational race medians c.30-34 (RunRepeat-derived
+   tables: mile 8:28, 5K 26:19, 10K 53:14, half 2:00:12); other distances
+   scaled from those paces. Rowing: Concept2 erg model medians/good (top 25%)
+   for men 30-39 (ErgManiac model estimates; Concept2 2025-26 rankings put
+   men's 30-39 2K median at 7:24.6, top 25% 6:56.7 - ranked rowers run
+   faster than the general population). Age scaling is approximate. ---- */
+var AGE_GROUPS=[&quot;20-29&quot;,&quot;30-34&quot;,&quot;35-39&quot;,&quot;40-44&quot;,&quot;45-49&quot;,&quot;50+&quot;];
+var RUN_AGE_F={&quot;20-29&quot;:0.98,&quot;30-34&quot;:1,&quot;35-39&quot;:1.02,&quot;40-44&quot;:1.05,&quot;45-49&quot;:1.09,&quot;50+&quot;:1.15};
+var ROW_AGE_F={&quot;20-29&quot;:0.97,&quot;30-34&quot;:1,&quot;35-39&quot;:1.01,&quot;40-44&quot;:1.05,&quot;45-49&quot;:1.08,&quot;50+&quot;:1.12};
+var PB_DISTS=[
+ {sport:&quot;run&quot;,dist:&quot;400m&quot;,label:&quot;400 m&quot;,km:0.4,median:82},
+ {sport:&quot;run&quot;,dist:&quot;1km&quot;,label:&quot;1 km&quot;,km:1,median:300},
+ {sport:&quot;run&quot;,dist:&quot;1mile&quot;,label:&quot;1 mile&quot;,km:1.609,median:508},
+ {sport:&quot;run&quot;,dist:&quot;2.4km&quot;,label:&quot;2.4 km (ADF)&quot;,km:2.4,median:750},
+ {sport:&quot;run&quot;,dist:&quot;5km&quot;,label:&quot;5 km&quot;,km:5,median:1579},
+ {sport:&quot;run&quot;,dist:&quot;10km&quot;,label:&quot;10 km&quot;,km:10,median:3194},
+ {sport:&quot;run&quot;,dist:&quot;half&quot;,label:&quot;Half marathon&quot;,km:21.0975,median:7212},
+ {sport:&quot;run&quot;,dist:&quot;marathon&quot;,label:&quot;Marathon&quot;,km:42.195,median:14700},
+ {sport:&quot;row&quot;,dist:&quot;500m&quot;,label:&quot;500 m row&quot;,km:0.5,median:98,good:92.9},
+ {sport:&quot;row&quot;,dist:&quot;1km&quot;,label:&quot;1 km row&quot;,km:1,median:209.8,good:198.7},
+ {sport:&quot;row&quot;,dist:&quot;2km&quot;,label:&quot;2 km row&quot;,km:2,median:456,good:432},
+ {sport:&quot;row&quot;,dist:&quot;5km&quot;,label:&quot;5 km row&quot;,km:5,median:1254,good:1188},
+ {sport:&quot;row&quot;,dist:&quot;10km&quot;,label:&quot;10 km row&quot;,km:10,median:2690,good:2549},
+ {sport:&quot;row&quot;,dist:&quot;30min&quot;,label:&quot;30 min row (distance)&quot;,km:null,median:6956,good:7303,higher:true}
+];
+function fmtTime(sec){
+  if(sec==null)return &quot;—&quot;;
+  sec=Math.round(sec*10)/10;
+  var h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;
+  var ss=(s<10?&quot;0&quot;:&quot;&quot;)+(Number.isInteger(s)?s:s.toFixed(1));
+  return h>0?h+&quot;:&quot;+pad(m)+&quot;:&quot;+ss:m+&quot;:&quot;+ss;
+}
+function parseTime(txt){
+  txt=String(txt||&quot;&quot;).trim(); if(!txt)return null;
+  if(/^\d+(\.\d+)?$/.test(txt))return Number(txt);
+  var parts=txt.split(&quot;:&quot;).map(Number);
+  if(parts.some(isNaN)||parts.length>3)return null;
+  return parts.reduce(function(a,n){return a*60+n;},0);
+}
+function pbBand(ratio,sport){
+  /* ratio = your time / age-group median (lower = faster) */
+  if(sport===&quot;row&quot;){
+    if(ratio<=0.88)return &quot;Elite&quot;;
+    if(ratio<=0.93)return &quot;Excellent&quot;;
+    if(ratio<=0.95)return &quot;Good (top ~25%)&quot;;
+    if(ratio<=1.05)return &quot;Average&quot;;
+    return &quot;Beginner&quot;;
+  }
+  if(ratio<=0.62)return &quot;Elite&quot;;
+  if(ratio<=0.75)return &quot;Excellent&quot;;
+  if(ratio<=0.88)return &quot;Good&quot;;
+  if(ratio<=1.05)return &quot;Average&quot;;
+  return &quot;Beginner&quot;;
+}
+function renderPBs(){
+  var age=state.ageGroup||&quot;30-34&quot;;
+  function cardFor(d){
+    var entries=state.pbs.filter(function(x){return x.sport===d.sport&amp;&amp;x.dist===d.dist;})
+      .sort(function(a,b){return a.date.localeCompare(b.date)||a.id-b.id;});
+    var pb=entries.reduce(function(best,x){
+      if(!best)return x;
+      return d.higher?(x.value>best.value?x:best):(x.value<best.value?x:best);
+    },null);
+    var f=(d.sport===&quot;row&quot;?ROW_AGE_F:RUN_AGE_F)[age];
+    var median=d.higher?d.median/f:d.median*f;
+    var good=d.sport===&quot;row&quot;?(d.higher?d.good/f:d.good*f):median*0.88;
+    var body;
+    if(!pb){
+      body='<p class=&quot;sub&quot;>No PB logged yet.</p><p class=&quot;sub&quot;>Age-group median ('+esc(age)+'): <strong>'
+        +(d.higher?Math.round(median).toLocaleString()+&quot; m&quot;:fmtTime(median))+'</strong> · Good: <strong>'
+        +(d.higher?Math.round(good).toLocaleString()+&quot; m&quot;:fmtTime(good))+'</strong></p>';
+    }else{
+      var ratio=d.higher?median/pb.value:pb.value/median;
+      var vsMedian=Math.round((1-ratio)*100);
+      var pace=d.higher?fmtTime(1800/(pb.value/500))+&quot; /500m split&quot;
+        :d.sport===&quot;row&quot;?fmtTime(pb.value/(d.km*2))+&quot; /500m split&quot;
+        :fmtTime(pb.value/d.km)+&quot; /km&quot;;
+      var trend=&quot;&quot;;
+      if(entries.length>1){
+        var first=entries[0];
+        var imp=d.higher?((pb.value-first.value)/first.value)*100:((first.value-pb.value)/first.value)*100;
+        trend='<p class=&quot;sub&quot;>Trend: '+(d.higher?Math.round(first.value).toLocaleString()+&quot; m&quot;:fmtTime(first.value))
+          +' → PB ('+(imp>=0?&quot;▲ &quot;:&quot;▼ &quot;)+trimNum(Math.abs(imp))+'% since first logged)</p>'
+          +sparkline(entries.map(function(x){return d.higher?x.value:-x.value;}),d.sport===&quot;row&quot;?&quot;var(--cyan)&quot;:&quot;var(--accent)&quot;);
+      }
+      body='<p class=&quot;time cond&quot;>'+(d.higher?Math.round(pb.value).toLocaleString()+&quot; m&quot;:fmtTime(pb.value))
+        +' <span class=&quot;band&quot;>'+esc(pbBand(ratio,d.sport))+'</span></p>'
+        +'<p class=&quot;sub&quot;>'+esc(pace)+' · PB set '+esc(fmtDateLong(pb.date))+'</p>'
+        +'<p class=&quot;sub&quot;>vs age-group median '+esc(age)+' ('+(d.higher?Math.round(median).toLocaleString()+&quot; m&quot;:fmtTime(median))+'): <strong>'
+        +(vsMedian>=0?vsMedian+&quot;% faster&quot;:Math.abs(vsMedian)+&quot;% slower&quot;)+'</strong> · Good standard: '
+        +(d.higher?Math.round(good).toLocaleString()+&quot; m&quot;:fmtTime(good))+'</p>'+trend;
+    }
+    var hist=entries.length?'<details><summary>History ('+entries.length+')</summary><ul>'
+      +entries.slice().reverse().map(function(x){
+        var isPb=pb&amp;&amp;x.id===pb.id;
+        return '<li>'+(isPb?&quot;⭐ &quot;:&quot;&quot;)+esc(fmtDateLong(x.date))+' — <strong>'
+          +(d.higher?Math.round(x.value).toLocaleString()+&quot; m&quot;:fmtTime(x.value))+'</strong>'
+          +(isPb?&quot; (PB)&quot;:&quot;&quot;)+' <button type=&quot;button&quot; class=&quot;del&quot; data-pb-del=&quot;'+x.id+'&quot;>Delete</button></li>';
+      }).join(&quot;&quot;)+'</ul></details>':&quot;&quot;;
+    return '<div class=&quot;pb&quot;><h3>'+(d.sport===&quot;row&quot;?&quot;🚣 &quot;:&quot;🏃 &quot;)+esc(d.label)+'</h3>'+body+hist+'</div>';
+  }
+  var opts=PB_DISTS.map(function(d){
+    return '<option value=&quot;'+d.sport+&quot;:&quot;+d.dist+'&quot;>'+(d.sport===&quot;row&quot;?&quot;Rowing (Concept2 erg) — &quot;:&quot;Running — &quot;)+esc(d.label)+'</option>';
+  }).join(&quot;&quot;);
+  document.getElementById(&quot;pbs&quot;).innerHTML=
+    '<div class=&quot;card-head&quot;><h2><span class=&quot;dot&quot; style=&quot;background:var(--cyan)&quot;></span>🏃🚣 Running &amp;amp; Rowing PBs</h2></div>'
+    +'<p class=&quot;sub&quot;>Personal bests by distance, compared with men in your age group. Rowing = Concept2 erg.</p>'
+    +'<div class=&quot;pb-form&quot;><div><label class=&quot;flab&quot; for=&quot;pb-age&quot;>Age group</label>'
+    +'<select class=&quot;inp&quot; id=&quot;pb-age&quot;>'+AGE_GROUPS.map(function(a){
+        return '<option value=&quot;'+a+'&quot;'+(a===age?&quot; selected&quot;:&quot;&quot;)+'>'+a+'</option>';}).join(&quot;&quot;)+'</select></div></div>'
+    +'<h3 style=&quot;margin-top:1rem&quot;>Running</h3><div class=&quot;pb-grid&quot;>'
+    +PB_DISTS.filter(function(d){return d.sport===&quot;run&quot;;}).map(cardFor).join(&quot;&quot;)+'</div>'
+    +'<h3 style=&quot;margin-top:1rem&quot;>Rowing (Concept2 erg)</h3><div class=&quot;pb-grid&quot;>'
+    +PB_DISTS.filter(function(d){return d.sport===&quot;row&quot;;}).map(cardFor).join(&quot;&quot;)+'</div>'
+    +'<form id=&quot;pb-form&quot;><div class=&quot;pb-form&quot;>'
+    +'<div><label class=&quot;flab&quot; for=&quot;pb-dist&quot;>Sport &amp;amp; distance</label><select class=&quot;inp&quot; id=&quot;pb-dist&quot;>'+opts+'</select></div>'
+    +'<div><label class=&quot;flab&quot; for=&quot;pb-time&quot;>Time (mm:ss or h:mm:ss) — metres for 30 min row</label>'
+    +'<input class=&quot;inp&quot; id=&quot;pb-time&quot; type=&quot;text&quot; inputMode=&quot;numeric&quot; placeholder=&quot;e.g. 25:30&quot; required></div>'
+    +'<div><label class=&quot;flab&quot; for=&quot;pb-date&quot;>Date</label><input class=&quot;inp&quot; id=&quot;pb-date&quot; type=&quot;date&quot; value=&quot;'+todayStr()+'&quot; required></div>'
+    +'</div><div class=&quot;actions&quot;><button type=&quot;submit&quot; class=&quot;btn-primary&quot;>Log PB attempt</button></div>'
+    +'<p class=&quot;sub&quot;>Log every test, not just PBs — history and trend build from each entry. Saved in this browser.</p></form>'
+    +'<p class=&quot;sub&quot; style=&quot;font-size:.8rem&quot;>Benchmarks checked 28 Dec 2026. Running: men\'s recreational race medians (RunRepeat-derived: 5K 26:19, 10K 53:14, half 2:00:12 at 30–34), other distances scaled from race pace; bands are approximate. Rowing: Concept2 erg model medians/good (top 25%) for men 30–39 (2K median 7:36, good 7:12); Concept2\'s own 2025–26 rankings put ranked men 30–39 at 7:24.6 median — people who log ranked rows run faster than the general population, so treat bands as a guide. Age scaling approximate.</p>';
+  document.getElementById(&quot;pb-age&quot;).addEventListener(&quot;change&quot;,function(e){
+    state.ageGroup=e.target.value;save();render();
+  });
+  document.getElementById(&quot;pb-form&quot;).addEventListener(&quot;submit&quot;,function(e){
+    e.preventDefault();
+    var sel=val(&quot;pb-dist&quot;).split(&quot;:&quot;),sport=sel[0],dist=sel[1];
+    var value=parseTime(val(&quot;pb-time&quot;)),date=val(&quot;pb-date&quot;);
+    if(!value||value<=0||!dateOk(date))return;
+    var d=PB_DISTS.filter(function(x){return x.sport===sport&amp;&amp;x.dist===dist;})[0];
+    var prev=state.pbs.filter(function(x){return x.sport===sport&amp;&amp;x.dist===dist;});
+    var isPb=!prev.length||(d.higher?value>Math.max.apply(null,prev.map(function(x){return x.value;}))
+                                     :value<Math.min.apply(null,prev.map(function(x){return x.value;})));
+    state.pbs.push({id:Date.now(),sport:sport,dist:dist,date:date,value:value});
+    save();render();
+    if(isPb&amp;&amp;prev.length)levelConfetti();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(&quot;[data-pb-del]&quot;),function(btn){
+    btn.addEventListener(&quot;click&quot;,function(){
+      var id=Number(btn.getAttribute(&quot;data-pb-del&quot;));
+      state.pbs=state.pbs.filter(function(x){return x.id!==id;});
+      save();render();
+    });
+  });
+}
+
 
 function render(){
   var today=todayStr(), weekStart=mondayOf(today);
@@ -550,20 +703,20 @@ function render(){
   var hrvLogs=byKind(&quot;hrv&quot;),rhrLogs=byKind(&quot;rhr&quot;),weightLogs=byKind(&quot;weight&quot;),
       workoutLogs=byKind(&quot;workout&quot;),beepLogs=byKind(&quot;beep&quot;),plasmaLogs=byKind(&quot;plasma&quot;);
   var lastHrv=latest(&quot;hrv&quot;),lastRhr=latest(&quot;rhr&quot;),lastWeight=latest(&quot;weight&quot;),lastWorkout=workoutLogs[0]||null;
-  var weekWorkouts=workoutLogs.filter(function(l){return l.date&gt;=weekStart&amp;&amp;l.date&lt;=addDays(weekStart,6);});
+  var weekWorkouts=workoutLogs.filter(function(l){return l.date>=weekStart&amp;&amp;l.date<=addDays(weekStart,6);});
   var weekMinutes=weekWorkouts.reduce(function(s,l){return s+(l.value||0);},0);
 
   /* Training load: session load = minutes x RPE, for sessions with both logged. */
   function loadBetween(from,to){
-    return workoutLogs.filter(function(l){return l.date&gt;=from&amp;&amp;l.date&lt;=to;})
+    return workoutLogs.filter(function(l){return l.date>=from&amp;&amp;l.date<=to;})
       .reduce(function(s,l){var v=sessionLoad(l);return s+(v||0);},0);
   }
   var acuteLoad=loadBetween(addDays(today,-6),today);
   var priorLoad=loadBetween(addDays(today,-27),addDays(today,-7));
   var chronicWeekly=priorLoad/3;
-  var loadRatio=chronicWeekly&gt;0?acuteLoad/chronicWeekly:null;
-  var form=chronicWeekly&gt;0?chronicWeekly-acuteLoad:null;
-  var loadSessions=workoutLogs.filter(function(l){return l.date&gt;=addDays(today,-27)&amp;&amp;l.date&lt;=today;});
+  var loadRatio=chronicWeekly>0?acuteLoad/chronicWeekly:null;
+  var form=chronicWeekly>0?chronicWeekly-acuteLoad:null;
+  var loadSessions=workoutLogs.filter(function(l){return l.date>=addDays(today,-27)&amp;&amp;l.date<=today;});
   var missingRpe=loadSessions.filter(function(l){return sessionLoad(l)==null;}).length;
 
   /* Readiness from HRV and resting HR vs personal baselines, plus recent load. */
@@ -574,20 +727,20 @@ function render(){
   if(hrvDelta!=null)parts.push({weight:50,score:clamp(50+hrvDelta*2.5,5,100)});
   if(rhrDelta!=null)parts.push({weight:30,score:clamp(50-rhrDelta*5,5,100)});
   if(loadRatio!=null&amp;&amp;parts.length){
-    var loadScore=loadRatio&lt;=0.8?75:loadRatio&lt;=1.3?95:loadRatio&lt;=1.5?65:40;
+    var loadScore=loadRatio<=0.8?75:loadRatio<=1.3?95:loadRatio<=1.5?65:40;
     parts.push({weight:20,score:loadScore});
   }
   var readiness=parts.length
     ? parts.reduce(function(s,p){return s+p.score*p.weight;},0)/parts.reduce(function(s,p){return s+p.weight;},0)
     : null;
-  var readinessColor=readiness==null?&quot;var(--faint)&quot;:readiness&gt;=70?&quot;var(--accent)&quot;:readiness&gt;=55?&quot;var(--amber)&quot;:&quot;var(--pink)&quot;;
+  var readinessColor=readiness==null?&quot;var(--faint)&quot;:readiness>=70?&quot;var(--accent)&quot;:readiness>=55?&quot;var(--amber)&quot;:&quot;var(--pink)&quot;;
   var readinessStatus=readiness==null?&quot;Building baseline&quot;
-    : readiness&gt;=85?&quot;Primed&quot;:readiness&gt;=70?&quot;Ready&quot;:readiness&gt;=55?&quot;Steady&quot;:&quot;Take it easier&quot;;
+    : readiness>=85?&quot;Primed&quot;:readiness>=70?&quot;Ready&quot;:readiness>=55?&quot;Steady&quot;:&quot;Take it easier&quot;;
   var readinessNote=readiness==null
     ? &quot;Log HRV or resting HR on a few mornings and your score builds against your own baseline.&quot;
-    : readiness&gt;=85?&quot;Markers are strong — a good day to push the planned session.&quot;
-    : readiness&gt;=70?&quot;Markers look solid for today&#x27;s training.&quot;
-    : readiness&gt;=55?&quot;Mixed markers — train as planned, keep an eye on effort.&quot;
+    : readiness>=85?&quot;Markers are strong — a good day to push the planned session.&quot;
+    : readiness>=70?&quot;Markers look solid for today's training.&quot;
+    : readiness>=55?&quot;Mixed markers — train as planned, keep an eye on effort.&quot;
     : &quot;Markers are down — consider easing intensity today.&quot;;
 
   var hero=[
@@ -597,41 +750,42 @@ function render(){
      sub:lastHrv?fmtDate(lastHrv.date):&quot;not logged yet&quot;},
     {label:&quot;Weight&quot;,color:&quot;var(--accent)&quot;,value:lastWeight&amp;&amp;lastWeight.value!=null?trimNum(lastWeight.value):&quot;—&quot;,unit:&quot;kg&quot;,
      sub:lastWeight&amp;&amp;lastWeight.value!=null
-       ? trimNum(Math.abs(lastWeight.value-TARGETS.weight))+&quot; kg &quot;+(lastWeight.value&gt;TARGETS.weight?&quot;to go&quot;:&quot;under target&quot;)
+       ? trimNum(Math.abs(lastWeight.value-TARGETS.weight))+&quot; kg &quot;+(lastWeight.value>TARGETS.weight?&quot;to go&quot;:&quot;under target&quot;)
        : &quot;target &quot;+trimNum(TARGETS.weight)+&quot; kg&quot;},
     {label:&quot;Workouts this week&quot;,color:&quot;var(--pink)&quot;,value:String(weekWorkouts.length),unit:&quot;&quot;,
-     sub:weekMinutes&gt;0?trimNum(weekMinutes,0)+&quot; min total&quot;:&quot;none logged yet&quot;}
+     sub:weekMinutes>0?trimNum(weekMinutes,0)+&quot; min total&quot;:&quot;none logged yet&quot;}
   ];
   document.getElementById(&quot;hero&quot;).innerHTML=hero.map(function(s){
-    return &#x27;&lt;div&gt;&lt;p class=&quot;lab&quot; style=&quot;color:&#x27;+s.color+&#x27;&quot;&gt;&#x27;+esc(s.label)+&#x27;&lt;/p&gt;&#x27;
-      +&#x27;&lt;p class=&quot;val cond&quot;&gt;&#x27;+esc(s.value)+(s.unit?&#x27;&lt;small&gt;&#x27;+esc(s.unit)+&#x27;&lt;/small&gt;&#x27;:&quot;&quot;)+&#x27;&lt;/p&gt;&#x27;
-      +&#x27;&lt;p class=&quot;sub&quot;&gt;&#x27;+esc(s.sub)+&#x27;&lt;/p&gt;&lt;/div&gt;&#x27;;
+    return '<div><p class=&quot;lab&quot; style=&quot;color:'+s.color+'&quot;>'+esc(s.label)+'</p>'
+      +'<p class=&quot;val cond&quot;>'+esc(s.value)+(s.unit?'<small>'+esc(s.unit)+'</small>':&quot;&quot;)+'</p>'
+      +'<p class=&quot;sub&quot;>'+esc(s.sub)+'</p></div>';
   }).join(&quot;&quot;);
 
   renderForm();
   renderLevels();
+  renderPBs();
 
   function deltaText(delta,base,unit,invert){
     if(delta==null)return &quot;baseline building&quot;;
-    var good=invert?delta&lt;0:delta&gt;0;
-    return (delta&gt;=0?&quot;▲ &quot;:&quot;▼ &quot;)+trimNum(Math.abs(delta),0)+&quot;% vs baseline &quot;+trimNum(base,0)+&quot; &quot;+unit+(good?&quot;&quot;:&quot;&quot;);
+    var good=invert?delta<0:delta>0;
+    return (delta>=0?&quot;▲ &quot;:&quot;▼ &quot;)+trimNum(Math.abs(delta),0)+&quot;% vs baseline &quot;+trimNum(base,0)+&quot; &quot;+unit+(good?&quot;&quot;:&quot;&quot;);
   }
-  var readinessBody=&#x27;&lt;div class=&quot;ring-row&quot;&gt;&#x27;+ring(readiness,readinessColor)
-    +&#x27;&lt;div class=&quot;ring-side&quot;&gt;&lt;p class=&quot;status cond&quot;&gt;&#x27;+esc(readinessStatus)+&#x27;&lt;/p&gt;&#x27;
-    +&#x27;&lt;p class=&quot;sub&quot;&gt;&#x27;+esc(readinessNote)+&#x27;&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&#x27;
-    +&#x27;&lt;ul class=&quot;components&quot;&gt;&#x27;
-    +&#x27;&lt;li&gt;&lt;span&gt;HRV&lt;/span&gt;&lt;span class=&quot;muted&quot;&gt;&#x27;
-      +(lastHrv&amp;&amp;lastHrv.value!=null?trimNum(lastHrv.value,0)+&quot; ms · &quot;+esc(deltaText(hrvDelta,hrvBase,&quot;ms&quot;,false)):&quot;not logged&quot;)+&#x27;&lt;/span&gt;&lt;/li&gt;&#x27;
-    +&#x27;&lt;li&gt;&lt;span&gt;Resting HR&lt;/span&gt;&lt;span class=&quot;muted&quot;&gt;&#x27;
-      +(lastRhr&amp;&amp;lastRhr.value!=null?trimNum(lastRhr.value,0)+&quot; bpm · &quot;+esc(deltaText(rhrDelta,rhrBase,&quot;bpm&quot;,true)):&quot;not logged&quot;)+&#x27;&lt;/span&gt;&lt;/li&gt;&#x27;
-    +&#x27;&lt;li&gt;&lt;span&gt;Training load&lt;/span&gt;&lt;span class=&quot;muted&quot;&gt;&#x27;
-      +(loadRatio!=null?trimNum(loadRatio,2)+&quot;× your usual week&quot;:&quot;building history&quot;)+&#x27;&lt;/span&gt;&lt;/li&gt;&#x27;
-    +&#x27;&lt;/ul&gt;&#x27;
-    +&#x27;&lt;div class=&quot;quick&quot;&gt;&lt;button type=&quot;button&quot; data-log=&quot;hrv&quot; style=&quot;color:var(--cyan)&quot;&gt;+ HRV&lt;/button&gt;&#x27;
-    +&#x27;&lt;button type=&quot;button&quot; data-log=&quot;rhr&quot; style=&quot;color:var(--amber)&quot;&gt;+ Resting HR&lt;/button&gt;&lt;/div&gt;&#x27;;
+  var readinessBody='<div class=&quot;ring-row&quot;>'+ring(readiness,readinessColor)
+    +'<div class=&quot;ring-side&quot;><p class=&quot;status cond&quot;>'+esc(readinessStatus)+'</p>'
+    +'<p class=&quot;sub&quot;>'+esc(readinessNote)+'</p></div></div>'
+    +'<ul class=&quot;components&quot;>'
+    +'<li><span>HRV</span><span class=&quot;muted&quot;>'
+      +(lastHrv&amp;&amp;lastHrv.value!=null?trimNum(lastHrv.value,0)+&quot; ms · &quot;+esc(deltaText(hrvDelta,hrvBase,&quot;ms&quot;,false)):&quot;not logged&quot;)+'</span></li>'
+    +'<li><span>Resting HR</span><span class=&quot;muted&quot;>'
+      +(lastRhr&amp;&amp;lastRhr.value!=null?trimNum(lastRhr.value,0)+&quot; bpm · &quot;+esc(deltaText(rhrDelta,rhrBase,&quot;bpm&quot;,true)):&quot;not logged&quot;)+'</span></li>'
+    +'<li><span>Training load</span><span class=&quot;muted&quot;>'
+      +(loadRatio!=null?trimNum(loadRatio,2)+&quot;× your usual week&quot;:&quot;building history&quot;)+'</span></li>'
+    +'</ul>'
+    +'<div class=&quot;quick&quot;><button type=&quot;button&quot; data-log=&quot;hrv&quot; style=&quot;color:var(--cyan)&quot;>+ HRV</button>'
+    +'<button type=&quot;button&quot; data-log=&quot;rhr&quot; style=&quot;color:var(--amber)&quot;>+ Resting HR</button></div>';
 
   var loadDays=[];
-  for(var i=0;i&lt;14;i++){
+  for(var i=0;i<14;i++){
     var d=addDays(today,i-13);
     var dayLoad=workoutLogs.filter(function(l){return l.date===d;})
       .reduce(function(s,l){var v=sessionLoad(l);return s+(v||0);},0);
@@ -643,95 +797,95 @@ function render(){
   if(!workoutLogs.length){
     loadBody=emptyState(&quot;No workouts logged yet. Log sessions with minutes and effort (RPE) and your load and form build here.&quot;,&quot;Log a workout&quot;,&quot;workout&quot;);
   }else{
-    loadBody=&#x27;&lt;div class=&quot;stat-row&quot;&gt;&#x27;
-      +&#x27;&lt;div class=&quot;stat&quot;&gt;&lt;p class=&quot;k&quot;&gt;Load · 7 days&lt;/p&gt;&lt;p class=&quot;v cond&quot;&gt;&#x27;+trimNum(acuteLoad,0)+&#x27;&lt;/p&gt;&lt;/div&gt;&#x27;
-      +&#x27;&lt;div class=&quot;stat&quot;&gt;&lt;p class=&quot;k&quot;&gt;Usual week&lt;/p&gt;&lt;p class=&quot;v cond&quot;&gt;&#x27;+(chronicWeekly&gt;0?trimNum(chronicWeekly,0):&quot;—&quot;)+&#x27;&lt;/p&gt;&lt;/div&gt;&#x27;
-      +&#x27;&lt;div class=&quot;stat&quot;&gt;&lt;p class=&quot;k&quot;&gt;Form&lt;/p&gt;&lt;p class=&quot;v cond&quot;&gt;&#x27;+(form==null?&quot;—&quot;:(form&gt;=0?&quot;+&quot;:&quot;&quot;)+trimNum(form,0))+&#x27;&lt;/p&gt;&lt;/div&gt;&#x27;
-      +&#x27;&lt;/div&gt;&#x27;
-      +&#x27;&lt;p class=&quot;sub&quot;&gt;&#x27;+esc(loadRatio!=null
+    loadBody='<div class=&quot;stat-row&quot;>'
+      +'<div class=&quot;stat&quot;><p class=&quot;k&quot;>Load · 7 days</p><p class=&quot;v cond&quot;>'+trimNum(acuteLoad,0)+'</p></div>'
+      +'<div class=&quot;stat&quot;><p class=&quot;k&quot;>Usual week</p><p class=&quot;v cond&quot;>'+(chronicWeekly>0?trimNum(chronicWeekly,0):&quot;—&quot;)+'</p></div>'
+      +'<div class=&quot;stat&quot;><p class=&quot;k&quot;>Form</p><p class=&quot;v cond&quot;>'+(form==null?&quot;—&quot;:(form>=0?&quot;+&quot;:&quot;&quot;)+trimNum(form,0))+'</p></div>'
+      +'</div>'
+      +'<p class=&quot;sub&quot;>'+esc(loadRatio!=null
           ? &quot;This week is running at &quot;+trimNum(loadRatio,2)+&quot;× your usual weekly load. &quot;
-            +(form&gt;=0?&quot;Form is positive — fresher than your recent average.&quot;:&quot;Form is negative — carrying more load than usual.&quot;)
-          : &quot;Keep logging — form compares this week against your previous three weeks once there&#x27;s history.&quot;)
-      +&#x27;&lt;/p&gt;&#x27;
+            +(form>=0?&quot;Form is positive — fresher than your recent average.&quot;:&quot;Form is negative — carrying more load than usual.&quot;)
+          : &quot;Keep logging — form compares this week against your previous three weeks once there's history.&quot;)
+      +'</p>'
       +bars(loadDays,&quot;var(--pink)&quot;,true)
-      +&#x27;&lt;p class=&quot;sub&quot;&gt;Daily load, last 14 days (minutes × RPE).&#x27;
+      +'<p class=&quot;sub&quot;>Daily load, last 14 days (minutes × RPE).'
       +(missingRpe?&quot; &quot;+missingRpe+&quot; recent session&quot;+(missingRpe===1?&quot;&quot;:&quot;s&quot;)+&quot; without RPE not counted.&quot;:&quot;&quot;)
-      +&#x27;&lt;/p&gt;&#x27;;
+      +'</p>';
   }
 
   var lastWorkoutBody;
   if(lastWorkout){
     var lwLoad=sessionLoad(lastWorkout);
-    lastWorkoutBody=&#x27;&lt;p class=&quot;plan-title cond&quot;&gt;&#x27;+esc(lastWorkout.label||&quot;Workout&quot;)+&#x27;&lt;/p&gt;&#x27;
-      +&#x27;&lt;p class=&quot;sub&quot;&gt;&#x27;+esc(fmtDate(lastWorkout.date))+&#x27;&lt;/p&gt;&#x27;
-      +&#x27;&lt;div class=&quot;stat-row&quot; style=&quot;margin-top:.7rem&quot;&gt;&#x27;
-      +&#x27;&lt;div class=&quot;stat&quot;&gt;&lt;p class=&quot;k&quot;&gt;Duration&lt;/p&gt;&lt;p class=&quot;v cond&quot;&gt;&#x27;+(lastWorkout.value!=null?trimNum(lastWorkout.value,0):&quot;—&quot;)+&#x27;&lt;small&gt;min&lt;/small&gt;&lt;/p&gt;&lt;/div&gt;&#x27;
-      +&#x27;&lt;div class=&quot;stat&quot;&gt;&lt;p class=&quot;k&quot;&gt;Effort&lt;/p&gt;&lt;p class=&quot;v cond&quot;&gt;&#x27;+(lastWorkout.value2!=null?&quot;RPE &quot;+trimNum(lastWorkout.value2,0):&quot;—&quot;)+&#x27;&lt;/p&gt;&lt;/div&gt;&#x27;
-      +&#x27;&lt;div class=&quot;stat&quot;&gt;&lt;p class=&quot;k&quot;&gt;Load&lt;/p&gt;&lt;p class=&quot;v cond&quot;&gt;&#x27;+(lwLoad!=null?trimNum(lwLoad,0):&quot;—&quot;)+&#x27;&lt;/p&gt;&lt;/div&gt;&#x27;
-      +&#x27;&lt;/div&gt;&#x27;
-      +(lastWorkout.notes?&#x27;&lt;p style=&quot;margin:.7rem 0 0&quot;&gt;&#x27;+esc(lastWorkout.notes)+&#x27;&lt;/p&gt;&#x27;:&quot;&quot;);
+    lastWorkoutBody='<p class=&quot;plan-title cond&quot;>'+esc(lastWorkout.label||&quot;Workout&quot;)+'</p>'
+      +'<p class=&quot;sub&quot;>'+esc(fmtDate(lastWorkout.date))+'</p>'
+      +'<div class=&quot;stat-row&quot; style=&quot;margin-top:.7rem&quot;>'
+      +'<div class=&quot;stat&quot;><p class=&quot;k&quot;>Duration</p><p class=&quot;v cond&quot;>'+(lastWorkout.value!=null?trimNum(lastWorkout.value,0):&quot;—&quot;)+'<small>min</small></p></div>'
+      +'<div class=&quot;stat&quot;><p class=&quot;k&quot;>Effort</p><p class=&quot;v cond&quot;>'+(lastWorkout.value2!=null?&quot;RPE &quot;+trimNum(lastWorkout.value2,0):&quot;—&quot;)+'</p></div>'
+      +'<div class=&quot;stat&quot;><p class=&quot;k&quot;>Load</p><p class=&quot;v cond&quot;>'+(lwLoad!=null?trimNum(lwLoad,0):&quot;—&quot;)+'</p></div>'
+      +'</div>'
+      +(lastWorkout.notes?'<p style=&quot;margin:.7rem 0 0&quot;>'+esc(lastWorkout.notes)+'</p>':&quot;&quot;);
   }else{
     lastWorkoutBody=emptyState(&quot;No sessions yet. Your most recent workout will sit here with duration, effort and load.&quot;,&quot;Log a workout&quot;,&quot;workout&quot;);
   }
 
   var weekCells=&quot;&quot;;
-  for(var j=0;j&lt;7;j++){var wd=addDays(weekStart,j);
+  for(var j=0;j<7;j++){var wd=addDays(weekStart,j);
     var trained=weekWorkouts.some(function(l){return l.date===wd;});
-    weekCells+=&#x27;&lt;div class=&quot;&#x27;+(trained?&quot;trained&quot;:&quot;&quot;)+(wd===today?&quot; today&quot;:&quot;&quot;)+&#x27;&quot;&gt;&#x27;
-      +esc(parseDate(wd).toLocaleDateString(&quot;en-AU&quot;,{weekday:&quot;narrow&quot;}))+&#x27;&lt;/div&gt;&#x27;;}
+    weekCells+='<div class=&quot;'+(trained?&quot;trained&quot;:&quot;&quot;)+(wd===today?&quot; today&quot;:&quot;&quot;)+'&quot;>'
+      +esc(parseDate(wd).toLocaleDateString(&quot;en-AU&quot;,{weekday:&quot;narrow&quot;}))+'</div>';}
   var weeklyBars=[];
-  for(var w=5;w&gt;=0;w--){
+  for(var w=5;w>=0;w--){
     var ws=addDays(weekStart,-7*w), we=addDays(ws,6);
-    var mins=workoutLogs.filter(function(l){return l.date&gt;=ws&amp;&amp;l.date&lt;=we;})
+    var mins=workoutLogs.filter(function(l){return l.date>=ws&amp;&amp;l.date<=we;})
       .reduce(function(s,l){return s+(l.value||0);},0);
     var sd=parseDate(ws);
     weeklyBars.push({value:mins,label:sd.getDate()+&quot;/&quot;+(sd.getMonth()+1),
       color:w===0?&quot;var(--accent)&quot;:&quot;var(--pink)&quot;});
   }
-  var workoutBody=&#x27;&lt;div class=&quot;week&quot; aria-label=&quot;Training days this week&quot;&gt;&#x27;+weekCells+&#x27;&lt;/div&gt;&#x27;
+  var workoutBody='<div class=&quot;week&quot; aria-label=&quot;Training days this week&quot;>'+weekCells+'</div>'
     +(weekWorkouts.length
-      ? &#x27;&lt;ul class=&quot;plain&quot;&gt;&#x27;+weekWorkouts.slice(0,4).map(function(l){
-          return &#x27;&lt;li&gt;&lt;strong&gt;&#x27;+esc(l.label||&quot;Workout&quot;)+&#x27;&lt;/strong&gt;&lt;span class=&quot;muted&quot;&gt;&#x27;
+      ? '<ul class=&quot;plain&quot;>'+weekWorkouts.slice(0,4).map(function(l){
+          return '<li><strong>'+esc(l.label||&quot;Workout&quot;)+'</strong><span class=&quot;muted&quot;>'
             +esc(fmtDate(l.date))+(l.value!=null?&quot; · &quot;+trimNum(l.value,0)+&quot; min&quot;:&quot;&quot;)
-            +(l.value2!=null?&quot; · RPE &quot;+trimNum(l.value2,0):&quot;&quot;)+&#x27;&lt;/span&gt;&lt;/li&gt;&#x27;;}).join(&quot;&quot;)
-        +&#x27;&lt;li&gt;&lt;span class=&quot;muted&quot; style=&quot;text-align:left&quot;&gt;&#x27;+weekWorkouts.length+&quot; session&quot;+(weekWorkouts.length===1?&quot;&quot;:&quot;s&quot;)
-        +&quot; · &quot;+trimNum(weekMinutes,0)+&#x27; minutes this week&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&#x27;
-      : &#x27;&lt;p class=&quot;sub&quot;&gt;Nothing logged this week yet. First session sets the tone.&lt;/p&gt;&#x27;)
+            +(l.value2!=null?&quot; · RPE &quot;+trimNum(l.value2,0):&quot;&quot;)+'</span></li>';}).join(&quot;&quot;)
+        +'<li><span class=&quot;muted&quot; style=&quot;text-align:left&quot;>'+weekWorkouts.length+&quot; session&quot;+(weekWorkouts.length===1?&quot;&quot;:&quot;s&quot;)
+        +&quot; · &quot;+trimNum(weekMinutes,0)+' minutes this week</span></li></ul>'
+      : '<p class=&quot;sub&quot;>Nothing logged this week yet. First session sets the tone.</p>')
     +bars(weeklyBars,&quot;var(--pink)&quot;,false)
-    +&#x27;&lt;p class=&quot;sub&quot;&gt;Minutes per week, last 6 weeks.&lt;/p&gt;&#x27;;
+    +'<p class=&quot;sub&quot;>Minutes per week, last 6 weeks.</p>';
 
   var firstWeight=weightLogs.length?weightLogs[weightLogs.length-1]:null;
   var weightPct=0;
   if(lastWeight&amp;&amp;lastWeight.value!=null&amp;&amp;firstWeight&amp;&amp;firstWeight.value!=null&amp;&amp;firstWeight.value!==TARGETS.weight)
     weightPct=((firstWeight.value-lastWeight.value)/(firstWeight.value-TARGETS.weight))*100;
-  else if(lastWeight&amp;&amp;lastWeight.value!=null&amp;&amp;lastWeight.value&lt;=TARGETS.weight)weightPct=100;
+  else if(lastWeight&amp;&amp;lastWeight.value!=null&amp;&amp;lastWeight.value<=TARGETS.weight)weightPct=100;
   var weightBody=(lastWeight&amp;&amp;lastWeight.value!=null)
-    ? &#x27;&lt;div class=&quot;big cond&quot;&gt;&#x27;+trimNum(lastWeight.value)+&#x27;&lt;small&gt;kg&lt;/small&gt;&lt;/div&gt;&#x27;
-      +&#x27;&lt;p class=&quot;sub&quot;&gt;&#x27;+esc(lastWeight.value&gt;TARGETS.weight
+    ? '<div class=&quot;big cond&quot;>'+trimNum(lastWeight.value)+'<small>kg</small></div>'
+      +'<p class=&quot;sub&quot;>'+esc(lastWeight.value>TARGETS.weight
           ? trimNum(lastWeight.value-TARGETS.weight)+&quot; kg above your &quot;+trimNum(TARGETS.weight)+&quot; kg target&quot;
-          : &quot;At or under your &quot;+trimNum(TARGETS.weight)+&quot; kg target — goal reached&quot;)+&#x27;&lt;/p&gt;&#x27;
+          : &quot;At or under your &quot;+trimNum(TARGETS.weight)+&quot; kg target — goal reached&quot;)+'</p>'
       +sparkline(weightLogs.slice().reverse().slice(-30).map(function(l){return l.value||0;}),&quot;var(--accent)&quot;)
-      +&#x27;&lt;p class=&quot;sub&quot;&gt;Last weighed &#x27;+esc(fmtDate(lastWeight.date))+&#x27;&lt;/p&gt;&#x27;
+      +'<p class=&quot;sub&quot;>Last weighed '+esc(fmtDate(lastWeight.date))+'</p>'
     : emptyState(&quot;No weigh-ins yet. Target is &quot;+trimNum(TARGETS.weight)+&quot; kg — log a starting weight to track the run at it.&quot;,&quot;Log weight&quot;,&quot;weight&quot;);
 
-  var beepBest=beepLogs.reduce(function(best,l){return l.value!=null&amp;&amp;(best==null||l.value&gt;best)?l.value:best;},null);
+  var beepBest=beepLogs.reduce(function(best,l){return l.value!=null&amp;&amp;(best==null||l.value>best)?l.value:best;},null);
   function goalRow(title,detail,pct,color){
-    return &#x27;&lt;div class=&quot;goal&quot;&gt;&lt;div class=&quot;goal-row&quot;&gt;&lt;p&gt;&lt;strong&gt;&#x27;+esc(title)+&#x27;&lt;/strong&gt;&lt;/p&gt;&#x27;
-      +&#x27;&lt;p class=&quot;detail&quot;&gt;&#x27;+esc(detail)+&#x27;&lt;/p&gt;&lt;/div&gt;&#x27;
-      +(pct!=null?progressBar(pct,color):&quot;&quot;)+&#x27;&lt;/div&gt;&#x27;;
+    return '<div class=&quot;goal&quot;><div class=&quot;goal-row&quot;><p><strong>'+esc(title)+'</strong></p>'
+      +'<p class=&quot;detail&quot;>'+esc(detail)+'</p></div>'
+      +(pct!=null?progressBar(pct,color):&quot;&quot;)+'</div>';
   }
-  var sfBody=&#x27;&lt;div class=&quot;goal&quot;&gt;&lt;div class=&quot;goal-row&quot;&gt;&lt;p&gt;&lt;strong&gt;Special forces entry&lt;/strong&gt;&lt;/p&gt;&#x27;
-    +&#x27;&lt;p class=&quot;detail&quot; id=&quot;sf-pct&quot;&gt;&#x27;+state.sf.progress+&#x27;%&lt;/p&gt;&lt;/div&gt;&#x27;
+  var sfBody='<div class=&quot;goal&quot;><div class=&quot;goal-row&quot;><p><strong>Special forces entry</strong></p>'
+    +'<p class=&quot;detail&quot; id=&quot;sf-pct&quot;>'+state.sf.progress+'%</p></div>'
     +progressBar(state.sf.progress,&quot;var(--amber)&quot;)
-    +&#x27;&lt;div class=&quot;sf-slider&quot;&gt;&lt;label for=&quot;sf-progress&quot;&gt;Progress&lt;/label&gt;&#x27;
-    +&#x27;&lt;input id=&quot;sf-progress&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;1&quot; value=&quot;&#x27;+state.sf.progress+&#x27;&quot;&gt;&lt;/div&gt;&#x27;
+    +'<div class=&quot;sf-slider&quot;><label for=&quot;sf-progress&quot;>Progress</label>'
+    +'<input id=&quot;sf-progress&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;1&quot; value=&quot;'+state.sf.progress+'&quot;></div>'
     +(editingSfNotes
-      ? &#x27;&lt;div style=&quot;display:flex;gap:.5rem;margin-top:.4rem&quot;&gt;&lt;input class=&quot;inp&quot; id=&quot;sf-notes&quot; aria-label=&quot;Special forces entry requirements&quot; placeholder=&quot;Requirements you are working to&quot; value=&quot;&#x27;+esc(state.sf.notes)+&#x27;&quot;&gt;&#x27;
-        +&#x27;&lt;button type=&quot;button&quot; class=&quot;btn-primary&quot; id=&quot;sf-save&quot;&gt;Save&lt;/button&gt;&lt;/div&gt;&#x27;
-      : &#x27;&lt;button type=&quot;button&quot; class=&quot;link-btn&quot; id=&quot;sf-edit&quot;&gt;&#x27;
+      ? '<div style=&quot;display:flex;gap:.5rem;margin-top:.4rem&quot;><input class=&quot;inp&quot; id=&quot;sf-notes&quot; aria-label=&quot;Special forces entry requirements&quot; placeholder=&quot;Requirements you are working to&quot; value=&quot;'+esc(state.sf.notes)+'&quot;>'
+        +'<button type=&quot;button&quot; class=&quot;btn-primary&quot; id=&quot;sf-save&quot;>Save</button></div>'
+      : '<button type=&quot;button&quot; class=&quot;link-btn&quot; id=&quot;sf-edit&quot;>'
         +esc(state.sf.notes?&quot;Requirements: &quot;+state.sf.notes+&quot; — edit&quot;:&quot;Add the entry requirements you are working to&quot;)
-        +&#x27;&lt;/button&gt;&#x27;)
-    +&#x27;&lt;/div&gt;&#x27;;
+        +'</button>')
+    +'</div>';
   var goalsBody=
       goalRow(&quot;Reach &quot;+trimNum(TARGETS.weight)+&quot; kg&quot;,
         lastWeight&amp;&amp;lastWeight.value!=null?trimNum(lastWeight.value)+&quot; / &quot;+trimNum(TARGETS.weight)+&quot; kg&quot;:&quot;target &quot;+trimNum(TARGETS.weight)+&quot; kg&quot;,
@@ -743,48 +897,48 @@ function render(){
     + goalRow(&quot;Plasma donations × &quot;+TARGETS.plasma,
         plasmaLogs.length+&quot; / &quot;+TARGETS.plasma+&quot; donations&quot;,
         (plasmaLogs.length/TARGETS.plasma)*100,&quot;var(--pink)&quot;)
-    + &#x27;&lt;div class=&quot;quick&quot;&gt;&lt;button type=&quot;button&quot; data-log=&quot;beep&quot; style=&quot;color:var(--cyan)&quot;&gt;+ Beep test&lt;/button&gt;&#x27;
-    + &#x27;&lt;button type=&quot;button&quot; data-log=&quot;plasma&quot; style=&quot;color:var(--pink)&quot;&gt;+ Plasma donation&lt;/button&gt;&lt;/div&gt;&#x27;;
+    + '<div class=&quot;quick&quot;><button type=&quot;button&quot; data-log=&quot;beep&quot; style=&quot;color:var(--cyan)&quot;>+ Beep test</button>'
+    + '<button type=&quot;button&quot; data-log=&quot;plasma&quot; style=&quot;color:var(--pink)&quot;>+ Plasma donation</button></div>';
 
   var target=state.target, targetBody;
   if(editingTarget){
-    targetBody=&#x27;&lt;form id=&quot;target-form&quot; class=&quot;stack&quot;&gt;&#x27;
-      +&#x27;&lt;div&gt;&lt;label class=&quot;flab&quot; for=&quot;target-title&quot;&gt;Target&lt;/label&gt;&lt;input class=&quot;inp&quot; id=&quot;target-title&quot; placeholder=&quot;Beep test, selection, race day&quot; value=&quot;&#x27;+esc(target.title)+&#x27;&quot;&gt;&lt;/div&gt;&#x27;
-      +&#x27;&lt;div&gt;&lt;label class=&quot;flab&quot; for=&quot;target-date&quot;&gt;Date&lt;/label&gt;&lt;input class=&quot;inp&quot; id=&quot;target-date&quot; type=&quot;date&quot; value=&quot;&#x27;+esc(target.date)+&#x27;&quot;&gt;&lt;/div&gt;&#x27;
-      +&#x27;&lt;div class=&quot;actions&quot;&gt;&lt;button type=&quot;submit&quot; class=&quot;btn-primary&quot;&gt;Save target&lt;/button&gt;&#x27;
-      +&#x27;&lt;button type=&quot;button&quot; class=&quot;btn-ghost&quot; id=&quot;target-cancel&quot;&gt;Cancel&lt;/button&gt;&lt;/div&gt;&lt;/form&gt;&#x27;;
+    targetBody='<form id=&quot;target-form&quot; class=&quot;stack&quot;>'
+      +'<div><label class=&quot;flab&quot; for=&quot;target-title&quot;>Target</label><input class=&quot;inp&quot; id=&quot;target-title&quot; placeholder=&quot;Beep test, selection, race day&quot; value=&quot;'+esc(target.title)+'&quot;></div>'
+      +'<div><label class=&quot;flab&quot; for=&quot;target-date&quot;>Date</label><input class=&quot;inp&quot; id=&quot;target-date&quot; type=&quot;date&quot; value=&quot;'+esc(target.date)+'&quot;></div>'
+      +'<div class=&quot;actions&quot;><button type=&quot;submit&quot; class=&quot;btn-primary&quot;>Save target</button>'
+      +'<button type=&quot;button&quot; class=&quot;btn-ghost&quot; id=&quot;target-cancel&quot;>Cancel</button></div></form>';
   }else if(target.date){
     var days=daysBetween(today,target.date);
-    targetBody=&#x27;&lt;p class=&quot;countdown-days cond&quot;&gt;&#x27;+(days&gt;=0?days:Math.abs(days))
-      +&#x27;&lt;small&gt;&#x27;+(Math.abs(days)===1?&quot;day&quot;:&quot;days&quot;)+(days&lt;0?&quot; ago&quot;:&quot; to go&quot;)+&#x27;&lt;/small&gt;&lt;/p&gt;&#x27;
-      +&#x27;&lt;p class=&quot;sub&quot;&gt;&lt;strong style=&quot;color:var(--text)&quot;&gt;&#x27;+esc(target.title||&quot;Target day&quot;)+&#x27;&lt;/strong&gt; · &#x27;+esc(fmtDateLong(target.date))
-      +(days===0?&quot; — today. Go well.&quot;:&quot;&quot;)+&#x27;&lt;/p&gt;&#x27;
-      +&#x27;&lt;div class=&quot;actions&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn-ghost&quot; id=&quot;target-edit&quot; style=&quot;color:var(--accent)&quot;&gt;Edit target&lt;/button&gt;&#x27;
-      +&#x27;&lt;button type=&quot;button&quot; class=&quot;btn-ghost&quot; id=&quot;target-clear&quot;&gt;Clear&lt;/button&gt;&lt;/div&gt;&#x27;;
+    targetBody='<p class=&quot;countdown-days cond&quot;>'+(days>=0?days:Math.abs(days))
+      +'<small>'+(Math.abs(days)===1?&quot;day&quot;:&quot;days&quot;)+(days<0?&quot; ago&quot;:&quot; to go&quot;)+'</small></p>'
+      +'<p class=&quot;sub&quot;><strong style=&quot;color:var(--text)&quot;>'+esc(target.title||&quot;Target day&quot;)+'</strong> · '+esc(fmtDateLong(target.date))
+      +(days===0?&quot; — today. Go well.&quot;:&quot;&quot;)+'</p>'
+      +'<div class=&quot;actions&quot;><button type=&quot;button&quot; class=&quot;btn-ghost&quot; id=&quot;target-edit&quot; style=&quot;color:var(--accent)&quot;>Edit target</button>'
+      +'<button type=&quot;button&quot; class=&quot;btn-ghost&quot; id=&quot;target-clear&quot;>Clear</button></div>';
   }else{
-    targetBody=&#x27;&lt;div class=&quot;empty&quot;&gt;&lt;p&gt;No target date set. Add the day you are building towards — a beep test, selection, race day — and count down to it here.&lt;/p&gt;&#x27;
-      +&#x27;&lt;button type=&quot;button&quot; id=&quot;target-new&quot;&gt;Set target date&lt;/button&gt;&lt;/div&gt;&#x27;;
+    targetBody='<div class=&quot;empty&quot;><p>No target date set. Add the day you are building towards — a beep test, selection, race day — and count down to it here.</p>'
+      +'<button type=&quot;button&quot; id=&quot;target-new&quot;>Set target date</button></div>';
   }
 
   var plan=state.plan, planBody;
   if(editingPlan){
-    planBody=&#x27;&lt;form id=&quot;plan-form&quot; class=&quot;stack&quot;&gt;&#x27;
-      +&#x27;&lt;div&gt;&lt;label class=&quot;flab&quot; for=&quot;plan-title&quot;&gt;Session&lt;/label&gt;&lt;input class=&quot;inp&quot; id=&quot;plan-title&quot; placeholder=&quot;Intervals, long run, gym&quot; value=&quot;&#x27;+esc(plan.title)+&#x27;&quot;&gt;&lt;/div&gt;&#x27;
-      +&#x27;&lt;div class=&quot;fields&quot;&gt;&lt;div&gt;&lt;label class=&quot;flab&quot; for=&quot;plan-date&quot;&gt;Date&lt;/label&gt;&lt;input class=&quot;inp&quot; id=&quot;plan-date&quot; type=&quot;date&quot; value=&quot;&#x27;+esc(plan.date||today)+&#x27;&quot;&gt;&lt;/div&gt;&#x27;
-      +&#x27;&lt;div&gt;&lt;label class=&quot;flab&quot; for=&quot;plan-time&quot;&gt;Time&lt;/label&gt;&lt;input class=&quot;inp&quot; id=&quot;plan-time&quot; type=&quot;time&quot; value=&quot;&#x27;+esc(plan.time)+&#x27;&quot;&gt;&lt;/div&gt;&lt;/div&gt;&#x27;
-      +&#x27;&lt;div&gt;&lt;label class=&quot;flab&quot; for=&quot;plan-notes&quot;&gt;Notes&lt;/label&gt;&lt;input class=&quot;inp&quot; id=&quot;plan-notes&quot; placeholder=&quot;Route, sets, target pace&quot; value=&quot;&#x27;+esc(plan.notes)+&#x27;&quot;&gt;&lt;/div&gt;&#x27;
-      +&#x27;&lt;div class=&quot;actions&quot;&gt;&lt;button type=&quot;submit&quot; class=&quot;btn-primary&quot;&gt;Save plan&lt;/button&gt;&#x27;
-      +&#x27;&lt;button type=&quot;button&quot; class=&quot;btn-ghost&quot; id=&quot;plan-cancel&quot;&gt;Cancel&lt;/button&gt;&lt;/div&gt;&lt;/form&gt;&#x27;;
+    planBody='<form id=&quot;plan-form&quot; class=&quot;stack&quot;>'
+      +'<div><label class=&quot;flab&quot; for=&quot;plan-title&quot;>Session</label><input class=&quot;inp&quot; id=&quot;plan-title&quot; placeholder=&quot;Intervals, long run, gym&quot; value=&quot;'+esc(plan.title)+'&quot;></div>'
+      +'<div class=&quot;fields&quot;><div><label class=&quot;flab&quot; for=&quot;plan-date&quot;>Date</label><input class=&quot;inp&quot; id=&quot;plan-date&quot; type=&quot;date&quot; value=&quot;'+esc(plan.date||today)+'&quot;></div>'
+      +'<div><label class=&quot;flab&quot; for=&quot;plan-time&quot;>Time</label><input class=&quot;inp&quot; id=&quot;plan-time&quot; type=&quot;time&quot; value=&quot;'+esc(plan.time)+'&quot;></div></div>'
+      +'<div><label class=&quot;flab&quot; for=&quot;plan-notes&quot;>Notes</label><input class=&quot;inp&quot; id=&quot;plan-notes&quot; placeholder=&quot;Route, sets, target pace&quot; value=&quot;'+esc(plan.notes)+'&quot;></div>'
+      +'<div class=&quot;actions&quot;><button type=&quot;submit&quot; class=&quot;btn-primary&quot;>Save plan</button>'
+      +'<button type=&quot;button&quot; class=&quot;btn-ghost&quot; id=&quot;plan-cancel&quot;>Cancel</button></div></form>';
   }else if(plan.title){
     var when=[plan.date?fmtDate(plan.date):&quot;&quot;,plan.time].filter(Boolean).join(&quot; · &quot;);
-    planBody=&#x27;&lt;p class=&quot;plan-title cond&quot;&gt;&#x27;+esc(plan.title)+&#x27;&lt;/p&gt;&#x27;
-      +&#x27;&lt;p class=&quot;sub&quot;&gt;&#x27;+esc(when||&quot;No date set&quot;)+&#x27;&lt;/p&gt;&#x27;
-      +(plan.notes?&#x27;&lt;p style=&quot;margin:.6rem 0 0&quot;&gt;&#x27;+esc(plan.notes)+&#x27;&lt;/p&gt;&#x27;:&quot;&quot;)
-      +&#x27;&lt;div class=&quot;actions&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn-ghost&quot; id=&quot;plan-edit&quot; style=&quot;color:var(--accent)&quot;&gt;Edit plan&lt;/button&gt;&#x27;
-      +&#x27;&lt;button type=&quot;button&quot; class=&quot;btn-ghost&quot; id=&quot;plan-clear&quot;&gt;Done / clear&lt;/button&gt;&lt;/div&gt;&#x27;;
+    planBody='<p class=&quot;plan-title cond&quot;>'+esc(plan.title)+'</p>'
+      +'<p class=&quot;sub&quot;>'+esc(when||&quot;No date set&quot;)+'</p>'
+      +(plan.notes?'<p style=&quot;margin:.6rem 0 0&quot;>'+esc(plan.notes)+'</p>':&quot;&quot;)
+      +'<div class=&quot;actions&quot;><button type=&quot;button&quot; class=&quot;btn-ghost&quot; id=&quot;plan-edit&quot; style=&quot;color:var(--accent)&quot;>Edit plan</button>'
+      +'<button type=&quot;button&quot; class=&quot;btn-ghost&quot; id=&quot;plan-clear&quot;>Done / clear</button></div>';
   }else{
-    planBody=&#x27;&lt;div class=&quot;empty&quot;&gt;&lt;p&gt;Nothing planned. Lock in the next session so tomorrow has a target.&lt;/p&gt;&#x27;
-      +&#x27;&lt;button type=&quot;button&quot; id=&quot;plan-new&quot;&gt;Plan next session&lt;/button&gt;&lt;/div&gt;&#x27;;
+    planBody='<div class=&quot;empty&quot;><p>Nothing planned. Lock in the next session so tomorrow has a target.</p>'
+      +'<button type=&quot;button&quot; id=&quot;plan-new&quot;>Plan next session</button></div>';
   }
 
   function autoDone(kind){
@@ -796,24 +950,24 @@ function render(){
     return {item:it,auto:!!auto,done:done};
   });
   var checkDoneCount=checkItems.filter(function(c){return c.done;}).length;
-  var checklistBody=&#x27;&lt;ul class=&quot;checklist&quot;&gt;&#x27;+checkItems.map(function(c){
-      var box=&#x27;&lt;span class=&quot;check-box&quot; aria-hidden=&quot;true&quot;&gt;&#x27;+(c.done?&quot;✓&quot;:&quot;&quot;)+&#x27;&lt;/span&gt;&#x27;;
+  var checklistBody='<ul class=&quot;checklist&quot;>'+checkItems.map(function(c){
+      var box='<span class=&quot;check-box&quot; aria-hidden=&quot;true&quot;>'+(c.done?&quot;✓&quot;:&quot;&quot;)+'</span>';
       var inner;
       if(c.auto){
-        inner=&#x27;&lt;div class=&quot;check-row done&quot;&gt;&#x27;+box+&#x27;&lt;span class=&quot;check-label&quot;&gt;&#x27;+esc(c.item.label)+&#x27;&lt;/span&gt;&#x27;
-          +&#x27;&lt;span class=&quot;auto&quot;&gt;Logged&lt;/span&gt;&lt;/div&gt;&#x27;;
+        inner='<div class=&quot;check-row done&quot;>'+box+'<span class=&quot;check-label&quot;>'+esc(c.item.label)+'</span>'
+          +'<span class=&quot;auto&quot;>Logged</span></div>';
       }else{
-        inner=&#x27;&lt;button type=&quot;button&quot; class=&quot;check-toggle&#x27;+(c.done?&quot; done&quot;:&quot;&quot;)+&#x27;&quot; data-check=&quot;&#x27;+esc(c.item.id)+&#x27;&quot; aria-pressed=&quot;&#x27;+c.done+&#x27;&quot;&gt;&#x27;
-          +box+&#x27;&lt;span class=&quot;check-label&quot;&gt;&#x27;+esc(c.item.label)+&#x27;&lt;/span&gt;&lt;/button&gt;&#x27;;
+        inner='<button type=&quot;button&quot; class=&quot;check-toggle'+(c.done?&quot; done&quot;:&quot;&quot;)+'&quot; data-check=&quot;'+esc(c.item.id)+'&quot; aria-pressed=&quot;'+c.done+'&quot;>'
+          +box+'<span class=&quot;check-label&quot;>'+esc(c.item.label)+'</span></button>';
       }
-      return &#x27;&lt;li&gt;&#x27;+inner
-        +&#x27;&lt;button type=&quot;button&quot; class=&quot;check-del&quot; data-check-del=&quot;&#x27;+esc(c.item.id)+&#x27;&quot; aria-label=&quot;Remove &#x27;+esc(c.item.label)+&#x27; from checklist&quot;&gt;✕&lt;/button&gt;&lt;/li&gt;&#x27;;
-    }).join(&quot;&quot;)+&#x27;&lt;/ul&gt;&#x27;
+      return '<li>'+inner
+        +'<button type=&quot;button&quot; class=&quot;check-del&quot; data-check-del=&quot;'+esc(c.item.id)+'&quot; aria-label=&quot;Remove '+esc(c.item.label)+' from checklist&quot;>✕</button></li>';
+    }).join(&quot;&quot;)+'</ul>'
     +progressBar(checkItems.length?(checkDoneCount/checkItems.length)*100:0,&quot;var(--accent)&quot;)
-    +&#x27;&lt;p class=&quot;sub&quot;&gt;&#x27;+checkDoneCount+&quot; of &quot;+checkItems.length+&quot; done today. Resets tomorrow.&lt;/p&gt;&quot;
-    +&#x27;&lt;form class=&quot;check-add&quot; id=&quot;check-add-form&quot;&gt;&#x27;
-    +&#x27;&lt;input class=&quot;inp&quot; id=&quot;check-add-input&quot; type=&quot;text&quot; placeholder=&quot;Add your own item&quot; aria-label=&quot;Add checklist item&quot;&gt;&#x27;
-    +&#x27;&lt;button type=&quot;submit&quot; class=&quot;btn-ghost&quot; style=&quot;color:var(--accent)&quot;&gt;Add&lt;/button&gt;&lt;/form&gt;&#x27;;
+    +'<p class=&quot;sub&quot;>'+checkDoneCount+&quot; of &quot;+checkItems.length+&quot; done today. Resets tomorrow.</p>&quot;
+    +'<form class=&quot;check-add&quot; id=&quot;check-add-form&quot;>'
+    +'<input class=&quot;inp&quot; id=&quot;check-add-input&quot; type=&quot;text&quot; placeholder=&quot;Add your own item&quot; aria-label=&quot;Add checklist item&quot;>'
+    +'<button type=&quot;submit&quot; class=&quot;btn-ghost&quot; style=&quot;color:var(--accent)&quot;>Add</button></form>';
 
   document.getElementById(&quot;cards&quot;).innerHTML=
       card(&quot;Readiness&quot;,&quot;var(--accent)&quot;,readinessBody,null)
@@ -824,46 +978,46 @@ function render(){
     + card(&quot;2027 Goals&quot;,&quot;var(--accent)&quot;,goalsBody,null)
     + card(&quot;Countdown&quot;,&quot;var(--amber)&quot;,targetBody,null)
     + card(&quot;Next session&quot;,&quot;var(--cyan)&quot;,planBody,null)
-    + card(&quot;Today&#x27;s checklist&quot;,&quot;var(--accent)&quot;,checklistBody,null);
+    + card(&quot;Today's checklist&quot;,&quot;var(--accent)&quot;,checklistBody,null);
 
   var all=logs();
-  document.getElementById(&quot;history-toggle&quot;).innerHTML=all.length&gt;6
-    ? &#x27;&lt;button type=&quot;button&quot; class=&quot;link-btn&quot; id=&quot;history-btn&quot;&gt;&#x27;+(showAll?&quot;Show less&quot;:&quot;Show all &quot;+all.length)+&#x27;&lt;/button&gt;&#x27; : &quot;&quot;;
+  document.getElementById(&quot;history-toggle&quot;).innerHTML=all.length>6
+    ? '<button type=&quot;button&quot; class=&quot;link-btn&quot; id=&quot;history-btn&quot;>'+(showAll?&quot;Show less&quot;:&quot;Show all &quot;+all.length)+'</button>' : &quot;&quot;;
   document.getElementById(&quot;history-body&quot;).innerHTML=all.length===0
-    ? &#x27;&lt;p class=&quot;sub&quot;&gt;Nothing logged yet — this screen fills in as you record HRV, resting HR, weight, workouts, beep tests and donations.&lt;/p&gt;&#x27;
-    : &#x27;&lt;ul&gt;&#x27;+(showAll?all:all.slice(0,6)).map(function(l){
-        return &#x27;&lt;li&gt;&lt;div&gt;&lt;p class=&quot;what&quot;&gt;&#x27;+esc(describe(l))+&#x27;&lt;/p&gt;&lt;p class=&quot;when&quot;&gt;&#x27;
-          +esc(fmtDate(l.date))+(l.notes?&quot; · &quot;+esc(l.notes):&quot;&quot;)+&#x27;&lt;/p&gt;&lt;/div&gt;&#x27;
-          +&#x27;&lt;button type=&quot;button&quot; class=&quot;del&quot; data-del=&quot;&#x27;+l.id+&#x27;&quot; aria-label=&quot;Delete &#x27;+esc(describe(l))+&quot; from &quot;+esc(fmtDate(l.date))+&#x27;&quot;&gt;Delete&lt;/button&gt;&lt;/li&gt;&#x27;;
-      }).join(&quot;&quot;)+&#x27;&lt;/ul&gt;&#x27;;
+    ? '<p class=&quot;sub&quot;>Nothing logged yet — this screen fills in as you record HRV, resting HR, weight, workouts, beep tests and donations.</p>'
+    : '<ul>'+(showAll?all:all.slice(0,6)).map(function(l){
+        return '<li><div><p class=&quot;what&quot;>'+esc(describe(l))+'</p><p class=&quot;when&quot;>'
+          +esc(fmtDate(l.date))+(l.notes?&quot; · &quot;+esc(l.notes):&quot;&quot;)+'</p></div>'
+          +'<button type=&quot;button&quot; class=&quot;del&quot; data-del=&quot;'+l.id+'&quot; aria-label=&quot;Delete '+esc(describe(l))+&quot; from &quot;+esc(fmtDate(l.date))+'&quot;>Delete</button></li>';
+      }).join(&quot;&quot;)+'</ul>';
 
   bind();
 }
 
 function field(id,label,attrs){
-  return &#x27;&lt;div&gt;&lt;label class=&quot;flab&quot; for=&quot;&#x27;+id+&#x27;&quot;&gt;&#x27;+esc(label)+&#x27;&lt;/label&gt;&lt;input class=&quot;inp&quot; id=&quot;&#x27;+id+&#x27;&quot; &#x27;+attrs+&#x27;&gt;&lt;/div&gt;&#x27;;
+  return '<div><label class=&quot;flab&quot; for=&quot;'+id+'&quot;>'+esc(label)+'</label><input class=&quot;inp&quot; id=&quot;'+id+'&quot; '+attrs+'></div>';
 }
 function renderForm(){
   var slot=document.getElementById(&quot;form-slot&quot;);
   if(!formKind){slot.innerHTML=&quot;&quot;;return;}
-  var k=formKind, fields=field(&quot;f-date&quot;,&quot;Date&quot;,&#x27;type=&quot;date&quot; required value=&quot;&#x27;+todayStr()+&#x27;&quot;&#x27;);
-  if(k===&quot;hrv&quot;)fields+=field(&quot;f-value&quot;,&quot;HRV (ms)&quot;,&#x27;type=&quot;number&quot; inputMode=&quot;numeric&quot; step=&quot;1&quot; min=&quot;0&quot;&#x27;);
-  if(k===&quot;rhr&quot;)fields+=field(&quot;f-value&quot;,&quot;Resting HR (bpm)&quot;,&#x27;type=&quot;number&quot; inputMode=&quot;numeric&quot; step=&quot;1&quot; min=&quot;0&quot;&#x27;);
-  if(k===&quot;weight&quot;)fields+=field(&quot;f-value&quot;,&quot;Weight (kg)&quot;,&#x27;type=&quot;number&quot; inputMode=&quot;decimal&quot; step=&quot;0.1&quot; min=&quot;0&quot;&#x27;);
-  if(k===&quot;workout&quot;)fields+=field(&quot;f-label&quot;,&quot;Workout&quot;,&#x27;type=&quot;text&quot; placeholder=&quot;Run, gym, swim&quot;&#x27;)
-                          +field(&quot;f-value&quot;,&quot;Minutes&quot;,&#x27;type=&quot;number&quot; inputMode=&quot;numeric&quot; step=&quot;1&quot; min=&quot;0&quot;&#x27;)
-                          +field(&quot;f-value2&quot;,&quot;Effort RPE 1–10&quot;,&#x27;type=&quot;number&quot; inputMode=&quot;numeric&quot; step=&quot;1&quot; min=&quot;1&quot; max=&quot;10&quot;&#x27;);
-  if(k===&quot;beep&quot;)fields+=field(&quot;f-value&quot;,&quot;Level reached&quot;,&#x27;type=&quot;number&quot; inputMode=&quot;decimal&quot; step=&quot;0.1&quot; min=&quot;0&quot;&#x27;);
-  fields+=&#x27;&lt;div class=&quot;&#x27;+(k===&quot;plasma&quot;?&quot;wide&quot;:&quot;&quot;)+&#x27;&quot;&gt;&lt;label class=&quot;flab&quot; for=&quot;f-notes&quot;&gt;Notes (optional)&lt;/label&gt;&#x27;
-         +&#x27;&lt;input class=&quot;inp&quot; id=&quot;f-notes&quot; type=&quot;text&quot; placeholder=&quot;How it felt&quot;&gt;&lt;/div&gt;&#x27;;
+  var k=formKind, fields=field(&quot;f-date&quot;,&quot;Date&quot;,'type=&quot;date&quot; required value=&quot;'+todayStr()+'&quot;');
+  if(k===&quot;hrv&quot;)fields+=field(&quot;f-value&quot;,&quot;HRV (ms)&quot;,'type=&quot;number&quot; inputMode=&quot;numeric&quot; step=&quot;1&quot; min=&quot;0&quot;');
+  if(k===&quot;rhr&quot;)fields+=field(&quot;f-value&quot;,&quot;Resting HR (bpm)&quot;,'type=&quot;number&quot; inputMode=&quot;numeric&quot; step=&quot;1&quot; min=&quot;0&quot;');
+  if(k===&quot;weight&quot;)fields+=field(&quot;f-value&quot;,&quot;Weight (kg)&quot;,'type=&quot;number&quot; inputMode=&quot;decimal&quot; step=&quot;0.1&quot; min=&quot;0&quot;');
+  if(k===&quot;workout&quot;)fields+=field(&quot;f-label&quot;,&quot;Workout&quot;,'type=&quot;text&quot; placeholder=&quot;Run, gym, swim&quot;')
+                          +field(&quot;f-value&quot;,&quot;Minutes&quot;,'type=&quot;number&quot; inputMode=&quot;numeric&quot; step=&quot;1&quot; min=&quot;0&quot;')
+                          +field(&quot;f-value2&quot;,&quot;Effort RPE 1–10&quot;,'type=&quot;number&quot; inputMode=&quot;numeric&quot; step=&quot;1&quot; min=&quot;1&quot; max=&quot;10&quot;');
+  if(k===&quot;beep&quot;)fields+=field(&quot;f-value&quot;,&quot;Level reached&quot;,'type=&quot;number&quot; inputMode=&quot;decimal&quot; step=&quot;0.1&quot; min=&quot;0&quot;');
+  fields+='<div class=&quot;'+(k===&quot;plasma&quot;?&quot;wide&quot;:&quot;&quot;)+'&quot;><label class=&quot;flab&quot; for=&quot;f-notes&quot;>Notes (optional)</label>'
+         +'<input class=&quot;inp&quot; id=&quot;f-notes&quot; type=&quot;text&quot; placeholder=&quot;How it felt&quot;></div>';
 
-  slot.innerHTML=&#x27;&lt;form class=&quot;panel&quot; id=&quot;log-form&quot; aria-label=&quot;Log &#x27;+esc(KIND_LABEL[k])+&#x27;&quot;&gt;&#x27;
-    +&#x27;&lt;div class=&quot;tabs&quot; role=&quot;group&quot; aria-label=&quot;Entry type&quot;&gt;&#x27;
-    +KINDS.map(function(x){return &#x27;&lt;button type=&quot;button&quot; data-kind=&quot;&#x27;+x+&#x27;&quot; aria-pressed=&quot;&#x27;+(x===k)+&#x27;&quot; class=&quot;&#x27;+(x===k?&quot;on&quot;:&quot;&quot;)+&#x27;&quot;&gt;&#x27;+esc(KIND_LABEL[x])+&#x27;&lt;/button&gt;&#x27;;}).join(&quot;&quot;)
-    +&#x27;&lt;/div&gt;&lt;div class=&quot;fields&quot;&gt;&#x27;+fields+&#x27;&lt;/div&gt;&#x27;
-    +(formError?&#x27;&lt;p class=&quot;err&quot; role=&quot;alert&quot;&gt;&#x27;+esc(formError)+&#x27;&lt;/p&gt;&#x27;:&quot;&quot;)
-    +&#x27;&lt;div class=&quot;actions&quot;&gt;&lt;button type=&quot;submit&quot; class=&quot;btn-primary&quot;&gt;Save &#x27;+esc(KIND_LABEL[k].toLowerCase())+&#x27;&lt;/button&gt;&#x27;
-    +&#x27;&lt;button type=&quot;button&quot; class=&quot;btn-ghost&quot; id=&quot;form-cancel&quot;&gt;Cancel&lt;/button&gt;&lt;/div&gt;&lt;/form&gt;&#x27;;
+  slot.innerHTML='<form class=&quot;panel&quot; id=&quot;log-form&quot; aria-label=&quot;Log '+esc(KIND_LABEL[k])+'&quot;>'
+    +'<div class=&quot;tabs&quot; role=&quot;group&quot; aria-label=&quot;Entry type&quot;>'
+    +KINDS.map(function(x){return '<button type=&quot;button&quot; data-kind=&quot;'+x+'&quot; aria-pressed=&quot;'+(x===k)+'&quot; class=&quot;'+(x===k?&quot;on&quot;:&quot;&quot;)+'&quot;>'+esc(KIND_LABEL[x])+'</button>';}).join(&quot;&quot;)
+    +'</div><div class=&quot;fields&quot;>'+fields+'</div>'
+    +(formError?'<p class=&quot;err&quot; role=&quot;alert&quot;>'+esc(formError)+'</p>':&quot;&quot;)
+    +'<div class=&quot;actions&quot;><button type=&quot;submit&quot; class=&quot;btn-primary&quot;>Save '+esc(KIND_LABEL[k].toLowerCase())+'</button>'
+    +'<button type=&quot;button&quot; class=&quot;btn-ghost&quot; id=&quot;form-cancel&quot;>Cancel</button></div></form>';
 
   slot.querySelectorAll(&quot;[data-kind]&quot;).forEach(function(b){
     b.addEventListener(&quot;click&quot;,function(){formKind=b.getAttribute(&quot;data-kind&quot;);formError=&quot;&quot;;renderForm();});
@@ -878,7 +1032,7 @@ function submitLog(e){
   var needsValue=formKind!==&quot;plasma&quot;;
   var value=val(&quot;f-value&quot;)===&quot;&quot;?null:Number(val(&quot;f-value&quot;));
   var value2=val(&quot;f-value2&quot;)===&quot;&quot;?null:Number(val(&quot;f-value2&quot;));
-  if(needsValue&amp;&amp;(value==null||isNaN(value)||value&lt;=0)){
+  if(needsValue&amp;&amp;(value==null||isNaN(value)||value<=0)){
     formError={hrv:&quot;Enter your HRV in milliseconds.&quot;,rhr:&quot;Enter your resting heart rate in bpm.&quot;,
       weight:&quot;Enter your weight in kilograms.&quot;,workout:&quot;Enter the workout length in minutes.&quot;,
       beep:&quot;Enter the beep test level you reached.&quot;}[formKind]||&quot;Enter a value.&quot;;
@@ -1009,15 +1163,15 @@ importFile.addEventListener(&quot;change&quot;,function(){
     if(!p||!Array.isArray(p.logs))throw new Error(&quot;bad file&quot;);
     state=normalise(p);save();formKind=null;editingPlan=false;editingTarget=false;render();
     footerMsg(&quot;Backup imported — &quot;+state.logs.length+&quot; entries restored.&quot;);
-  }).catch(function(){footerMsg(&quot;That file doesn&#x27;t look like a training backup.&quot;);});
+  }).catch(function(){footerMsg(&quot;That file doesn't look like a training backup.&quot;);});
   importFile.value=&quot;&quot;;
 });
 
 render();
 })();
-&lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+</script>
+</body>
+</html>
 "></iframe>
   </section>
 </main>
