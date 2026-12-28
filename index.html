@@ -248,16 +248,17 @@ footer button{border:1px solid var(--border);border-radius:999px;background:tran
   <section class=&quot;hero&quot; aria-label=&quot;Today at a glance&quot; id=&quot;hero&quot;></section>
 
 
-  <section class=&quot;card body-map&quot; aria-label=&quot;Body map&quot;>
+  <section class=&quot;card body-map&quot; aria-label=&quot;Body map — chronic medical conditions&quot;>
     <div class=&quot;card-head&quot;>
-      <h2><span class=&quot;dot&quot; style=&quot;background:var(--cyan)&quot;></span>Body map</h2>
+      <h2><span class=&quot;dot&quot; style=&quot;background:var(--cyan)&quot;></span>Body map — chronic medical conditions</h2>
       <span class=&quot;body-map-view&quot; id=&quot;body-map-view&quot;>Front</span>
     </div>
     <div class=&quot;body-map-wrap&quot;>
-      <canvas id=&quot;body-map-canvas&quot; role=&quot;img&quot; aria-label=&quot;Rotating diagram of a male body, arms out, with red markers for asthma at the chest, gynaecomastia at the chest, obesity at the abdomen, internal haemorrhoid at the lower pelvis, and pilonidal disease at the tailbone&quot;></canvas>
+      <canvas id=&quot;body-map-canvas&quot; role=&quot;img&quot; aria-label=&quot;Rotating diagram of a male body, arms out, with red markers for myopia at the eyes, bronchial asthma at the chest, gynaecomastia at the chest, obesity at the abdomen, internal haemorrhoid at the lower pelvis, and pilonidal disease at the tailbone&quot;></canvas>
     </div>
     <div class=&quot;body-map-legend&quot; aria-label=&quot;Marked areas&quot;>
-      <span><i style=&quot;background:#ef4444&quot;></i>Asthma — lungs / chest</span>
+      <span><i style=&quot;background:#f43f5e&quot;></i>Myopia — eyes</span>
+      <span><i style=&quot;background:#ef4444&quot;></i>Bronchial asthma — lungs / chest</span>
       <span><i style=&quot;background:#f87171&quot;></i>Gynaecomastia — chest</span>
       <span><i style=&quot;background:#dc2626&quot;></i>Obesity — abdomen / waist</span>
       <span><i style=&quot;background:#e11d48&quot;></i>Internal haemorrhoid — lower pelvis</span>
@@ -1276,7 +1277,8 @@ render();
 
   /* All markers red, per Josh: they are all negative things. */
   var markers=[
-    {label:'Asthma', sub:'lungs / chest', color:'#ef4444', p:[-5,29,8.5], side:-1, ly:0.24},
+    {label:'Myopia', sub:'eyes', color:'#f43f5e', p:[2.15,8.3,6.4], side:1, ly:0.04},
+    {label:'Bronchial asthma', sub:'lungs / chest', color:'#ef4444', p:[-5,29,8.5], side:-1, ly:0.24},
     {label:'Gynaecomastia', sub:'chest', color:'#f87171', p:[6.5,33,9], side:1, ly:0.34},
     {label:'Obesity', sub:'abdomen / waist', color:'#dc2626', p:[0,43,12.5], side:-1, ly:0.46},
     {label:'Internal haemorrhoid', sub:'lower pelvis', color:'#e11d48', p:[0,55,-6.5], side:1, ly:0.60},
@@ -1683,7 +1685,7 @@ render();
       var alpha=Math.max(0,Math.min(1,(pt.depth+1.5)/7));
       if(alpha<=0.02)return;
       ctx.save(); ctx.globalAlpha=alpha;
-      var labelW=mk.label.length>16?150:(mk.label.length>10?118:92);
+      var labelW=mk.label.length>14?150:(mk.label.length>10?118:92);
       if(W<480)labelW=Math.min(labelW,128);
       var lx=mk.side<0?10:W-10-labelW;
       var ly=H*mk.ly;
