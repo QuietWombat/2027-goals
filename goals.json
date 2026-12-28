@@ -445,5 +445,11 @@
     "Study",
     "TBS reading"
   ],
-  "dailyRecord": {}
+  "dailyRecord": {
+    "2026-12-28": {
+      "Exercise": false,
+      "Study": false,
+      "TBS reading": false
+    }
+  }
 }
