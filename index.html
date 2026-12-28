@@ -254,7 +254,7 @@ footer button{border:1px solid var(--border);border-radius:999px;background:tran
       <span class=&quot;body-map-view&quot; id=&quot;body-map-view&quot;>Front</span>
     </div>
     <div class=&quot;body-map-wrap&quot;>
-      <canvas id=&quot;body-map-canvas&quot; role=&quot;img&quot; aria-label=&quot;Rotating diagram of a male body, arms out, with red markers for myopia at the eyes, bronchial asthma at the chest, gynaecomastia at the chest, obesity at the abdomen, internal haemorrhoid at the lower pelvis, and pilonidal disease at the tailbone&quot;></canvas>
+      <canvas id=&quot;body-map-canvas&quot; role=&quot;img&quot; aria-label=&quot;Rotating diagram of a male body, arms out, with red markers for myopia at the eyes, bronchial asthma at the chest, gynaecomastia at the chest, obesity at the abdomen, internal haemorrhoid at the lower pelvis, pilonidal disease at the tailbone, and gout at the big toe joint shown in blue because it is not currently active&quot;></canvas>
     </div>
     <div class=&quot;body-map-legend&quot; aria-label=&quot;Marked areas&quot;>
       <span><i style=&quot;background:#f43f5e&quot;></i>Myopia — eyes</span>
@@ -263,6 +263,7 @@ footer button{border:1px solid var(--border);border-radius:999px;background:tran
       <span><i style=&quot;background:#dc2626&quot;></i>Obesity — abdomen / waist</span>
       <span><i style=&quot;background:#e11d48&quot;></i>Internal haemorrhoid — lower pelvis</span>
       <span><i style=&quot;background:#b91c1c&quot;></i>Pilonidal disease — tailbone area</span>
+      <span><i style=&quot;background:#38bdf8&quot;></i>Gout — big toe joint · not currently active (blue)</span>
     </div>
     <div class=&quot;body-map-meta&quot;>
       <span class=&quot;body-map-hint&quot;>Slowly rotating. Hover or touch to pause, drag to turn.</span>
@@ -1275,14 +1276,15 @@ render();
   var angle=0, paused=false, dragging=false, lastX=0, lastT=null, W=0, H=0, dpr=1;
   var PERIOD=24000; /* one slow 360-degree turn */
 
-  /* All markers red, per Josh: they are all negative things. */
+  /* Current conditions red, per Josh; gout blue — not currently active. */
   var markers=[
     {label:'Myopia', sub:'eyes', color:'#f43f5e', p:[2.15,8.3,6.4], side:1, ly:0.04},
     {label:'Bronchial asthma', sub:'lungs / chest', color:'#ef4444', p:[-5,29,8.5], side:-1, ly:0.24},
     {label:'Gynaecomastia', sub:'chest', color:'#f87171', p:[6.5,33,9], side:1, ly:0.34},
     {label:'Obesity', sub:'abdomen / waist', color:'#dc2626', p:[0,43,12.5], side:-1, ly:0.46},
     {label:'Internal haemorrhoid', sub:'lower pelvis', color:'#e11d48', p:[0,55,-6.5], side:1, ly:0.60},
-    {label:'Pilonidal disease', sub:'tailbone area', color:'#b91c1c', p:[0,49.5,-8.5], side:-1, ly:0.62}
+    {label:'Pilonidal disease', sub:'tailbone area', color:'#b91c1c', p:[0,49.5,-8.5], side:-1, ly:0.62},
+    {label:'Gout', sub:'not currently active', color:'#38bdf8', p:[6.2,98.2,7.5], side:1, ly:0.86, w:150}
   ];
 
   function resize(){
@@ -1685,7 +1687,7 @@ render();
       var alpha=Math.max(0,Math.min(1,(pt.depth+1.5)/7));
       if(alpha<=0.02)return;
       ctx.save(); ctx.globalAlpha=alpha;
-      var labelW=mk.label.length>14?150:(mk.label.length>10?118:92);
+      var labelW=mk.w||(mk.label.length>14?150:(mk.label.length>10?118:92));
       if(W<480)labelW=Math.min(labelW,128);
       var lx=mk.side<0?10:W-10-labelW;
       var ly=H*mk.ly;
