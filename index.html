@@ -210,7 +210,22 @@ input.inp:focus{border-color:var(--accent);outline:none}
 footer{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-top:1.4rem;color:var(--faint);font-size:.88rem}
 footer .spacer{flex:1}
 footer button{border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--dim);padding:.4rem 1rem;font-weight:700;font-size:.88rem}
-@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+.levels{margin-bottom:1rem}
+.char{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+.char .big{font-size:3.4rem;line-height:1;font-weight:700}
+.xp{height:14px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:.6rem 0}
+.xp i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--accent));transition:width .5s}
+.metric{border-top:1px solid var(--border);padding:.85rem 0}
+.metric-head{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.lvl-badge{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:.15rem .7rem;font-weight:800}
+.metric details{margin-top:.4rem}.metric summary{cursor:pointer;color:var(--dim);font-weight:700}
+.ladder{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.4rem;margin:.6rem 0}
+.ladder div{background:var(--surface2);border-radius:.5rem;padding:.45rem .6rem;font-size:.88rem}
+.ladder div.hit{outline:2px solid var(--accent)}
+.ladder b{display:block}
+.best-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.75rem;margin-top:1rem}
+@media(prefers-reduced-motion:reduce){.bar i,.xp i{transition:none}}
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
@@ -225,6 +240,7 @@ footer button{border:1px solid var(--border);border-radius:999px;background:tran
 
   &lt;section class=&quot;hero&quot; aria-label=&quot;Today at a glance&quot; id=&quot;hero&quot;&gt;&lt;/section&gt;
 
+  &lt;section class=&quot;card levels&quot; id=&quot;levels&quot; aria-label=&quot;Gamified levels&quot;&gt;&lt;/section&gt;
   &lt;div id=&quot;form-slot&quot;&gt;&lt;/div&gt;
 
   &lt;div class=&quot;grid&quot; id=&quot;cards&quot;&gt;&lt;/div&gt;
@@ -312,7 +328,9 @@ function normalise(p){
       notes:str(plan.notes)},
     sf:{progress:progress==null?0:Math.max(0,Math.min(100,Math.round(progress))),notes:str(sf.notes)},
     target:{title:str(target.title),date:dateOk(target.date)?target.date:&quot;&quot;},
-    checklist:{date:todayStr(),items:items,done:done}
+    checklist:{date:todayStr(),items:items,done:done},
+    bests:(function(){var b=(p&amp;&amp;typeof p.bests===&quot;object&quot;&amp;&amp;p.bests)||{};var o={};
+      [&quot;beep&quot;,&quot;pushups&quot;,&quot;situps&quot;,&quot;pullups&quot;,&quot;weight&quot;,&quot;plasma&quot;].forEach(function(k){o[k]=numOrNull(b[k]);});return o;})()
   };
 }
 function save(){ try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} }
@@ -397,6 +415,132 @@ function describe(l){
   }
 }
 
+
+/* ---- Gamified levels 0-10. Level 10 = ADF Special Forces entry PFA minimum
+   (beep 10.1, push-ups 40, sit-ups 60, over-grasp heaves 6; ADF Careers,
+   checked 28 Dec 2026). Selection itself demands far more. ---- */
+var LADDERS=[
+ {key:&quot;beep&quot;,name:&quot;Beep test&quot;,unit:&quot;level&quot;,color:&quot;var(--cyan)&quot;,step:&quot;0.1&quot;,
+  thresholds:[4,5,5.5,6,6.5,7,7.5,8.5,9.5,10.1],
+  note:&quot;Your 2027 goal of 7.0 = Level 6. Level 10 = SF entry PFA minimum 10.1.&quot;},
+ {key:&quot;pushups&quot;,name:&quot;Push-ups (best set)&quot;,unit:&quot;reps&quot;,color:&quot;var(--accent)&quot;,step:&quot;1&quot;,
+  thresholds:[5,10,15,20,25,30,33,36,38,40],
+  note:&quot;Level 10 = SF entry PFA minimum: 40 push-ups.&quot;},
+ {key:&quot;situps&quot;,name:&quot;Sit-ups (best set)&quot;,unit:&quot;reps&quot;,color:&quot;var(--amber)&quot;,step:&quot;1&quot;,
+  thresholds:[10,20,30,35,40,45,50,54,57,60],
+  note:&quot;Level 10 = SF entry PFA minimum: 60 sit-ups.&quot;},
+ {key:&quot;pullups&quot;,name:&quot;Heaves / pull-ups (best set)&quot;,unit:&quot;reps&quot;,color:&quot;var(--pink)&quot;,step:&quot;0.5&quot;,
+  thresholds:[0.5,1,1.5,2,2.5,3,4,5,5.5,6],
+  note:&quot;Count a controlled negative / band-assisted rep as 0.5. Level 10 = SF entry PFA minimum: 6 over-grasp heaves.&quot;},
+ {key:&quot;weight&quot;,name:&quot;Weight → 83.1 kg&quot;,unit:&quot;kg&quot;,color:&quot;var(--accent)&quot;,step:&quot;0.1&quot;,invert:true,
+  thresholds:[20,15,11,8,6,4,3,2,1,0.5],
+  note:&quot;Level by distance from 83.1 kg: Level 10 = within 0.5 kg. Log your current weight — nothing is assumed.&quot;},
+ {key:&quot;plasma&quot;,name:&quot;Plasma donations&quot;,unit:&quot;donations&quot;,color:&quot;var(--pink)&quot;,step:&quot;1&quot;,
+  thresholds:[1,1,2,2,3,3,4,5,6,6],
+  note:&quot;Your goal: 6 donations = Level 10.&quot;}
+];
+function metricValue(key){
+  var manual=state.bests?state.bests[key]:null;
+  if(key===&quot;beep&quot;){var b=byKind(&quot;beep&quot;).reduce(function(m,l){return l.value!=null&amp;&amp;(m==null||l.value&gt;m)?l.value:m;},null);
+    return manual==null?b:(b==null?manual:Math.max(manual,b));}
+  if(key===&quot;weight&quot;){if(manual!=null)return manual;var w=latest(&quot;weight&quot;);return w?w.value:null;}
+  if(key===&quot;plasma&quot;){var c=byKind(&quot;plasma&quot;).length;return manual==null?(c||null):Math.max(manual,c);}
+  return manual;
+}
+function levelOf(lad,value){
+  if(value==null)return {level:0,frac:0,next:lad.thresholds[0]};
+  var score=lad.invert?Math.abs(value-TARGETS.weight):value;
+  var lvl=0;
+  for(var i=0;i&lt;10;i++){var hit=lad.invert?score&lt;=lad.thresholds[i]:score&gt;=lad.thresholds[i];if(hit)lvl=i+1;}
+  var frac;
+  if(lvl&gt;=10)frac=1;
+  else{
+    var lo=lvl===0?(lad.invert?25:0):lad.thresholds[lvl-1];
+    var hi=lad.thresholds[lvl];
+    frac=hi===lo?1:clamp(lad.invert?(lo-score)/(lo-hi):(score-lo)/(hi-lo),0,1);
+  }
+  return {level:lvl,frac:frac,next:lvl&lt;10?lad.thresholds[lvl]:null,score:score};
+}
+function fmtThreshold(lad,i){
+  if(lad.invert)return &quot;within &quot;+trimNum(lad.thresholds[i])+&quot; kg&quot;;
+  return trimNum(lad.thresholds[i])+(lad.key===&quot;beep&quot;?&quot;&quot;:&quot; &quot;+lad.unit);
+}
+function renderLevels(){
+  var rows=LADDERS.map(function(lad){
+    var v=metricValue(lad.key), r=levelOf(lad,v);
+    var pct=r.level&gt;=10?100:Math.round(r.frac*100);
+    var nextTxt=v==null?&quot;Not logged yet — Level 0. Log your current best below.&quot;
+      :r.level&gt;=10?&quot;MAX LEVEL — SF entry standard reached 🎖️&quot;
+      :&quot;Next: Level &quot;+(r.level+1)+&quot; at &quot;+fmtThreshold(lad,r.level)
+        +(lad.invert?&quot; of 83.1 kg (now &quot;+trimNum(Math.abs(v-TARGETS.weight))+&quot; kg away)&quot;:&quot;&quot;);
+    var ladderHtml=lad.thresholds.map(function(t,i){
+      return &#x27;&lt;div class=&quot;&#x27;+(r.level&gt;=i+1?&quot;hit&quot;:&quot;&quot;)+&#x27;&quot;&gt;&lt;b&gt;Level &#x27;+(i+1)+&#x27;&lt;/b&gt;&#x27;+esc(fmtThreshold(lad,i))+&#x27;&lt;/div&gt;&#x27;;
+    }).join(&quot;&quot;);
+    return {lad:lad,v:v,r:r,html:&#x27;&lt;div class=&quot;metric&quot;&gt;&lt;div class=&quot;metric-head&quot;&gt;&#x27;
+      +&#x27;&lt;strong&gt;&#x27;+esc(lad.name)+&#x27;&lt;/strong&gt;&#x27;
+      +&#x27;&lt;span class=&quot;lvl-badge&quot;&gt;LEVEL &#x27;+r.level+&#x27;&lt;/span&gt;&lt;/div&gt;&#x27;
+      +&#x27;&lt;p class=&quot;sub&quot;&gt;&#x27;+(v==null?&quot;—&quot;:&quot;Current best: &lt;strong&gt;&quot;+trimNum(v)+&quot; &quot;+esc(lad.unit)+&quot;&lt;/strong&gt; · &quot;)+esc(nextTxt)+&#x27;&lt;/p&gt;&#x27;
+      +progressBar(pct,lad.color)
+      +&#x27;&lt;p class=&quot;sub&quot;&gt;&#x27;+esc(lad.note)+&#x27;&lt;/p&gt;&#x27;
+      +&#x27;&lt;details&gt;&lt;summary&gt;See Levels 1–10 ladder&lt;/summary&gt;&lt;div class=&quot;ladder&quot;&gt;&#x27;
+      +&#x27;&lt;div class=&quot;&#x27;+(r.level===0?&quot;hit&quot;:&quot;&quot;)+&#x27;&quot;&gt;&lt;b&gt;Level 0&lt;/b&gt;Starting out&lt;/div&gt;&#x27;+ladderHtml
+      +&#x27;&lt;/div&gt;&lt;/details&gt;&lt;/div&gt;&#x27;};
+  });
+  var xpTotal=rows.reduce(function(s,x){return s+x.r.level+x.r.frac;},0);
+  var charLevel=Math.floor(xpTotal/rows.length);
+  var xpPct=Math.round(((xpTotal/rows.length)-charLevel)*100);
+  if(charLevel&gt;=10){charLevel=10;xpPct=100;}
+  var weakest=rows.slice().sort(function(a,b){return a.r.level-b.r.level;})[0];
+  var form=&#x27;&lt;form id=&quot;bests-form&quot;&gt;&lt;div class=&quot;best-form&quot;&gt;&#x27;
+    +LADDERS.map(function(lad){
+      var manual=state.bests?state.bests[lad.key]:null;
+      return &#x27;&lt;div&gt;&lt;label class=&quot;flab&quot; for=&quot;best-&#x27;+lad.key+&#x27;&quot;&gt;&#x27;+esc(lad.name)+&#x27;&lt;/label&gt;&#x27;
+        +&#x27;&lt;input class=&quot;inp&quot; id=&quot;best-&#x27;+lad.key+&#x27;&quot; type=&quot;number&quot; inputMode=&quot;decimal&quot; step=&quot;&#x27;+lad.step+&#x27;&quot; min=&quot;0&quot; placeholder=&quot;&#x27;
+        +(metricValue(lad.key)==null?&quot;not logged&quot;:trimNum(metricValue(lad.key)))+&#x27;&quot; value=&quot;&#x27;+(manual==null?&quot;&quot;:manual)+&#x27;&quot;&gt;&lt;/div&gt;&#x27;;
+    }).join(&quot;&quot;)
+    +&#x27;&lt;/div&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button type=&quot;submit&quot; class=&quot;btn-primary&quot;&gt;Save my current bests&lt;/button&gt;&lt;/div&gt;&#x27;
+    +&#x27;&lt;p class=&quot;sub&quot;&gt;Beep, weight and plasma also pick up entries you log below. Leave blank if unknown — you start at Level 0.&lt;/p&gt;&lt;/form&gt;&#x27;;
+  document.getElementById(&quot;levels&quot;).innerHTML=
+    &#x27;&lt;div class=&quot;card-head&quot;&gt;&lt;h2&gt;&lt;span class=&quot;dot&quot; style=&quot;background:var(--amber)&quot;&gt;&lt;/span&gt;⚔️ Character Levels&lt;/h2&gt;&lt;/div&gt;&#x27;
+    +&#x27;&lt;div class=&quot;char&quot;&gt;&lt;div&gt;&lt;p class=&quot;lab&quot; style=&quot;color:var(--amber);font-weight:700;letter-spacing:.18em&quot;&gt;CHARACTER LEVEL&lt;/p&gt;&#x27;
+    +&#x27;&lt;p class=&quot;big cond&quot;&gt;&#x27;+charLevel+&#x27; &lt;small style=&quot;font-size:1.2rem;color:var(--dim)&quot;&gt;/ 10&lt;/small&gt;&lt;/p&gt;&lt;/div&gt;&#x27;
+    +&#x27;&lt;div style=&quot;flex:1;min-width:200px&quot;&gt;&lt;p class=&quot;sub&quot;&gt;XP to Level &#x27;+(charLevel&gt;=10?10:charLevel+1)+&#x27;: &#x27;+xpPct+&#x27;% · Weakest link: &#x27;
+    +esc(weakest.lad.name)+&#x27; (Level &#x27;+weakest.r.level+&#x27;)&lt;/p&gt;&#x27;
+    +&#x27;&lt;div class=&quot;xp&quot;&gt;&lt;i style=&quot;width:&#x27;+xpPct+&#x27;%&quot;&gt;&lt;/i&gt;&lt;/div&gt;&#x27;
+    +&#x27;&lt;p class=&quot;sub&quot;&gt;Level 10 = ADF Special Forces entry PFA minimum (beep 10.1 · 40 push-ups · 60 sit-ups · 6 heaves). Selection itself demands far more — this is the entry gate.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&#x27;
+    +rows.map(function(x){return x.html;}).join(&quot;&quot;)+form;
+  document.getElementById(&quot;bests-form&quot;).addEventListener(&quot;submit&quot;,function(e){
+    e.preventDefault();
+    var before=LADDERS.map(function(lad){return levelOf(lad,metricValue(lad.key)).level;});
+    LADDERS.forEach(function(lad){
+      var raw=val(&quot;best-&quot;+lad.key);
+      state.bests[lad.key]=raw===&quot;&quot;?null:Number(raw);
+    });
+    save();
+    var after=LADDERS.map(function(lad){return levelOf(lad,metricValue(lad.key)).level;});
+    render();
+    if(after.some(function(l,i){return l&gt;before[i];}))levelConfetti();
+  });
+}
+function levelConfetti(){
+  var c=document.createElement(&quot;canvas&quot;);
+  c.style.cssText=&quot;position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999&quot;;
+  document.body.appendChild(c);
+  var ctx=c.getContext(&quot;2d&quot;);c.width=innerWidth;c.height=innerHeight;
+  var cols=[&quot;#b8e62e&quot;,&quot;#38bdf8&quot;,&quot;#f5b544&quot;,&quot;#f472b6&quot;,&quot;#ffffff&quot;],parts=[];
+  for(var i=0;i&lt;180;i++)parts.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*0.4,
+    w:6+Math.random()*6,h:8+Math.random()*8,vy:2+Math.random()*3,vx:-1.5+Math.random()*3,
+    r:Math.random()*Math.PI,vr:-0.1+Math.random()*0.2,col:cols[i%cols.length]});
+  var start=Date.now();
+  (function frame(){
+    ctx.clearRect(0,0,c.width,c.height);
+    parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.col;
+      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();});
+    if(Date.now()-start&lt;3500)requestAnimationFrame(frame);else c.remove();
+  })();
+}
+
 function render(){
   var today=todayStr(), weekStart=mondayOf(today);
   if(state.checklist.date!==today){state.checklist.date=today;state.checklist.done={};save();}
@@ -465,6 +609,7 @@ function render(){
   }).join(&quot;&quot;);
 
   renderForm();
+  renderLevels();
 
   function deltaText(delta,base,unit,invert){
     if(delta==null)return &quot;baseline building&quot;;
