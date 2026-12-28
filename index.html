@@ -339,6 +339,7 @@ function normalise(p){
       if(!(p&amp;&amp;p.pbSeedV1)&amp;&amp;(!valid||p.ageGroup===&quot;30-34&quot;))return &quot;20-29&quot;;
       return valid?p.ageGroup:&quot;20-29&quot;;})(),
     pbSeedV1:true,
+    pbSeedV2:true,
     pbs:(function(){
       var list=(Array.isArray(p&amp;&amp;p.pbs)?p.pbs:[]).filter(function(x){return x&amp;&amp;typeof x===&quot;object&quot;&amp;&amp;dateOk(x.date)&amp;&amp;(x.sport===&quot;run&quot;||x.sport===&quot;row&quot;)&amp;&amp;str(x.dist)&amp;&amp;numOrNull(x.value)>0;})
         .map(function(x,i){return {id:numOrNull(x.id)||Date.now()+i,sport:x.sport,dist:str(x.dist),date:x.date,value:numOrNull(x.value)};});
@@ -349,6 +350,23 @@ function normalise(p){
         [{id:-2026122801,sport:&quot;row&quot;,dist:&quot;1km&quot;,date:&quot;2024-12-15&quot;,value:292.1},
          {id:-2026122802,sport:&quot;row&quot;,dist:&quot;2km&quot;,date:&quot;2023-03-25&quot;,value:530.5},
          {id:-2026122803,sport:&quot;row&quot;,dist:&quot;5km&quot;,date:&quot;2023-04-01&quot;,value:1386.6}]
+        .forEach(function(seed){
+          var exists=list.some(function(x){return x.id===seed.id||
+            (x.sport===seed.sport&amp;&amp;x.dist===seed.dist&amp;&amp;x.date===seed.date&amp;&amp;x.value===seed.value);});
+          if(!exists)list.push(seed);
+        });
+      }
+      /* Seeded running PBs (Garmin Personal Records, checked 28 Dec 2026;
+         30km is the cumulative split from the longest run), merged once
+         only via pbSeedV2, so deleting a seeded entry does not bring it
+         back on reload. No marathon PB recorded. */
+      if(!(p&amp;&amp;p.pbSeedV2)){
+        [{id:-2026122811,sport:&quot;run&quot;,dist:&quot;1km&quot;,date:&quot;2015-12-27&quot;,value:285},
+         {id:-2026122812,sport:&quot;run&quot;,dist:&quot;1mile&quot;,date:&quot;2018-12-06&quot;,value:475},
+         {id:-2026122813,sport:&quot;run&quot;,dist:&quot;5km&quot;,date:&quot;2018-11-04&quot;,value:1622},
+         {id:-2026122814,sport:&quot;run&quot;,dist:&quot;10km&quot;,date:&quot;2018-11-04&quot;,value:3348},
+         {id:-2026122815,sport:&quot;run&quot;,dist:&quot;half&quot;,date:&quot;2018-12-06&quot;,value:8510},
+         {id:-2026122816,sport:&quot;run&quot;,dist:&quot;30km&quot;,date:&quot;2018-12-06&quot;,value:12744}]
         .forEach(function(seed){
           var exists=list.some(function(x){return x.id===seed.id||
             (x.sport===seed.sport&amp;&amp;x.dist===seed.dist&amp;&amp;x.date===seed.date&amp;&amp;x.value===seed.value);});
