@@ -279,6 +279,7 @@ var DEFAULT_CHECKLIST=[
 ];
 
 var state=load();
+try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} /* persist one-time PB seed / age-group migration */
 var formKind=null, editingPlan=false, editingSfNotes=false, editingTarget=false, showAll=false, formError=&quot;&quot;;
 
 function load(){
@@ -332,9 +333,30 @@ function normalise(p){
     checklist:{date:todayStr(),items:items,done:done},
     bests:(function(){var b=(p&amp;&amp;typeof p.bests===&quot;object&quot;&amp;&amp;p.bests)||{};var o={};
       [&quot;beep&quot;,&quot;pushups&quot;,&quot;situps&quot;,&quot;pullups&quot;,&quot;weight&quot;,&quot;plasma&quot;].forEach(function(k){o[k]=numOrNull(b[k]);});return o;})(),
-    ageGroup:[&quot;20-29&quot;,&quot;30-34&quot;,&quot;35-39&quot;,&quot;40-44&quot;,&quot;45-49&quot;,&quot;50+&quot;].indexOf(p&amp;&amp;p.ageGroup)>=0?p.ageGroup:&quot;30-34&quot;,
-    pbs:(Array.isArray(p&amp;&amp;p.pbs)?p.pbs:[]).filter(function(x){return x&amp;&amp;typeof x===&quot;object&quot;&amp;&amp;dateOk(x.date)&amp;&amp;(x.sport===&quot;run&quot;||x.sport===&quot;row&quot;)&amp;&amp;str(x.dist)&amp;&amp;numOrNull(x.value)>0;})
-      .map(function(x,i){return {id:numOrNull(x.id)||Date.now()+i,sport:x.sport,dist:str(x.dist),date:x.date,value:numOrNull(x.value)};})
+    ageGroup:(function(){var valid=[&quot;20-29&quot;,&quot;30-34&quot;,&quot;35-39&quot;,&quot;40-44&quot;,&quot;45-49&quot;,&quot;50+&quot;].indexOf(p&amp;&amp;p.ageGroup)>=0;
+      /* One-time migration with the rowing PB seed: 30-34 was the old
+         untouched default, so switch it to 20-29. Later choices stick. */
+      if(!(p&amp;&amp;p.pbSeedV1)&amp;&amp;(!valid||p.ageGroup===&quot;30-34&quot;))return &quot;20-29&quot;;
+      return valid?p.ageGroup:&quot;20-29&quot;;})(),
+    pbSeedV1:true,
+    pbs:(function(){
+      var list=(Array.isArray(p&amp;&amp;p.pbs)?p.pbs:[]).filter(function(x){return x&amp;&amp;typeof x===&quot;object&quot;&amp;&amp;dateOk(x.date)&amp;&amp;(x.sport===&quot;run&quot;||x.sport===&quot;row&quot;)&amp;&amp;str(x.dist)&amp;&amp;numOrNull(x.value)>0;})
+        .map(function(x,i){return {id:numOrNull(x.id)||Date.now()+i,sport:x.sport,dist:str(x.dist),date:x.date,value:numOrNull(x.value)};});
+      /* Seeded rowing PBs (Concept2 Logbook, checked 28 Dec 2026), merged
+         once only: pbSeedV1 is saved with the state, so deleting a seeded
+         entry does not bring it back on reload. */
+      if(!(p&amp;&amp;p.pbSeedV1)){
+        [{id:-2026122801,sport:&quot;row&quot;,dist:&quot;1km&quot;,date:&quot;2024-12-15&quot;,value:292.1},
+         {id:-2026122802,sport:&quot;row&quot;,dist:&quot;2km&quot;,date:&quot;2023-03-25&quot;,value:530.5},
+         {id:-2026122803,sport:&quot;row&quot;,dist:&quot;5km&quot;,date:&quot;2023-04-01&quot;,value:1386.6}]
+        .forEach(function(seed){
+          var exists=list.some(function(x){return x.id===seed.id||
+            (x.sport===seed.sport&amp;&amp;x.dist===seed.dist&amp;&amp;x.date===seed.date&amp;&amp;x.value===seed.value);});
+          if(!exists)list.push(seed);
+        });
+      }
+      return list;
+    })()
   };
 }
 function save(){ try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} }
@@ -602,7 +624,7 @@ function pbBand(ratio,sport){
   return &quot;Beginner&quot;;
 }
 function renderPBs(){
-  var age=state.ageGroup||&quot;30-34&quot;;
+  var age=state.ageGroup||&quot;20-29&quot;;
   function cardFor(d){
     var entries=state.pbs.filter(function(x){return x.sport===d.sport&amp;&amp;x.dist===d.dist;})
       .sort(function(a,b){return a.date.localeCompare(b.date)||a.id-b.id;});
