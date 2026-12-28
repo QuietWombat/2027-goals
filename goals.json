@@ -425,7 +425,7 @@
   ],
   "note": "Seeded with suggested goals from Muse. Nothing counts as adopted until J says so. Ask Muse in chat to update this file.",
   "title": "J's 2027 Goals",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "categories": [
     "Faith",
     "Marriage & Family",
@@ -442,6 +442,7 @@
   ],
   "dailyHabits": [
     "Exercise",
+    "Full body stretch",
     "Study",
     "TBS reading"
   ],
@@ -450,6 +451,10 @@
       "Exercise": false,
       "Study": false,
       "TBS reading": false
+    },
+    "2026-12-29": {
+      "Exercise": true,
+      "Full body stretch": true
     }
   }
 }
