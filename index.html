@@ -376,6 +376,8 @@ function normalise(p){
       [&quot;beep&quot;,&quot;pushups&quot;,&quot;situps&quot;,&quot;squats&quot;,&quot;pullups&quot;,&quot;weight&quot;,&quot;plasma&quot;].forEach(function(k){o[k]=numOrNull(b[k]);});
       /* Seeded 29 Dec 2026 from Josh workout that morning: sit-ups PB 5, bodyweight squats PB 10. Push-ups were modified and do not count. Once only via pbSeedV4. */
       if(!(p&amp;&amp;p.pbSeedV4)){if(o.situps==null||o.situps&lt;5)o.situps=5;if(o.squats==null||o.squats&lt;10)o.squats=10;}
+      /* Seeded 1 Jan 2027: Josh weighed 127 kg that morning. Once only via pbSeedV5. */
+      if(!(p&amp;&amp;p.pbSeedV5)){o.weight=127;}
       return o;})(),
     ageGroup:(function(){var valid=[&quot;20-29&quot;,&quot;30-34&quot;,&quot;35-39&quot;,&quot;40-44&quot;,&quot;45-49&quot;,&quot;50+&quot;].indexOf(p&amp;&amp;p.ageGroup)>=0;
       /* One-time migration with the rowing PB seed: 30-34 was the old
@@ -386,6 +388,7 @@ function normalise(p){
     pbSeedV2:true,
     pbSeedV3:true,
     pbSeedV4:true,
+    pbSeedV5:true,
     pbs:(function(){
       var list=(Array.isArray(p&amp;&amp;p.pbs)?p.pbs:[]).filter(function(x){return x&amp;&amp;typeof x===&quot;object&quot;&amp;&amp;dateOk(x.date)&amp;&amp;(x.sport===&quot;run&quot;||x.sport===&quot;row&quot;)&amp;&amp;str(x.dist)&amp;&amp;numOrNull(x.value)>0;})
         .map(function(x,i){return {id:numOrNull(x.id)||Date.now()+i,sport:x.sport,dist:str(x.dist),date:x.date,value:numOrNull(x.value)};});
@@ -535,7 +538,7 @@ var LADDERS=[
   note:&quot;Count a controlled negative / band-assisted rep as 0.5. Level 10 = SF entry PFA minimum: 6 over-grasp heaves.&quot;},
  {key:&quot;weight&quot;,name:&quot;Weight → 83.1 kg&quot;,unit:&quot;kg&quot;,color:&quot;var(--accent)&quot;,step:&quot;0.1&quot;,invert:true,
   thresholds:[20,15,11,8,6,4,3,2,1,0.5],
-  note:&quot;Level by distance from 83.1 kg: Level 10 = within 0.5 kg. Log your current weight — nothing is assumed.&quot;},
+  note:&quot;Level by distance from 83.1 kg: Level 10 = within 0.5 kg. Seeded 1 Jan 2027: 127 kg. Tell Muse each weigh-in or log it below to update.&quot;},
  {key:&quot;plasma&quot;,name:&quot;Plasma donations&quot;,unit:&quot;donations&quot;,color:&quot;var(--pink)&quot;,step:&quot;1&quot;,
   thresholds:[1,1,2,2,3,3,4,5,6,6],
   note:&quot;Your goal: 6 donations = Level 10.&quot;}
